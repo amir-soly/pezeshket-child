@@ -1,0 +1,26 @@
+.pezeshket-shell__inner {
+    box-sizing: border-box;
+    width: min(100% - 32px, 1280px);
+    margin-inline: auto;
+}
+
+.pezeshket-shell__header,
+.pezeshket-shell__footer {
+    padding-block: 16px;
+    background: #fff;
+    color: #202630;
+}
+
+.pezeshket-shell__header {
+    border-block-end: 1px solid #e8ebef;
+}
+
+.pezeshket-shell__footer {
+    border-block-start: 1px solid #e8ebef;
+}
+
+.pezeshket-shell__footer .pezeshket-shell__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
