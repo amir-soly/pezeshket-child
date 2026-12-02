@@ -1,0 +1,100 @@
+#pezeshket-consultation {
+    box-sizing: border-box;
+    width: min(357px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 24px;
+    background: #fff;
+    color: #202630;
+    font-family: var(--pezeshket-font-family, inherit);
+    text-align: center;
+    box-shadow: 0 15px 40px rgb(0 0 0 / 16%);
+}
+
+#pezeshket-consultation::backdrop {
+    background: rgb(0 0 0 / 60%);
+}
+
+html:has(#pezeshket-consultation[open]) {
+    overflow: hidden;
+}
+
+.pezeshket-consultation__content {
+    position: relative;
+    padding: 28px 28px 32px;
+}
+
+#pezeshket-consultation .pezeshket-consultation__close {
+    position: absolute;
+    inset-block-start: 10px;
+    inset-inline-end: 10px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #16191d;
+    font: 26px / 1 system-ui, sans-serif;
+    cursor: pointer;
+}
+
+.pezeshket-consultation__photo {
+    width: min(100%, 256px);
+    aspect-ratio: 452 / 482;
+    margin-inline: auto;
+}
+
+.pezeshket-consultation__photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+#pezeshket-consultation h2 {
+    margin: 0 0 6px;
+    color: inherit;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+#pezeshket-consultation p {
+    margin: 0;
+    color: #4b5565;
+    font-size: 14px;
+}
+
+.pezeshket-consultation__actions {
+    display: grid;
+    gap: 12px;
+    margin-block-start: 30px;
+}
+
+#pezeshket-consultation .pezeshket-consultation__actions a {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 10px 20px;
+    border-radius: 16px;
+    background: #2ba8f5;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+#pezeshket-consultation .pezeshket-consultation__actions .pezeshket-consultation__psychology {
+    background: #ff2d87;
+}
+
+#pezeshket-consultation :is(a, button):focus-visible {
+    outline: 2px solid #202630;
+    outline-offset: 3px;
+}

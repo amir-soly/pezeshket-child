@@ -1,0 +1,28 @@
+<?php
+defined( 'ABSPATH' ) || exit;
+
+$medical = get_theme_mod( 'pezeshket_consultation_popup_medical', 'https://web.pezeshket.com/app/advisers?skill=15&skill=34&custom=Site-popup-dakheli-omomi' );
+$psychology = get_theme_mod( 'pezeshket_consultation_popup_psychology', 'https://web.pezeshket.com/app/advisers?skill=11&skill=10&custom=Site-popup-ravanshenasi' );
+?>
+<dialog class="pezeshket-consultation" id="pezeshket-consultation" dir="rtl" aria-labelledby="pezeshket-consultation-title" aria-describedby="pezeshket-consultation-description">
+    <div class="pezeshket-consultation__content">
+        <form method="dialog">
+            <button type="submit" class="pezeshket-consultation__close" aria-label="بستن پاپ‌آپ مشاوره" autofocus>×</button>
+        </form>
+        <div class="pezeshket-consultation__photo">
+            <template>
+                <img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/consultation-doctor.webp' ) ); ?>" width="452" height="482" alt="" decoding="async">
+            </template>
+        </div>
+        <h2 id="pezeshket-consultation-title">چه مشاوره‌ای نیاز داری؟</h2>
+        <p id="pezeshket-consultation-description">بهترین پزشک و مشاور رو بهت متصل می‌کنیم!</p>
+        <div class="pezeshket-consultation__actions">
+            <?php if ( $medical ) : ?>
+                <a href="<?php echo esc_url( $medical ); ?>">دریافت مشاوره پزشکی <span aria-hidden="true">←</span></a>
+            <?php endif; ?>
+            <?php if ( $psychology ) : ?>
+                <a class="pezeshket-consultation__psychology" href="<?php echo esc_url( $psychology ); ?>">دریافت مشاوره روانشناسی <span aria-hidden="true">←</span></a>
+            <?php endif; ?>
+        </div>
+    </div>
+</dialog>
