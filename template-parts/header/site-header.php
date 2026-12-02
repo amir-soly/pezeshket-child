@@ -74,10 +74,7 @@ $online = 'https://web.pezeshket.com/app/advisers';
                 </form>
             </div>
             <?php if ( '' !== $args['search'] ) : ?>
-                <button type="button" class="pezeshket-header__drawer-search" data-search-open aria-haspopup="dialog" aria-controls="pezeshket-header-search">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/></svg>
-                    <span>جستجو در پزشکان، تخصص‌ها و مقالات ...</span>
-                </button>
+                <div class="pezeshket-header__drawer-search" data-mobile-search></div>
             <?php endif; ?>
             <a class="pezeshket-header__install" href="https://web.pezeshket.com/user/login/?custom=Site--Theader-login">نصب اپلیکیشن</a>
         </div>
@@ -87,7 +84,9 @@ $online = 'https://web.pezeshket.com/app/advisers';
         <dialog id="pezeshket-header-search" class="pezeshket-header__search" aria-label="جستجو در پزشکت">
             <div class="pezeshket-header__search-content">
                 <button type="button" class="pezeshket-header__icon pezeshket-header__close" data-search-close aria-label="بستن جستجو">×</button>
-                <?php echo $args['search']; // Rendered by the search plugin. ?>
+                <div data-search-content>
+                    <?php echo $args['search']; // Rendered by the search plugin. ?>
+                </div>
             </div>
         </dialog>
     <?php endif; ?>

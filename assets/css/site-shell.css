@@ -231,7 +231,7 @@
 
 .pezeshket-header__search {
     box-sizing: border-box;
-    width: min(420px, calc(100% - 32px));
+    width: min(544px, calc(100% - 32px));
     max-height: 85dvh;
     margin: auto;
     padding: 0;
@@ -357,7 +357,7 @@
     position: fixed;
     inset: 0 0 0 auto;
     box-sizing: border-box;
-    width: min(390px, calc(100vw - 32px));
+    width: min(390px, calc(100vw - 28px));
     max-width: none;
     height: 100dvh;
     max-height: none;
@@ -386,7 +386,7 @@ html:has(.pezeshket-header__drawer[open]) {
     align-items: center;
     justify-content: space-between;
     padding-inline: 10px 0;
-    margin-block-end: 20px;
+    margin-block-end: 16px;
 }
 
 .pezeshket-header__drawer-top .pezeshket-header__brand img {
@@ -397,7 +397,7 @@ html:has(.pezeshket-header__drawer[open]) {
     margin: 0;
 }
 
-.pezeshket-header .pezeshket-header__drawer button {
+.pezeshket-header .pezeshket-header__drawer .pezeshket-header__drawer-close {
     border: 0;
     cursor: pointer;
 }
@@ -412,48 +412,42 @@ html:has(.pezeshket-header__drawer[open]) {
     color: #202630;
 }
 
-.pezeshket-header .pezeshket-header__drawer .pezeshket-header__drawer-search {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    box-sizing: border-box;
-    width: 100%;
-    min-height: 52px;
-    padding: 0 14px;
-    border-radius: 14px;
-    background: #f1f2f4;
-    color: #626770;
-    font: inherit;
-    font-size: 13px;
-    text-align: start;
-}
-
-/* Keep the drawer controls consistent with the header when global button styles apply. */
-.pezeshket-header .pezeshket-header__drawer .pezeshket-header__drawer-close:is(:hover, :focus, :active) {
+.pezeshket-header .pezeshket-header__drawer-close:is(:hover, :focus, :active) {
     background: transparent;
     color: #202630;
 }
 
-.pezeshket-header .pezeshket-header__drawer .pezeshket-header__drawer-search:is(:hover, :focus, :active) {
-    background: #f1f2f4;
-    color: #626770;
-}
-
-.pezeshket-header .pezeshket-header__drawer-search span {
-    min-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-
-.pezeshket-header__drawer button svg {
+.pezeshket-header__drawer-close svg {
     width: 23px;
     height: 23px;
-    flex: none;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.65;
     stroke-linecap: round;
+}
+
+.pezeshket-header__drawer-search {
+    position: relative;
+    z-index: 1;
+}
+
+.pezeshket-header [data-search-content] .pz-search-wrapper {
+    min-width: 0;
+}
+
+.pezeshket-header [data-search-content] .pz-search-input {
+    min-width: 0;
+}
+
+.pezeshket-header__drawer-search .pz-search-box:not(:focus-within) {
+    background: #f1f2f4;
+}
+
+.pezeshket-header__search [data-search-content] .pz-search-dropdown {
+    position: relative;
+    inset: auto;
+    margin-block-start: 8px;
+    box-shadow: none;
 }
 
 .pezeshket-header a.pezeshket-header__install {

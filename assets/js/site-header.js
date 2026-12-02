@@ -9,7 +9,10 @@ if (header) {
     const installLink = drawer.querySelector('.pezeshket-header__install');
     const navPosition = navigation.previousElementSibling;
     const mobile = window.matchMedia('(max-width: 1050px)');
-    let searchTrigger;
+    const searchButton = header.querySelector('[data-search-open]');
+    const searchContent = search?.querySelector('[data-search-content]');
+    const desktopSearchSlot = searchContent?.parentElement;
+    const mobileSearchSlot = drawer.querySelector('[data-mobile-search]');
     const desktopHover = window.matchMedia('(min-width: 1051px) and (hover: hover) and (pointer: fine)');
 
     function closeNavigation() {
@@ -19,6 +22,9 @@ if (header) {
 
     menuButton.addEventListener('click', () => {
         installLink.before(navigation);
+        if (searchContent) {
+            mobileSearchSlot.append(searchContent);
+        }
         drawer.showModal();
         menuButton.setAttribute('aria-expanded', 'true');
     });
@@ -30,6 +36,9 @@ if (header) {
     });
     drawer.addEventListener('close', () => {
         navPosition.after(navigation);
+        if (searchContent) {
+            desktopSearchSlot.append(searchContent);
+        }
         closeNavigation();
         if (!search?.open && mobile.matches) {
             menuButton.focus();
@@ -103,18 +112,13 @@ if (header) {
         }
     });
 
-    if (search) {
-        header.querySelectorAll('[data-search-open]').forEach((button) => {
-            button.addEventListener('click', () => {
-                searchTrigger = drawer.open ? menuButton : button;
-                if (drawer.open) {
-                    drawer.close();
-                }
-                closeNavigation();
-                search.showModal();
-                search.querySelector('input[type="search"], input[type="text"]')?.focus({
-                    preventScroll: true,
-                });
+    if (search && searchButton) {
+        searchButton.addEventListener('click', () => {
+            closeNavigation();
+            desktopSearchSlot.append(searchContent);
+            search.showModal();
+            searchContent.querySelector('input[type="search"], input[type="text"]')?.focus({
+                preventScroll: true,
             });
         });
 
@@ -124,6 +128,6 @@ if (header) {
                 search.close();
             }
         });
-        search.addEventListener('close', () => searchTrigger?.focus());
+        search.addEventListener('close', () => searchButton.focus());
     }
 }
