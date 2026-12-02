@@ -397,12 +397,12 @@ html:has(.pezeshket-header__drawer[open]) {
     margin: 0;
 }
 
-.pezeshket-header__drawer button {
+.pezeshket-header .pezeshket-header__drawer button {
     border: 0;
     cursor: pointer;
 }
 
-.pezeshket-header__drawer-close {
+.pezeshket-header .pezeshket-header__drawer .pezeshket-header__drawer-close {
     display: grid;
     place-items: center;
     width: 44px;
@@ -412,10 +412,11 @@ html:has(.pezeshket-header__drawer[open]) {
     color: #202630;
 }
 
-.pezeshket-header__drawer-search {
+.pezeshket-header .pezeshket-header__drawer .pezeshket-header__drawer-search {
     display: flex;
     align-items: center;
     gap: 10px;
+    box-sizing: border-box;
     width: 100%;
     min-height: 52px;
     padding: 0 14px;
@@ -425,6 +426,24 @@ html:has(.pezeshket-header__drawer[open]) {
     font: inherit;
     font-size: 13px;
     text-align: start;
+}
+
+/* Keep the drawer controls consistent with the header when global button styles apply. */
+.pezeshket-header .pezeshket-header__drawer .pezeshket-header__drawer-close:is(:hover, :focus, :active) {
+    background: transparent;
+    color: #202630;
+}
+
+.pezeshket-header .pezeshket-header__drawer .pezeshket-header__drawer-search:is(:hover, :focus, :active) {
+    background: #f1f2f4;
+    color: #626770;
+}
+
+.pezeshket-header .pezeshket-header__drawer-search span {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
 
 .pezeshket-header__drawer button svg {

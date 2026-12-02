@@ -92,8 +92,13 @@ function pezeshket_is_unused_preview_asset( $src ) {
         return true;
     }
 
+    if ( preg_match( '~/Vazirmatn-font-face\.css$~i', $path ) ) {
+        $uploads = wp_get_upload_dir();
+        return is_readable( $uploads['basedir'] . '/pezeshket-fonts/IRANSansWeb.woff2' );
+    }
+
     return (bool) preg_match(
-        '~/(?:bdt-uikit(?:\.rtl)?(?:\.min)?|ep-helper(?:\.rtl)?(?:\.min)?|slick(?:-theme)?(?:\.min)?|pezeshket-slider(?:\.min)?|rate-my-post(?:\.min)?)\.(?:css|js)$~i',
+        '~/(?:bdt-uikit(?:\.rtl)?(?:\.min)?|ep-helper(?:\.rtl)?(?:\.min)?|slick(?:-theme)?(?:\.min)?|pezeshket-slider(?:\.min)?|rate-my-post(?:\.min)?|qa-accordion(?:\.min)?|hoverintent-js(?:\.min)?|instant_click(?:\.min)?)\.(?:css|js)$~i',
         $path
     );
 }
