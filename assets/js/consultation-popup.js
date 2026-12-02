@@ -21,8 +21,12 @@
     });
 
     function openPopup() {
-        // Let the old popup handle the page until its Elementor template is disabled.
-        if (document.querySelector('[data-elementor-type="popup"][data-elementor-id="137395"]')) {
+        const legacyPopup = document.getElementById('elementor-popup-modal-137395');
+        const legacyPopupVisible = legacyPopup?.checkVisibility
+            ? legacyPopup.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })
+            : Boolean(legacyPopup?.getClientRects().length);
+
+        if (legacyPopupVisible) {
             return;
         }
 

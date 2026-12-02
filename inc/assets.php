@@ -98,7 +98,7 @@ function pezeshket_is_unused_preview_asset( $src ) {
     }
 
     return (bool) preg_match(
-        '~/(?:bdt-uikit(?:\.rtl)?(?:\.min)?|ep-helper(?:\.rtl)?(?:\.min)?|slick(?:-theme)?(?:\.min)?|pezeshket-slider(?:\.min)?|rate-my-post(?:\.min)?|qa-accordion(?:\.min)?|hoverintent-js(?:\.min)?|instant_click(?:\.min)?)\.(?:css|js)$~i',
+        '~/(?:bdt-uikit(?:\.rtl)?(?:\.min)?|ep-helper(?:\.rtl)?(?:\.min)?|slick(?:-theme)?(?:\.min)?|pezeshket-slider(?:\.min)?|rate-my-post(?:\.min)?|qa-accordion(?:\.min)?|instant_click(?:\.min)?)\.(?:css|js)$~i',
         $path
     );
 }
