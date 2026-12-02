@@ -562,9 +562,17 @@ html:has(.pezeshket-header__drawer[open]) {
         color: #222;
     }
 
-    .pezeshket-header__toggle svg {
-        width: 22px;
-        height: 22px;
+    .pezeshket-header .pezeshket-header__toggle {
+        flex: 0 0 34px;
+    }
+
+    .pezeshket-header__menu-glyph {
+        display: block;
+        width: 20px;
+        height: 2px;
+        border-radius: 1px;
+        background-color: currentColor;
+        box-shadow: 0 -5px currentColor, 0 5px currentColor;
     }
 
     .pezeshket-header__actions [data-search-open],

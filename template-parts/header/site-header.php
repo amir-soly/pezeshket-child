@@ -13,7 +13,7 @@ $online = 'https://web.pezeshket.com/app/advisers';
             <img src="<?php echo esc_url( $logo ); ?>" width="152" height="40" alt="پزشکت" fetchpriority="high">
         </a>
         <button type="button" class="pezeshket-header__icon pezeshket-header__toggle" aria-expanded="false" aria-haspopup="dialog" aria-controls="pezeshket-mobile-menu" aria-label="منوی اصلی">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <span class="pezeshket-header__menu-glyph" aria-hidden="true"></span>
         </button>
         <nav class="pezeshket-header__nav" id="pezeshket-primary-nav" aria-label="منوی اصلی">
             <a class="pezeshket-header__desktop-link" href="<?php echo esc_url( $online . '?custom=site-Ponlineheader' ); ?>">پزشکان آنلاین</a>
