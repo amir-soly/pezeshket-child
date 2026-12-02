@@ -2,8 +2,7 @@
 defined( 'ABSPATH' ) || exit;
 
 $links = require __DIR__ . '/menu-links.php';
-$uploads = wp_get_upload_dir();
-$logo = $uploads['baseurl'] . '/2024/12/Group-1875.svg';
+$logo = get_theme_file_uri( 'assets/images/pezeshket-logo.svg' );
 $online = 'https://web.pezeshket.com/app/advisers';
 ?>
 

@@ -6,6 +6,7 @@ if (header) {
     const dropdowns = [...navigation.querySelectorAll('details')];
     const searchButton = header.querySelector('[data-search-open]');
     const search = header.querySelector('dialog');
+    const desktopHover = window.matchMedia('(min-width: 1051px) and (hover: hover) and (pointer: fine)');
 
     function closeNavigation() {
         menuButton.setAttribute('aria-expanded', 'false');
@@ -20,10 +21,43 @@ if (header) {
         }
     });
 
+    function closeOtherDropdowns(active) {
+        dropdowns.forEach((dropdown) => {
+            if (dropdown !== active) {
+                dropdown.open = false;
+            }
+        });
+    }
+
     dropdowns.forEach((dropdown) => {
-        dropdown.querySelector('summary').addEventListener('click', () => {
-            dropdowns.filter((other) => other !== dropdown)
-                .forEach((other) => { other.open = false; });
+        dropdown.addEventListener('pointerenter', (event) => {
+            if (desktopHover.matches && event.pointerType === 'mouse') {
+                closeOtherDropdowns(dropdown);
+                dropdown.open = true;
+            }
+        });
+
+        dropdown.addEventListener('pointerleave', (event) => {
+            if (desktopHover.matches && event.pointerType === 'mouse'
+                && !dropdown.contains(document.activeElement)) {
+                dropdown.open = false;
+            }
+        });
+
+        dropdown.querySelector('summary').addEventListener('click', (event) => {
+            if (desktopHover.matches && event.pointerType === 'mouse') {
+                event.preventDefault();
+                return;
+            }
+
+            closeOtherDropdowns(dropdown);
+        });
+
+        dropdown.addEventListener('focusout', (event) => {
+            if (desktopHover.matches && !dropdown.contains(event.relatedTarget)
+                && !dropdown.matches(':hover')) {
+                dropdown.open = false;
+            }
         });
     });
 
