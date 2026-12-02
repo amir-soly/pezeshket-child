@@ -1,6 +1,64 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
+function pezeshket_enqueue_typography() {
+    $uploads = wp_get_upload_dir();
+    $directory = '/pezeshket-fonts/';
+
+    if ( ! is_readable( $uploads['basedir'] . $directory . 'IRANSansWeb.woff2' ) ) {
+        return;
+    }
+
+    $weights = array(
+        200 => 'IRANSansWeb_UltraLight.woff2',
+        300 => 'IRANSansWeb_Light.woff2',
+        400 => 'IRANSansWeb.woff2',
+        500 => 'IRANSansWeb_Medium.woff2',
+        700 => 'IRANSansWeb_Bold.woff2',
+        900 => 'IRANSansWeb_Black.woff2',
+    );
+    $css = '';
+
+    foreach ( $weights as $weight => $filename ) {
+        if ( ! is_readable( $uploads['basedir'] . $directory . $filename ) ) {
+            continue;
+        }
+
+        $url = esc_url_raw( $uploads['baseurl'] . $directory . $filename );
+        $css .= sprintf(
+            '@font-face{font-family:PezeshketIRANSans;src:url(%s) format("woff2");font-weight:%d;font-style:normal;font-display:swap;}',
+            wp_json_encode( $url, JSON_UNESCAPED_SLASHES ),
+            $weight
+        );
+    }
+
+    $css .= '
+        body {
+            --pezeshket-font-family: PezeshketIRANSans, Tahoma, sans-serif;
+        }
+        body,
+        body[class*="elementor-kit-"],
+        .pezeshket-header,
+        .pezeshket-header dialog {
+            font-family: var(--pezeshket-font-family);
+        }
+        body[class*="elementor-kit-"] {
+            --e-global-typography-primary-font-family: PezeshketIRANSans;
+            --e-global-typography-secondary-font-family: PezeshketIRANSans;
+            --e-global-typography-text-font-family: PezeshketIRANSans;
+            --e-global-typography-accent-font-family: PezeshketIRANSans;
+        }
+        h1, h2, h3, h4, h5, h6, button, input, select, textarea {
+            font-family: inherit;
+        }
+    ';
+
+    wp_register_style( 'pezeshket-typography', false, array(), null );
+    wp_enqueue_style( 'pezeshket-typography' );
+    wp_add_inline_style( 'pezeshket-typography', $css );
+}
+add_action( 'wp_enqueue_scripts', 'pezeshket_enqueue_typography', 100 );
+
 function pezeshket_enqueue_preview_assets() {
     if ( ! is_page_template( 'templates/custom-page.php' ) ) {
         return;
