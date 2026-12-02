@@ -1,9 +1,62 @@
-<?php defined( 'ABSPATH' ) || exit; ?>
+<?php
+defined( 'ABSPATH' ) || exit;
 
-<header class="pezeshket-shell__header">
-    <div class="pezeshket-shell__inner">
-        <a href="<?php echo esc_url( home_url( '/' ) ); ?>">
-            <?php echo esc_html( get_bloginfo( 'name' ) ); ?>
+$links = require __DIR__ . '/menu-links.php';
+$uploads = wp_get_upload_dir();
+$logo = $uploads['baseurl'] . '/2024/12/Group-1875.svg';
+$online = 'https://web.pezeshket.com/app/advisers';
+?>
+
+<header class="pezeshket-header" dir="rtl" data-pezeshket-header>
+    <div class="pezeshket-header__row">
+        <a class="pezeshket-header__brand" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+            <img src="<?php echo esc_url( $logo ); ?>" width="152" height="40" alt="پزشکت" fetchpriority="high">
         </a>
+        <button type="button" class="pezeshket-header__icon pezeshket-header__toggle" aria-expanded="false" aria-controls="pezeshket-primary-nav" aria-label="منوی اصلی">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <nav class="pezeshket-header__nav" id="pezeshket-primary-nav" aria-label="منوی اصلی">
+            <a class="pezeshket-header__desktop-link" href="<?php echo esc_url( $online . '?custom=site-Ponlineheader' ); ?>">پزشکان آنلاین</a>
+            <a class="pezeshket-header__mobile-link" href="<?php echo esc_url( $online . '?custom=TsitePonlineheader' ); ?>">پزشکان آنلاین</a>
+            <?php foreach ( array( 'specialties' => 'تخصص ها', 'services' => 'خدمات پزشکت', 'about' => 'درباره ما' ) as $group => $label ) : ?>
+                <details class="pezeshket-header__dropdown">
+                    <summary>
+                        <?php echo esc_html( $label ); ?>
+                        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg>
+                    </summary>
+                    <ul class="pezeshket-header__panel pezeshket-header__panel--<?php echo esc_attr( $group ); ?>">
+                        <?php foreach ( $links[ $group ] as $index => list( $name, $url ) ) : ?>
+                            <li>
+                                <a class="<?php echo 'specialties' === $group && $index >= 24 ? esc_attr( 24 === $index ? 'pezeshket-header__outline' : 'pezeshket-header__cta' ) : ''; ?>" href="<?php echo esc_url( $url ); ?>">
+                                    <?php echo esc_html( $name ); ?>
+                                </a>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </details>
+            <?php endforeach; ?>
+            <a href="<?php echo esc_url( home_url( '/magazine' ) ); ?>">مجله سلامتی</a>
+            <a href="<?php echo esc_url( home_url( '/ثبت-نام-پزشکت/' ) ); ?>">ثبت‌نام پزشکان</a>
+        </nav>
+        <div class="pezeshket-header__actions">
+            <?php if ( '' !== $args['search'] ) : ?>
+                <button type="button" class="pezeshket-header__icon" data-search-open aria-label="جستجو" aria-haspopup="dialog" aria-controls="pezeshket-header-search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/></svg>
+                </button>
+            <?php endif; ?>
+            <a class="pezeshket-header__login" href="https://web.pezeshket.com/user/login/?custom=Site-header-login">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.5" r="4"/><ellipse cx="12" cy="17.5" rx="6" ry="4"/></svg>
+                <span>ورود/ثبت‌نام</span>
+            </a>
+        </div>
     </div>
+
+    <?php if ( '' !== $args['search'] ) : ?>
+        <dialog id="pezeshket-header-search" class="pezeshket-header__search" aria-label="جستجو در پزشکت">
+            <div class="pezeshket-header__search-content">
+                <button type="button" class="pezeshket-header__icon pezeshket-header__close" data-search-close aria-label="بستن جستجو">×</button>
+                <?php echo $args['search']; // Rendered by the search plugin. ?>
+            </div>
+        </dialog>
+    <?php endif; ?>
 </header>

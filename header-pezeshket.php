@@ -1,4 +1,11 @@
-<?php defined( 'ABSPATH' ) || exit; ?>
+<?php
+defined( 'ABSPATH' ) || exit;
+
+// Render before wp_head so the shortcode can enqueue its styles.
+$search = shortcode_exists( 'pezeshket_advanced_search' )
+    ? do_shortcode( '[pezeshket_advanced_search]' )
+    : '';
+?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -9,4 +16,4 @@
 <body <?php body_class( 'pezeshket-custom-page' ); ?>>
 <?php wp_body_open(); ?>
 
-<?php get_template_part( 'template-parts/header/site-header' ); ?>
+<?php get_template_part( 'template-parts/header/site-header', null, array( 'search' => $search ) ); ?>

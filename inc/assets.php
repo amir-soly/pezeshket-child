@@ -14,5 +14,15 @@ function pezeshket_enqueue_preview_assets() {
         array(),
         (string) filemtime( get_theme_file_path( $asset ) )
     );
+
+    $script = 'assets/js/site-header.js';
+
+    wp_enqueue_script(
+        'pezeshket-site-header',
+        get_theme_file_uri( $script ),
+        array(),
+        (string) filemtime( get_theme_file_path( $script ) ),
+        array( 'in_footer' => true, 'strategy' => 'defer' )
+    );
 }
 add_action( 'wp_enqueue_scripts', 'pezeshket_enqueue_preview_assets' );

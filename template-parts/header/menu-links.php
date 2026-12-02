@@ -1,0 +1,45 @@
+<?php
+defined( 'ABSPATH' ) || exit;
+
+return array(
+    'specialties' => array(
+        array( 'پزشک عمومی', home_url( '/مشاوره-تلفنی-با-دکتر-عمومی/' ) ),
+        array( 'متخصص زنان و زایمان', home_url( '/ویزیت-آنلاین-متخصص-زنان/' ) ),
+        array( 'متخصص اطفال و کودکان', home_url( '/مشاوره-پزشکی-کودکان/' ) ),
+        array( 'متخصص روانپزشک', home_url( '/ویزیت-تلفنی-روانپزشک/' ) ),
+        array( 'متخصص روانشناسی', home_url( '/بهترین-مشاوره-روانشناسی/' ) ),
+        array( 'متخصص مغز و اعصاب', home_url( '/ویزیت-آنلاین-متخصص-مغز-و-اعصاب/' ) ),
+        array( 'متخصص چشم پزشکی', home_url( '/ویزیت-تلفنی-متخصص-چشم-پزشکی/' ) ),
+        array( 'متخصص عفونی', home_url( '/online-disinfection-specialist/' ) ),
+        array( 'مشاور خانواده', home_url( '/مشاوره-خانواده/' ) ),
+        array( 'متخصص داخلی', home_url( '/ویزیت-آنلاین-دکتر-داخلی/' ) ),
+        array( 'متخصص کلیه و مجاری ادراری', home_url( '/ویزیت-بهترین-متخصص-کلیه/' ) ),
+        array( 'متخصص طب سنتی', home_url( '/ویزیت-تلفنی-دکتر-طب-سنتی-راهی-به-سوی-سلا/' ) ),
+        array( 'متخصص تغذیه و رژیم', home_url( '/متخصص-تغذیه-آنلاین/' ) ),
+        array( 'متخصص ریه ، آسم و آلرژی', home_url( '/ویزیت-تلفنی-متخصص-ریه/' ) ),
+        array( 'متخصص ارتوپدی', home_url( '/ویزیت-آنلاین-متخصص-ارتوپد/' ) ),
+        array( 'متخصص داروسازی', home_url( '/telephone-visit-doctor-pharmacist/' ) ),
+        array( 'متخصص دندانپزشکی', home_url( '/online-dentist/' ) ),
+        array( 'زوج درمانی', home_url( '/مشاوره-زوج-درمانی/' ) ),
+        array( 'متخصص گوش،حلق و بینی', home_url( '/دکتر-گوش-حلق-و-بینی/' ) ),
+        array( 'متخصص قلب و عروق', home_url( '/ویزیت-آنلاین-متخصص-قلب/' ) ),
+        array( 'متخصص غدد و متابولیسم', home_url( '/ویزیت-بهترین-دکتر-غدد/' ) ),
+        array( 'متخصص انکولوژی', home_url( '/online-oncologist/' ) ),
+        array( 'متخصص پوست و مو', home_url( '/ویزیت-آنلاین-متخصص-پوست-و-مو/' ) ),
+        array( 'متخصص دامپزشکی', home_url( '/مشاوره-دامپزشکی-آنلاین/' ) ),
+        array( 'مشاهده همه تخصص ها', home_url( '/doctors-online/' ) ),
+        array( 'مشاوره فوری پزشکی', 'https://web.pezeshket.com/app/medicineInstanceCall' ),
+    ),
+    'services' => array(
+        array( 'مشاوره پزشکی', 'https://web.pezeshket.com/app#1' ),
+        array( 'مشاوره روانشناسی', 'https://web.pezeshket.com/app/advisers?skill=10&custom=siteheadpsy' ),
+        array( 'ویزیت در منزل', home_url( '/ویزیت-در-منزل/' ) ),
+        array( 'خدمات سازمانی', home_url( '/همکاری-با-ما/' ) ),
+        array( 'فروشگاه سلامتی', home_url( '/فروشگاه-سلامتی/' ) ),
+    ),
+    'about' => array(
+        array( 'آشنایی با ما', home_url( '/pages/about/' ) ),
+        array( 'راهنمای کاربران', home_url( '/faq/' ) ),
+        array( 'مجوزات', home_url( '/مجوزها-و-گواهینامهها/' ) ),
+    ),
+);
