@@ -797,11 +797,15 @@ html:has(.pezeshket-header__drawer[open]) {
 
 .pezeshket-footer__social a {
     --social-icon: none;
+    --social-color: #c6cbd2;
+}
+
+.pezeshket-footer__social a:is(:hover, :focus-visible) {
+    --social-color: var(--footer-blue);
 }
 
 .pezeshket-footer__social a:is([href*="//www.aparat.com/"], [href*="//aparat.com/"]) {
     --social-icon: url(../images/footer/aparat.svg);
-    --social-color: #2284bf;
 }
 
 .pezeshket-footer__social a:is([href*="//www.youtube.com/"], [href*="//youtube.com/"]) {
@@ -825,7 +829,7 @@ html:has(.pezeshket-header__drawer[open]) {
     width: 35px;
     height: 35px;
     padding: 0;
-    background: var(--social-icon) center / 21px auto no-repeat var(--social-color, #c6cbd2);
+    background: var(--social-icon) center / 21px auto no-repeat var(--social-color);
     font-size: 0;
 }
 
