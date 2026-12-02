@@ -7,6 +7,7 @@ $online = 'https://web.pezeshket.com/app/advisers';
 ?>
 
 <header class="pezeshket-header" dir="rtl" data-pezeshket-header>
+    <?php get_template_part( 'template-parts/header/site-banner' ); ?>
     <div class="pezeshket-header__row">
         <a class="pezeshket-header__brand" href="<?php echo esc_url( home_url( '/' ) ); ?>">
             <img src="<?php echo esc_url( $logo ); ?>" width="152" height="40" alt="پزشکت" fetchpriority="high">

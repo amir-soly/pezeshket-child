@@ -466,3 +466,121 @@ html:has(.pezeshket-header__drawer[open]) {
     color: #fff;
     font-weight: 600;
 }
+
+.pezeshket-header__banner {
+    background: linear-gradient(135deg, #242650 12%, #202247 12%, #191c3e 85%, #242650 85%);
+    color: #fff;
+    text-align: center;
+}
+
+.pezeshket-header__banner .pezeshket-header__banner-desktop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(24px, 5vw, 88px);
+    min-height: 60px;
+    padding-inline: 16px;
+    font-size: clamp(16px, 1.65vw, 27px);
+    font-weight: 700;
+}
+
+.pezeshket-header__banner-desktop strong {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pezeshket-header__banner-desktop em {
+    color: #ffce35;
+    font-style: normal;
+}
+
+.pezeshket-header__banner .pezeshket-header__banner-mobile {
+    display: none;
+}
+
+@media (max-width: 1050px) {
+    .pezeshket-header__banner .pezeshket-header__banner-desktop {
+        display: none;
+    }
+
+    .pezeshket-header__banner .pezeshket-header__banner-mobile {
+        box-sizing: border-box;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+        align-items: center;
+        width: min(100%, 432px);
+        min-height: 46px;
+        margin-inline: auto;
+        padding-inline: 12px;
+        border-block-start: 1px solid #6b5933;
+        font-size: 13px;
+        line-height: 1.2;
+    }
+
+    .pezeshket-header__banner-mobile strong {
+        padding: 3px 4px;
+        border-inline: 1px solid #8fc6ea;
+    }
+
+    .pezeshket-header__banner-badges {
+        display: grid;
+        justify-items: center;
+        gap: 2px;
+        font-size: 9px;
+        white-space: nowrap;
+    }
+
+    .pezeshket-header__banner-badges > * {
+        padding: 1px 5px;
+        border-radius: 12px;
+        background: #c4eeff;
+        color: #122143;
+    }
+
+    .pezeshket-header__banner-badges b {
+        background: #f30069;
+        color: #fff;
+    }
+
+    .pezeshket-header__banner-badges b[dir="ltr"] {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    .pezeshket-header__row {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 66px;
+        padding-inline: 5px 23px;
+        gap: 4px;
+    }
+
+    .pezeshket-header__row .pezeshket-header__brand img {
+        width: 120px;
+    }
+
+    .pezeshket-header .pezeshket-header__toggle,
+    .pezeshket-header .pezeshket-header__toggle:is(:hover, :focus, :active) {
+        width: 34px;
+        border: 0;
+        background: transparent;
+        color: #222;
+    }
+
+    .pezeshket-header__toggle svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .pezeshket-header__actions [data-search-open],
+    .pezeshket-header__actions .pezeshket-header__login svg {
+        display: none;
+    }
+
+    .pezeshket-header__actions .pezeshket-header__login {
+        min-width: 114px;
+        min-height: 41px;
+        border-color: #d7d9de;
+    }
+}
