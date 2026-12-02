@@ -1,6 +1,8 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
+pezeshket_enqueue_shell_assets();
+
 // Render before wp_head so the shortcode can enqueue its styles.
 $search = shortcode_exists( 'pezeshket_advanced_search' )
     ? do_shortcode( '[pezeshket_advanced_search]' )

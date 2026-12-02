@@ -59,11 +59,7 @@ function pezeshket_enqueue_typography() {
 }
 add_action( 'wp_enqueue_scripts', 'pezeshket_enqueue_typography', 100 );
 
-function pezeshket_enqueue_preview_assets() {
-    if ( ! is_page_template( 'templates/custom-page.php' ) ) {
-        return;
-    }
-
+function pezeshket_enqueue_shell_assets() {
     $asset = 'assets/css/site-shell.css';
 
     wp_enqueue_style(
@@ -83,7 +79,6 @@ function pezeshket_enqueue_preview_assets() {
         array( 'in_footer' => true, 'strategy' => 'defer' )
     );
 }
-add_action( 'wp_enqueue_scripts', 'pezeshket_enqueue_preview_assets' );
 
 function pezeshket_is_unused_preview_asset( $src ) {
     $path = (string) wp_parse_url( $src, PHP_URL_PATH );

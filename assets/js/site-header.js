@@ -13,7 +13,6 @@ if (header) {
     const searchContent = search?.querySelector('[data-search-content]');
     const desktopSearchSlot = searchContent?.parentElement;
     const mobileSearchSlot = drawer.querySelector('[data-mobile-search]');
-    const desktopHover = window.matchMedia('(min-width: 1051px) and (hover: hover) and (pointer: fine)');
 
     function closeNavigation() {
         menuButton.setAttribute('aria-expanded', 'false');
@@ -60,21 +59,21 @@ if (header) {
 
     dropdowns.forEach((dropdown) => {
         dropdown.addEventListener('pointerenter', (event) => {
-            if (desktopHover.matches && event.pointerType === 'mouse') {
+            if (!mobile.matches && event.pointerType === 'mouse') {
                 closeOtherDropdowns(dropdown);
                 dropdown.open = true;
             }
         });
 
         dropdown.addEventListener('pointerleave', (event) => {
-            if (desktopHover.matches && event.pointerType === 'mouse'
-                && !dropdown.contains(document.activeElement)) {
+            if (!mobile.matches && event.pointerType === 'mouse'
+                && !dropdown.querySelector(':focus-visible')) {
                 dropdown.open = false;
             }
         });
 
         dropdown.querySelector('summary').addEventListener('click', (event) => {
-            if (desktopHover.matches && event.pointerType === 'mouse') {
+            if (!mobile.matches && event.pointerType === 'mouse') {
                 event.preventDefault();
                 return;
             }
@@ -83,7 +82,7 @@ if (header) {
         });
 
         dropdown.addEventListener('focusout', (event) => {
-            if (desktopHover.matches && !dropdown.contains(event.relatedTarget)
+            if (!mobile.matches && !dropdown.contains(event.relatedTarget)
                 && !dropdown.matches(':hover')) {
                 dropdown.open = false;
             }
