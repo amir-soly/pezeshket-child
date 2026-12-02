@@ -8,22 +8,21 @@ foreach ( pezeshket_footer_settings() as $key => $setting ) {
 
 $links = array(
     'footer-medical' => array(
-        'تخصص‌های پزشکی' => home_url( '/doctors-online/' ),
+        'تخصص های پزشکی' => home_url( '/doctors-online/' ),
         'پزشکان آنلاین' => 'https://web.pezeshket.com/app/advisers/?custom=footerSite',
         'پزشکان برتر' => home_url( '/team/' ),
-        'پزشکگرام' => 'https://social.pezeshket.com/app/social/social',
     ),
     'footer-services' => array(
         'مشاوره روانشناسی' => home_url( '/بهترین-مشاوره-روانشناسی/' ),
         'آزمایش در محل' => home_url( '/آزمایش-در-محل/' ),
         'ویزیت در منزل' => home_url( '/ویزیت-در-منزل/' ),
-        'خدمات داروخانه' => home_url( '/فروشگاه-سلامتی/' ),
+        'خدمات دامپزشکی' => home_url( '/مشاوره-دامپزشکی-آنلاین/' ),
     ),
     'footer-guide' => array(
         'راهنمای اپلیکیشن' => home_url( '/آموزش-اپ-پزشکت/' ),
         'قوانین و مقررات' => home_url( '/terms-and-conditions/' ),
         'سوالات متداول' => home_url( '/faq/' ),
-        'ثبت‌نام پزشک' => home_url( '/ثبت-نام-پزشکت/' ),
+        'ثبت نام پزشک' => home_url( '/ثبت-نام-پزشکت/' ),
     ),
     'footer-links' => array(
         'مجله سلامتی' => home_url( '/magazine/' ),
@@ -33,9 +32,9 @@ $links = array(
     ),
     'footer-social' => array(
         'آپارات' => 'https://www.aparat.com/m.pezeshket',
-        'یوتیوب' => 'https://www.youtube.com/@Pezeshketapplication',
         'لینکدین' => 'https://www.linkedin.com/company/pezeshket-app/',
         'اینستاگرام' => 'https://www.instagram.com/pezeshket',
+        'یوتیوب' => 'https://www.youtube.com/@Pezeshketapplication',
         'تلگرام' => 'https://t.me/pezeshket',
     ),
 );
