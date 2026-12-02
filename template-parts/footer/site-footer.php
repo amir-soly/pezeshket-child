@@ -53,10 +53,10 @@ $logo = wp_get_attachment_image_url( get_theme_mod( 'custom_logo' ), 'full' ) ?:
             </a>
             <p><?php echo esc_html( $settings['description'] ); ?></p>
             <?php if ( $settings['phone'] ) : ?>
-                <a class="pezeshket-footer__contact" href="<?php echo esc_url( $phone_url ); ?>"><span>پاسخگو و راهنمای شما:</span> <bdi><?php echo esc_html( $settings['phone'] ); ?></bdi></a>
+                <a class="pezeshket-footer__contact" href="<?php echo esc_url( $phone_url ); ?>"><span>پاسخگو و راهنمای شما:</span> <bdi dir="ltr"><?php echo esc_html( strtr( $phone, array( '0' => '۰', '1' => '۱', '2' => '۲', '3' => '۳', '4' => '۴', '5' => '۵', '6' => '۶', '7' => '۷', '8' => '۸', '9' => '۹' ) ) ); ?></bdi></a>
             <?php endif; ?>
             <?php if ( $settings['email'] ) : ?>
-                <a class="pezeshket-footer__contact" href="<?php echo esc_url( 'mailto:' . $settings['email'] ); ?>"><span>پست الکترونیک:</span> <bdi><?php echo esc_html( $settings['email'] ); ?></bdi></a>
+                <a class="pezeshket-footer__contact" href="<?php echo esc_url( 'mailto:' . $settings['email'] ); ?>"><span>پست الکترونیک:</span> <bdi dir="ltr"><?php echo esc_html( $settings['email'] ); ?></bdi></a>
             <?php endif; ?>
         </div>
 
@@ -70,41 +70,42 @@ $logo = wp_get_attachment_image_url( get_theme_mod( 'custom_logo' ), 'full' ) ?:
             <?php endforeach; ?>
             <?php get_template_part( 'template-parts/footer/app', null, $settings ); ?>
 
-            <div class="pezeshket-footer__badges">
-                <p>گواهی‌ها و تأییدیه‌های پزشکت:</p>
-                <ul>
-                    <?php foreach ( pezeshket_footer_badges() as $index => list( $file, $label, $default_url ) ) : ?>
-                        <?php
-                        $id = (int) get_theme_mod( 'pezeshket_footer_badge_' . $index );
-                        $url = get_theme_mod( 'pezeshket_footer_badge_' . $index . '_url', $default_url );
-                        $image = $id ? wp_get_attachment_image( $id, 'thumbnail', false, array( 'loading' => 'lazy' ) ) : '';
-                        if ( ! $image && $file ) {
-                            $image = sprintf( '<img src="%s" width="71" height="71" alt="%s" loading="lazy" decoding="async">', esc_url( get_theme_file_uri( 'assets/images/footer/' . $file ) ), esc_attr( $label ) );
-                        }
-                        if ( ! $image ) { continue; }
-                        ?>
-                        <li>
-                            <?php if ( $url ) : ?>
-                                <a href="<?php echo esc_url( $url ); ?>" aria-label="<?php echo esc_attr( $label ?: 'مشاهدهٔ گواهی پزشکت' ); ?>"><?php echo $image; ?></a>
-                            <?php else : ?>
-                                <?php echo $image; ?>
-                            <?php endif; ?>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
-            </div>
         </div>
 
         <nav class="pezeshket-footer__social" aria-label="شبکه‌های اجتماعی">
             <p>صفحات ما را دنبال کنید:</p>
             <?php get_template_part( 'template-parts/footer/menu', null, array( 'location' => 'footer-social', 'items' => $links['footer-social'] ) ); ?>
         </nav>
+
+        <div class="pezeshket-footer__badges">
+            <p>گواهی‌ها و تأییدیه‌های پزشکت:</p>
+            <ul>
+                <?php foreach ( pezeshket_footer_badges() as $index => list( $file, $label, $default_url ) ) : ?>
+                    <?php
+                    $id = (int) get_theme_mod( 'pezeshket_footer_badge_' . $index );
+                    $url = get_theme_mod( 'pezeshket_footer_badge_' . $index . '_url', $default_url );
+                    $image = $id ? wp_get_attachment_image( $id, 'thumbnail', false, array( 'loading' => 'lazy' ) ) : '';
+                    if ( ! $image && $file ) {
+                        $image = sprintf( '<img src="%s" width="71" height="71" alt="%s" loading="lazy" decoding="async">', esc_url( get_theme_file_uri( 'assets/images/footer/' . $file ) ), esc_attr( $label ) );
+                    }
+                    if ( ! $image ) { continue; }
+                    ?>
+                    <li>
+                        <?php if ( $url ) : ?>
+                            <a href="<?php echo esc_url( $url ); ?>" aria-label="<?php echo esc_attr( $label ?: 'مشاهدهٔ گواهی پزشکت' ); ?>"><?php echo $image; ?></a>
+                        <?php else : ?>
+                            <?php echo $image; ?>
+                        <?php endif; ?>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
     </div>
 
     <div class="pezeshket-footer__bar">
         <div class="pezeshket-footer__bar-inner">
-            <span>نیاز به پشتیبانی دارید؟ <a href="<?php echo esc_url( $settings['phone'] ? $phone_url : home_url( '/pages/contact/' ) ); ?>">با ما در ارتباط باشید.</a></span>
-            <span><?php echo esc_html( $settings['copyright'] ); ?></span>
+            <span class="pezeshket-footer__support">نیاز به پشتیبانی دارید؟ <a href="<?php echo esc_url( $settings['phone'] ? $phone_url : home_url( '/pages/contact/' ) ); ?>">با ما در ارتباط باشید.</a></span>
+            <span class="pezeshket-footer__copyright"><?php echo esc_html( $settings['copyright'] ); ?></span>
         </div>
     </div>
 </footer>
