@@ -37,6 +37,14 @@ return array(
         array( 'خدمات سازمانی', home_url( '/همکاری-با-ما/' ) ),
         array( 'فروشگاه سلامتی', home_url( '/فروشگاه-سلامتی/' ) ),
     ),
+    'mobile-services' => array(
+        array( 'مشاوره پزشکی', 'https://web.pezeshket.com/app#1' ),
+        array( 'مشاوره روانشناسی', home_url( '/بهترین-مشاوره-روانشناسی/' ) ),
+        array( 'آزمایش در منزل', home_url( '/آزمایش-در-محل/' ) ),
+        array( 'ویزیت در منزل', 'https://web.pezeshket.com/app/advisers?accepting=HOME_CARE&custom=homeCareSite' ),
+        array( 'خدمات داروخانه', home_url( '/فروشگاه-سلامتی/' ) ),
+        array( 'پرسش و پاسخ', 'https://web.pezeshket.com/app/questions/?custom=questionSite' ),
+    ),
     'about' => array(
         array( 'آشنایی با ما', home_url( '/pages/about/' ) ),
         array( 'راهنمای کاربران', home_url( '/faq/' ) ),

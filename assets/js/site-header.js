@@ -4,8 +4,12 @@ if (header) {
     const menuButton = header.querySelector('.pezeshket-header__toggle');
     const navigation = header.querySelector('nav');
     const dropdowns = [...navigation.querySelectorAll('details')];
-    const searchButton = header.querySelector('[data-search-open]');
-    const search = header.querySelector('dialog');
+    const search = header.querySelector('#pezeshket-header-search');
+    const drawer = header.querySelector('#pezeshket-mobile-menu');
+    const installLink = drawer.querySelector('.pezeshket-header__install');
+    const navPosition = navigation.previousElementSibling;
+    const mobile = window.matchMedia('(max-width: 1050px)');
+    let searchTrigger;
     const desktopHover = window.matchMedia('(min-width: 1051px) and (hover: hover) and (pointer: fine)');
 
     function closeNavigation() {
@@ -14,10 +18,26 @@ if (header) {
     }
 
     menuButton.addEventListener('click', () => {
-        if (menuButton.getAttribute('aria-expanded') === 'true') {
-            closeNavigation();
-        } else {
-            menuButton.setAttribute('aria-expanded', 'true');
+        installLink.before(navigation);
+        drawer.showModal();
+        menuButton.setAttribute('aria-expanded', 'true');
+    });
+
+    drawer.addEventListener('click', (event) => {
+        if (event.target === drawer) {
+            drawer.close();
+        }
+    });
+    drawer.addEventListener('close', () => {
+        navPosition.after(navigation);
+        closeNavigation();
+        if (!search?.open && mobile.matches) {
+            menuButton.focus();
+        }
+    });
+    mobile.addEventListener('change', () => {
+        if (!mobile.matches && drawer.open) {
+            drawer.close();
         }
     });
 
@@ -68,7 +88,7 @@ if (header) {
     });
 
     header.addEventListener('keydown', (event) => {
-        if (event.key !== 'Escape' || search?.open) {
+        if (event.key !== 'Escape' || search?.open || drawer.open) {
             return;
         }
 
@@ -83,12 +103,18 @@ if (header) {
         }
     });
 
-    if (searchButton && search) {
-        searchButton.addEventListener('click', () => {
-            closeNavigation();
-            search.showModal();
-            search.querySelector('input[type="search"], input[type="text"]')?.focus({
-                preventScroll: true,
+    if (search) {
+        header.querySelectorAll('[data-search-open]').forEach((button) => {
+            button.addEventListener('click', () => {
+                searchTrigger = drawer.open ? menuButton : button;
+                if (drawer.open) {
+                    drawer.close();
+                }
+                closeNavigation();
+                search.showModal();
+                search.querySelector('input[type="search"], input[type="text"]')?.focus({
+                    preventScroll: true,
+                });
             });
         });
 
@@ -98,6 +124,6 @@ if (header) {
                 search.close();
             }
         });
-        search.addEventListener('close', () => searchButton.focus());
+        search.addEventListener('close', () => searchTrigger?.focus());
     }
 }
