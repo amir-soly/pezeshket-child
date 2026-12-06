@@ -13,6 +13,14 @@
     box-shadow: 0 15px 40px rgb(0 0 0 / 16%);
 }
 
+#pezeshket-consultation:not([open]) {
+    display: none;
+}
+
+#pezeshket-consultation[open] {
+    display: block;
+}
+
 #pezeshket-consultation::backdrop {
     background: rgb(0 0 0 / 60%);
 }

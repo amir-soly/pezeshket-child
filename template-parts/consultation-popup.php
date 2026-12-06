@@ -3,8 +3,10 @@ defined( 'ABSPATH' ) || exit;
 
 $medical = get_theme_mod( 'pezeshket_consultation_popup_medical', 'https://web.pezeshket.com/app/advisers?skill=15&skill=34&custom=Site-popup-dakheli-omomi' );
 $psychology = get_theme_mod( 'pezeshket_consultation_popup_psychology', 'https://web.pezeshket.com/app/advisers?skill=11&skill=10&custom=Site-popup-ravanshenasi' );
+$delay = pezeshket_sanitize_consultation_popup_delay( get_theme_mod( 'pezeshket_consultation_popup_delay', 3 ) );
+$frequency = is_customize_preview() ? 'page' : get_theme_mod( 'pezeshket_consultation_popup_frequency', 'session' );
 ?>
-<dialog class="pezeshket-consultation" id="pezeshket-consultation" dir="rtl" aria-labelledby="pezeshket-consultation-title" aria-describedby="pezeshket-consultation-description">
+<dialog class="pezeshket-consultation" id="pezeshket-consultation" dir="rtl" data-delay="<?php echo esc_attr( $delay ); ?>" data-frequency="<?php echo esc_attr( $frequency ); ?>" aria-labelledby="pezeshket-consultation-title" aria-describedby="pezeshket-consultation-description">
     <div class="pezeshket-consultation__content">
         <form method="dialog">
             <button type="submit" class="pezeshket-consultation__close" aria-label="بستن پاپ‌آپ مشاوره" autofocus>×</button>
