@@ -4,6 +4,8 @@ defined( 'ABSPATH' ) || exit;
 $links = require __DIR__ . '/menu-links.php';
 $logo = get_theme_file_uri( 'assets/images/pezeshket-logo.svg' );
 $online = 'https://web.pezeshket.com/app/advisers';
+$native_search = ! empty( $args['native_search'] );
+$has_search = $native_search || '' !== $args['search'];
 ?>
 
 <header class="pezeshket-header" dir="rtl" data-pezeshket-header>
@@ -49,7 +51,7 @@ $online = 'https://web.pezeshket.com/app/advisers';
             <a href="<?php echo esc_url( home_url( '/ثبت-نام-پزشکت/' ) ); ?>">ثبت‌نام پزشکان</a>
         </nav>
         <div class="pezeshket-header__actions">
-            <?php if ( '' !== $args['search'] ) : ?>
+            <?php if ( $has_search ) : ?>
                 <button type="button" class="pezeshket-header__icon" data-search-open aria-label="جستجو" aria-haspopup="dialog" aria-controls="pezeshket-header-search">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/></svg>
                 </button>
@@ -73,19 +75,23 @@ $online = 'https://web.pezeshket.com/app/advisers';
                     </button>
                 </form>
             </div>
-            <?php if ( '' !== $args['search'] ) : ?>
+            <?php if ( $has_search ) : ?>
                 <div class="pezeshket-header__drawer-search" data-mobile-search></div>
             <?php endif; ?>
             <a class="pezeshket-header__install" href="https://web.pezeshket.com/user/login/?custom=Site--Theader-login">نصب اپلیکیشن</a>
         </div>
     </dialog>
 
-    <?php if ( '' !== $args['search'] ) : ?>
+    <?php if ( $has_search ) : ?>
         <dialog id="pezeshket-header-search" class="pezeshket-header__search" aria-label="جستجو در پزشکت">
             <div class="pezeshket-header__search-content">
                 <button type="button" class="pezeshket-header__icon pezeshket-header__close" data-search-close aria-label="بستن جستجو">×</button>
                 <div data-search-content>
-                    <?php echo $args['search']; // Rendered by the search plugin. ?>
+                    <?php if ( $native_search ) : ?>
+                        <?php get_template_part( 'template-parts/home/search' ); ?>
+                    <?php else : ?>
+                        <?php echo $args['search']; // Rendered by the search plugin. ?>
+                    <?php endif; ?>
                 </div>
             </div>
         </dialog>

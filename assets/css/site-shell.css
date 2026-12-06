@@ -1,3 +1,15 @@
+.pezeshket-custom-page {
+    --pezeshket-font-family: PezeshketIRANSans, Tahoma, sans-serif;
+}
+
+.pezeshket-custom-page :is(.pezeshket-header, .pezeshket-header dialog, .pezeshket-footer) {
+    font-family: var(--pezeshket-font-family);
+}
+
+.pezeshket-custom-page :is(button, input) {
+    font-family: inherit;
+}
+
 .pezeshket-shell__inner {
     box-sizing: border-box;
     width: min(100% - 32px, 1280px);

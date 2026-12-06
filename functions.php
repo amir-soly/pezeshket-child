@@ -2,5 +2,6 @@
 defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/inc/assets.php';
+require_once __DIR__ . '/inc/homepage.php';
 require_once __DIR__ . '/inc/footer.php';
 require_once __DIR__ . '/inc/consultation-popup.php';

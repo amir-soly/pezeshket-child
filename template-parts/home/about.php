@@ -29,7 +29,7 @@ $partnerships = array(
     </div>
     <picture class="pezeshket-home__mission-art">
         <source media="(max-width: 767px)" srcset="<?php echo esc_url( $assets . 'app-mobile.webp' ); ?>" width="700" height="536">
-        <img src="<?php echo esc_url( $assets . 'app.png' ); ?>" width="623" height="495" alt="نمای اپلیکیشن پزشکت" loading="lazy" decoding="async">
+        <img src="<?php echo esc_url( $assets . 'app.webp' ); ?>" width="623" height="495" alt="نمای اپلیکیشن پزشکت" loading="lazy" decoding="async">
     </picture>
 </section>
 
@@ -50,7 +50,7 @@ $partnerships = array(
     </ul>
 </section>
 
-<section class="pezeshket-shell__inner pezeshket-home__section pezeshket-home__partnership" data-home-carousel aria-label="همکاری با پزشکت">
+<section class="pezeshket-shell__inner pezeshket-home__section pezeshket-home__partnership" data-home-carousel data-home-autoplay="3000" aria-label="همکاری با پزشکت">
     <div class="pezeshket-home__track" id="pezeshket-partnerships" data-home-track tabindex="0" aria-label="فرصت‌های همکاری">
         <?php foreach ( $partnerships as list( $asset, $label, $url ) ) : ?>
             <a href="<?php echo esc_url( $url ); ?>">
@@ -61,5 +61,5 @@ $partnerships = array(
             </a>
         <?php endforeach; ?>
     </div>
-    <?php get_template_part( 'template-parts/home/dots', null, array( 'track' => 'pezeshket-partnerships', 'count' => count( $partnerships ) ) ); ?>
+    <?php get_template_part( 'template-parts/home/carousel-controls', null, array( 'autoplay' => true, 'track' => 'pezeshket-partnerships', 'count' => count( $partnerships ) ) ); ?>
 </section>

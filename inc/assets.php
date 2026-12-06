@@ -80,29 +80,84 @@ function pezeshket_enqueue_shell_assets() {
     );
 }
 
-function pezeshket_enqueue_home_assets() {
-    if ( ! is_page_template( 'templates/homepage.php' ) ) {
+function pezeshket_page_asset_key() {
+    if ( ! is_page() ) {
+        return '';
+    }
+
+    $template = get_page_template_slug( get_queried_object_id() );
+
+    if ( ( is_front_page() || 'templates/homepage.php' === $template )
+        && ! ( isset( $_GET['elementor-preview'] ) && current_user_can( 'edit_post', get_queried_object_id() ) ) ) {
+        return 'homepage';
+    }
+
+    return 'templates/custom-page.php' === $template ? 'preview' : '';
+}
+
+function pezeshket_use_homepage_template( $template ) {
+    if ( 'homepage' !== pezeshket_page_asset_key() ) {
+        return $template;
+    }
+
+    return get_theme_file_path( 'templates/homepage.php' );
+}
+add_filter( 'template_include', 'pezeshket_use_homepage_template', 100 );
+
+function pezeshket_enqueue_page_assets() {
+    $bundles = array(
+        'homepage' => array( 'homepage' ),
+    );
+
+    foreach ( $bundles[ pezeshket_page_asset_key() ] ?? array() as $name ) {
+        $style = "assets/css/{$name}.css";
+        $script = "assets/js/{$name}.js";
+
+        wp_enqueue_style(
+            "pezeshket-{$name}",
+            get_theme_file_uri( $style ),
+            array( 'pezeshket-site-shell' ),
+            (string) filemtime( get_theme_file_path( $style ) )
+        );
+        wp_enqueue_script(
+            "pezeshket-{$name}",
+            get_theme_file_uri( $script ),
+            array(),
+            (string) filemtime( get_theme_file_path( $script ) ),
+            array( 'in_footer' => true, 'strategy' => 'defer' )
+        );
+    }
+}
+add_action( 'wp_enqueue_scripts', 'pezeshket_enqueue_page_assets' );
+
+function pezeshket_is_unused_home_asset( $handle, $src ) {
+    if ( in_array( $handle, array(
+        'hello-elementor', 'hello-elementor-theme-style', 'hello-elementor-header-footer', 'hello-theme-frontend',
+        'wp-block-library', 'wp-block-library-theme', 'global-styles', 'classic-theme-styles',
+        'swiper', 'swiper-core', 'e-swiper', 'e-animations', 'eicons',
+    ), true ) || preg_match( '~^(?:elementor(?:[-_]|$)|eicons[-_]|wp-block-)~i', $handle ) ) {
+        return true;
+    }
+
+    return pezeshket_is_unused_preview_asset( $src )
+        || (bool) preg_match( '~/themes/hello-elementor/|/plugins/(?:elementor[^/]*|essential-addons-for-elementor[^/]*|premium-addons-for-elementor[^/]*|jet-elements[^/]*)/|/uploads/elementor/~i', (string) wp_parse_url( $src, PHP_URL_PATH ) );
+}
+
+function pezeshket_prepare_native_home() {
+    if ( 'homepage' !== pezeshket_page_asset_key() ) {
         return;
     }
 
-    $style = 'assets/css/homepage.css';
-    $script = 'assets/js/homepage.js';
+    if ( class_exists( '\Elementor\Plugin' ) && isset( \Elementor\Plugin::$instance->frontend ) ) {
+        // A saved Elementor layout can still enqueue its CSS before the native template runs.
+        remove_action( 'template_redirect', array( \Elementor\Plugin::$instance->frontend, 'init' ) );
+    }
 
-    wp_enqueue_style(
-        'pezeshket-homepage',
-        get_theme_file_uri( $style ),
-        array( 'pezeshket-site-shell' ),
-        (string) filemtime( get_theme_file_path( $style ) )
-    );
-    wp_enqueue_script(
-        'pezeshket-homepage',
-        get_theme_file_uri( $script ),
-        array(),
-        (string) filemtime( get_theme_file_path( $script ) ),
-        array( 'in_footer' => true, 'strategy' => 'defer' )
-    );
+    add_filter( 'elementor/frontend/print_google_fonts', '__return_false', PHP_INT_MAX );
+    remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+    remove_action( 'wp_enqueue_scripts', 'wp_enqueue_emoji_styles' );
 }
-add_action( 'wp_enqueue_scripts', 'pezeshket_enqueue_home_assets' );
+add_action( 'template_redirect', 'pezeshket_prepare_native_home', 0 );
 
 function pezeshket_is_unused_preview_asset( $src ) {
     $path = (string) wp_parse_url( $src, PHP_URL_PATH );
@@ -122,8 +177,10 @@ function pezeshket_is_unused_preview_asset( $src ) {
     );
 }
 
-function pezeshket_trim_preview_assets() {
-    if ( ! is_page_template( 'templates/custom-page.php' ) ) {
+function pezeshket_trim_page_assets() {
+    $page = pezeshket_page_asset_key();
+
+    if ( '' === $page ) {
         return;
     }
 
@@ -131,22 +188,35 @@ function pezeshket_trim_preview_assets() {
         foreach ( $assets->queue as $handle ) {
             $asset = $assets->registered[ $handle ] ?? null;
 
-            if ( $asset && $asset->src && pezeshket_is_unused_preview_asset( $asset->src ) ) {
+            if ( ! $asset ) {
+                continue;
+            }
+
+            $remove = 'homepage' === $page
+                ? pezeshket_is_unused_home_asset( $handle, $asset->src )
+                : ( $asset->src && pezeshket_is_unused_preview_asset( $asset->src ) );
+
+            if ( $remove ) {
                 $assets->dequeue( $handle );
             }
         }
     }
 }
-add_action( 'wp_enqueue_scripts', 'pezeshket_trim_preview_assets', PHP_INT_MAX );
-add_action( 'wp_print_footer_scripts', 'pezeshket_trim_preview_assets', 0 );
+add_action( 'wp_enqueue_scripts', 'pezeshket_trim_page_assets', PHP_INT_MAX );
+add_action( 'wp_print_styles', 'pezeshket_trim_page_assets', PHP_INT_MAX );
+add_action( 'wp_print_scripts', 'pezeshket_trim_page_assets', PHP_INT_MAX );
+add_action( 'wp_print_footer_scripts', 'pezeshket_trim_page_assets', 9 );
 
-function pezeshket_skip_unused_preview_asset_tag( $tag, $handle, $src ) {
+function pezeshket_skip_unused_page_asset_tag( $tag, $handle, $src ) {
     // WordPress can pull a dequeued file back in as a dependency.
-    if ( is_page_template( 'templates/custom-page.php' ) && pezeshket_is_unused_preview_asset( $src ) ) {
+    $page = pezeshket_page_asset_key();
+
+    if ( ( 'homepage' === $page && pezeshket_is_unused_home_asset( $handle, $src ) )
+        || ( 'preview' === $page && pezeshket_is_unused_preview_asset( $src ) ) ) {
         return '';
     }
 
     return $tag;
 }
-add_filter( 'script_loader_tag', 'pezeshket_skip_unused_preview_asset_tag', PHP_INT_MAX, 3 );
-add_filter( 'style_loader_tag', 'pezeshket_skip_unused_preview_asset_tag', PHP_INT_MAX, 3 );
+add_filter( 'script_loader_tag', 'pezeshket_skip_unused_page_asset_tag', PHP_INT_MAX, 3 );
+add_filter( 'style_loader_tag', 'pezeshket_skip_unused_page_asset_tag', PHP_INT_MAX, 3 );
