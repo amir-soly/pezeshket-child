@@ -9,7 +9,7 @@ if (header) {
     const installLink = drawer.querySelector('.pezeshket-header__install');
     const navPosition = navigation.previousElementSibling;
     const mobile = window.matchMedia('(max-width: 1050px)');
-    const searchButton = header.querySelector('[data-search-open]');
+    const searchButtons = document.querySelectorAll('[data-search-open]');
     const searchContent = search?.querySelector('[data-search-content]');
     const desktopSearchSlot = searchContent?.parentElement;
     const mobileSearchSlot = drawer.querySelector('[data-mobile-search]');
@@ -111,13 +111,25 @@ if (header) {
         }
     });
 
-    if (search && searchButton) {
-        searchButton.addEventListener('click', () => {
-            closeNavigation();
-            desktopSearchSlot.append(searchContent);
-            search.showModal();
-            searchContent.querySelector('input[type="search"], input[type="text"]')?.focus({
-                preventScroll: true,
+    if (search && searchButtons.length) {
+        let searchTrigger;
+
+        searchButtons.forEach((button) => {
+            button.setAttribute('aria-haspopup', 'dialog');
+            button.setAttribute('aria-controls', search.id);
+            button.addEventListener('click', (event) => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+                    return;
+                }
+
+                event.preventDefault();
+                searchTrigger = button;
+                closeNavigation();
+                desktopSearchSlot.append(searchContent);
+                search.showModal();
+                searchContent.querySelector('input[type="search"], input[type="text"]')?.focus({
+                    preventScroll: true,
+                });
             });
         });
 
@@ -127,6 +139,6 @@ if (header) {
                 search.close();
             }
         });
-        search.addEventListener('close', () => searchButton.focus());
+        search.addEventListener('close', () => searchTrigger?.focus());
     }
 }

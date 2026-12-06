@@ -80,6 +80,30 @@ function pezeshket_enqueue_shell_assets() {
     );
 }
 
+function pezeshket_enqueue_home_assets() {
+    if ( ! is_page_template( 'templates/homepage.php' ) ) {
+        return;
+    }
+
+    $style = 'assets/css/homepage.css';
+    $script = 'assets/js/homepage.js';
+
+    wp_enqueue_style(
+        'pezeshket-homepage',
+        get_theme_file_uri( $style ),
+        array( 'pezeshket-site-shell' ),
+        (string) filemtime( get_theme_file_path( $style ) )
+    );
+    wp_enqueue_script(
+        'pezeshket-homepage',
+        get_theme_file_uri( $script ),
+        array(),
+        (string) filemtime( get_theme_file_path( $script ) ),
+        array( 'in_footer' => true, 'strategy' => 'defer' )
+    );
+}
+add_action( 'wp_enqueue_scripts', 'pezeshket_enqueue_home_assets' );
+
 function pezeshket_is_unused_preview_asset( $src ) {
     $path = (string) wp_parse_url( $src, PHP_URL_PATH );
 
