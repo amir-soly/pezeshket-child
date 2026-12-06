@@ -88,7 +88,7 @@ $has_search = $native_search || '' !== $args['search'];
                 <button type="button" class="pezeshket-header__icon pezeshket-header__close" data-search-close aria-label="بستن جستجو">×</button>
                 <div data-search-content>
                     <?php if ( $native_search ) : ?>
-                        <?php get_template_part( 'template-parts/home/search' ); ?>
+                        <?php get_template_part( 'template-parts/header/search' ); ?>
                     <?php else : ?>
                         <?php echo $args['search']; // Rendered by the search plugin. ?>
                     <?php endif; ?>

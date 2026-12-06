@@ -42,9 +42,9 @@ $services = array(
     </ul>
 </nav>
 
-<section class="pezeshket-shell__inner pezeshket-home__section pezeshket-home__campaign" data-home-carousel data-home-autoplay="5000" aria-label="پیشنهادهای پزشکت">
-    <div class="pezeshket-home__track pezeshket-home__banner-track" id="pezeshket-campaigns" data-home-track tabindex="0" aria-label="بنرهای پزشکت" aria-describedby="pezeshket-campaign-help">
-        <a href="https://web.pezeshket.com/app/advisers?custom=site-banner-shab" data-home-mobile-href="https://web.pezeshket.com/app/advisers?custom=site-banner-onyas">
+<section class="pezeshket-shell__inner pezeshket-home__section pezeshket-home__campaign" data-pezeshket-carousel data-pezeshket-autoplay="5000" aria-label="پیشنهادهای پزشکت">
+    <div class="pezeshket-home__track pezeshket-home__banner-track" id="pezeshket-campaigns" data-pezeshket-track tabindex="0" aria-label="بنرهای پزشکت" aria-describedby="pezeshket-campaign-help">
+        <a href="https://web.pezeshket.com/app/advisers?custom=site-banner-shab" data-pezeshket-mobile-href="https://web.pezeshket.com/app/advisers?custom=site-banner-onyas">
             <picture>
                 <source media="(max-width: 767px)" srcset="<?php echo esc_url( $assets . 'campaign-mobile.webp' ); ?>" width="1659" height="948">
                 <img src="<?php echo esc_url( $assets . 'campaign.webp' ); ?>" width="1260" height="255" alt="مشاوره با پزشکان و روانشناسان پزشکت از ۱۲ شب تا ۸ صبح" loading="lazy" decoding="async">
@@ -57,15 +57,15 @@ $services = array(
             </picture>
         </a>
     </div>
-    <?php get_template_part( 'template-parts/home/carousel-help', null, array( 'id' => 'pezeshket-campaign-help' ) ); ?>
+    <?php get_template_part( 'template-parts/carousel-help', null, array( 'id' => 'pezeshket-campaign-help' ) ); ?>
 </section>
 
-<section class="pezeshket-shell__inner pezeshket-home__section pezeshket-home__specialties" data-home-carousel aria-labelledby="pezeshket-specialties">
+<section class="pezeshket-shell__inner pezeshket-home__section pezeshket-home__specialties" data-pezeshket-carousel aria-labelledby="pezeshket-specialties">
     <div class="pezeshket-home__section-heading">
         <p>بیش از ۸۰ تخصص درمانی</p>
         <h2 id="pezeshket-specialties">به چه تخصصی نیاز دارید؟</h2>
     </div>
-    <ul class="pezeshket-home__track pezeshket-home__specialty-list" id="pezeshket-specialty-list" data-home-track aria-label="تخصص‌های پزشکی">
+    <ul class="pezeshket-home__track pezeshket-home__specialty-list" id="pezeshket-specialty-list" data-pezeshket-track aria-label="تخصص‌های پزشکی">
         <?php foreach ( $specialties as list( $title, $image, $skill, $campaign ) ) : ?>
             <?php $url = pezeshket_home_specialty_url( $skill, $campaign ); ?>
             <li>

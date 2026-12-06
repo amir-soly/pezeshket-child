@@ -10,12 +10,12 @@ $reviews = array(
 );
 ?>
 
-<section class="pezeshket-shell__inner pezeshket-home__section pezeshket-home__reviews" data-home-carousel data-home-autoplay="5000" aria-labelledby="pezeshket-reviews">
+<section class="pezeshket-shell__inner pezeshket-home__section pezeshket-home__reviews" data-pezeshket-carousel data-pezeshket-autoplay="5000" aria-labelledby="pezeshket-reviews">
     <div class="pezeshket-home__section-heading">
         <p>پزشکت در کنار شما ...</p>
         <h2 id="pezeshket-reviews">گوشه‌ای از دیدگاه کاربران</h2>
     </div>
-    <div class="pezeshket-home__track pezeshket-home__review-list" id="pezeshket-review-list" data-home-track tabindex="0" aria-label="دیدگاه کاربران پزشکت" aria-describedby="pezeshket-review-help">
+    <div class="pezeshket-home__track pezeshket-home__review-list" id="pezeshket-review-list" data-pezeshket-track tabindex="0" aria-label="دیدگاه کاربران پزشکت" aria-describedby="pezeshket-review-help">
         <?php foreach ( $reviews as list( $rating, $review, $author, $date ) ) : ?>
             <figure class="pezeshket-home__review">
                 <p class="pezeshket-home__rating">
@@ -27,7 +27,7 @@ $reviews = array(
             </figure>
         <?php endforeach; ?>
     </div>
-    <?php get_template_part( 'template-parts/home/carousel-help', null, array( 'id' => 'pezeshket-review-help' ) ); ?>
+    <?php get_template_part( 'template-parts/carousel-help', null, array( 'id' => 'pezeshket-review-help' ) ); ?>
     <?php get_template_part( 'template-parts/home/carousel-controls', null, array( 'track' => 'pezeshket-review-list', 'count' => count( $reviews ) ) ); ?>
 </section>
 

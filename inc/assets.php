@@ -60,6 +60,10 @@ function pezeshket_enqueue_typography() {
 add_action( 'wp_enqueue_scripts', 'pezeshket_enqueue_typography', 100 );
 
 function pezeshket_enqueue_shell_assets() {
+    if ( is_embed() || is_feed() || pezeshket_is_elementor_preview() ) {
+        return;
+    }
+
     $asset = 'assets/css/site-shell.css';
 
     wp_enqueue_style(
@@ -78,7 +82,22 @@ function pezeshket_enqueue_shell_assets() {
         (string) filemtime( get_theme_file_path( $script ) ),
         array( 'in_footer' => true, 'strategy' => 'defer' )
     );
+
+    if ( count( pezeshket_header_banner_slides() ) > 1 || 'homepage' === pezeshket_page_asset_key() ) {
+        $carousel = 'assets/js/carousel.js';
+        wp_enqueue_script(
+            'pezeshket-carousel',
+            get_theme_file_uri( $carousel ),
+            array(),
+            (string) filemtime( get_theme_file_path( $carousel ) ),
+            array( 'in_footer' => true, 'strategy' => 'defer' )
+        );
+    }
+
+    // Let the search shortcode register its styles before WordPress prints the head.
+    pezeshket_header_search_html();
 }
+add_action( 'wp_enqueue_scripts', 'pezeshket_enqueue_shell_assets' );
 
 function pezeshket_page_asset_key() {
     if ( ! is_page() ) {
@@ -87,8 +106,7 @@ function pezeshket_page_asset_key() {
 
     $template = get_page_template_slug( get_queried_object_id() );
 
-    if ( ( is_front_page() || 'templates/homepage.php' === $template )
-        && ! ( isset( $_GET['elementor-preview'] ) && current_user_can( 'edit_post', get_queried_object_id() ) ) ) {
+    if ( ( is_front_page() || 'templates/homepage.php' === $template ) && ! pezeshket_is_elementor_preview() ) {
         return 'homepage';
     }
 
@@ -111,20 +129,12 @@ function pezeshket_enqueue_page_assets() {
 
     foreach ( $bundles[ pezeshket_page_asset_key() ] ?? array() as $name ) {
         $style = "assets/css/{$name}.css";
-        $script = "assets/js/{$name}.js";
 
         wp_enqueue_style(
             "pezeshket-{$name}",
             get_theme_file_uri( $style ),
             array( 'pezeshket-site-shell' ),
             (string) filemtime( get_theme_file_path( $style ) )
-        );
-        wp_enqueue_script(
-            "pezeshket-{$name}",
-            get_theme_file_uri( $script ),
-            array(),
-            (string) filemtime( get_theme_file_path( $script ) ),
-            array( 'in_footer' => true, 'strategy' => 'defer' )
         );
     }
 }

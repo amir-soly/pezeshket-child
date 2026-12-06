@@ -1,8 +1,4 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
-get_template_part( 'template-parts/footer/site-footer' );
-wp_footer();
-?>
-</body>
-</html>
+require __DIR__ . '/footer.php';

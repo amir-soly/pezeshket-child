@@ -18,7 +18,7 @@ function pezeshket_consultation_popup_post_rule( $post_id ) {
 function pezeshket_consultation_popup_visible() {
     if ( ! get_theme_mod( 'pezeshket_consultation_popup_enabled', true )
         || is_404() || is_feed() || is_embed()
-        || ( isset( $_GET['elementor-preview'] ) && current_user_can( 'edit_post', get_queried_object_id() ) ) ) {
+        || pezeshket_is_elementor_preview() ) {
         return false;
     }
 

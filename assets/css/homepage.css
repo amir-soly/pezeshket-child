@@ -15,37 +15,6 @@
     white-space: nowrap;
 }
 
-.pezeshket-home-search input {
-    inline-size: 100%;
-    padding: 11px 14px;
-    border: 1px solid #d5e0e9;
-    border-radius: 12px;
-    font-size: 14px;
-}
-
-.pezeshket-home-search ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
-    margin: 10px 0;
-    padding: 0;
-    list-style: none;
-}
-
-.pezeshket-home-search a {
-    display: block;
-    padding: 6px 9px;
-    border-radius: 8px;
-    background: #f3f8fc;
-    font-size: 13px;
-}
-
-.pezeshket-home-search .pezeshket-home-search__all {
-    background: #e8f4ff;
-    color: #125f97;
-    text-align: center;
-}
-
 .pezeshket-home {
     --home-ink: #202630;
     --home-muted: #526074;

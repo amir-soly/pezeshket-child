@@ -1,19 +1,34 @@
-<?php defined( 'ABSPATH' ) || exit; ?>
+<?php
+defined( 'ABSPATH' ) || exit;
 
-<div class="pezeshket-header__banner">
-    <a class="pezeshket-header__banner-desktop" href="https://web.pezeshket.com/app/advisers?custom=site-top-banner-pc-shab">
-        <strong>پزشکت بیداره! <span aria-hidden="true">⏰</span></strong>
-        <span>شیفت شب پزشکان و روانشناسان از ساعت <em>۱۲ شب</em> تا <em>۸ صبح</em></span>
-    </a>
-    <a class="pezeshket-header__banner-mobile" href="https://web.pezeshket.com/app/advisers?custom=site-top-banner">
-        <span class="pezeshket-header__banner-badges">
-            <span>کد تخفیف</span>
-            <b dir="ltr">bvzds</b>
-        </span>
-        <strong>آخر هفته دکتر لازم شدی<br>با اپ پزشکت!</strong>
-        <span class="pezeshket-header__banner-badges">
-            <span>مشاوره با بیمه تکمیلی</span>
-            <b>دریافت مشاوره ←</b>
-        </span>
-    </a>
+$slides = pezeshket_header_banner_slides();
+if ( ! $slides ) {
+    return;
+}
+
+$has_carousel = count( $slides ) > 1;
+?>
+<div class="pezeshket-header__banner"<?php if ( $has_carousel ) : ?> data-pezeshket-carousel data-pezeshket-autoplay="5000" data-pezeshket-mobile-autoplay="3000" data-pezeshket-loop<?php endif; ?>>
+    <div class="pezeshket-header__banner-track" data-pezeshket-track<?php if ( $has_carousel ) : ?> tabindex="0" role="region" aria-label="پیشنهادهای پزشکت" aria-describedby="pezeshket-header-banner-help"<?php endif; ?>>
+        <?php foreach ( $slides as $index => $slide ) : ?>
+            <?php
+            list( $src, $width, $height, $srcset ) = $slide['desktop'];
+            $tag = $slide['url'] || $slide['mobile_url'] ? 'a' : 'div';
+            ?>
+            <<?php echo $tag; ?> class="pezeshket-header__banner-slide" style="--banner-background:<?php echo esc_attr( $slide['background'] ); ?>"
+                <?php if ( 'a' === $tag ) : ?> href="<?php echo esc_url( $slide['url'] ?: $slide['mobile_url'] ); ?>"<?php endif; ?>
+                <?php if ( $slide['mobile_url'] ) : ?> data-pezeshket-mobile-href="<?php echo esc_url( $slide['mobile_url'] ); ?>"<?php endif; ?>>
+                <picture>
+                    <?php if ( $slide['mobile'] ) : ?>
+                        <?php list( , $mobile_width, $mobile_height, $mobile_srcset ) = $slide['mobile']; ?>
+                        <source media="(max-width: 767px)" srcset="<?php echo esc_attr( $mobile_srcset ); ?>" sizes="100vw" width="<?php echo esc_attr( $mobile_width ); ?>" height="<?php echo esc_attr( $mobile_height ); ?>">
+                    <?php endif; ?>
+                    <img src="<?php echo esc_url( $src ); ?>" srcset="<?php echo esc_attr( $srcset ); ?>" sizes="100vw" width="<?php echo esc_attr( $width ); ?>" height="<?php echo esc_attr( $height ); ?>" alt="<?php echo esc_attr( $slide['label'] ); ?>" loading="<?php echo 0 === $index ? 'eager' : 'lazy'; ?>" decoding="async">
+                </picture>
+            </<?php echo $tag; ?>>
+        <?php endforeach; ?>
+    </div>
+    <?php if ( $has_carousel ) : ?>
+        <?php get_template_part( 'template-parts/carousel-help', null, array( 'id' => 'pezeshket-header-banner-help' ) ); ?>
+    <?php endif; ?>
 </div>

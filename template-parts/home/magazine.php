@@ -25,14 +25,14 @@ if ( ! $articles ) {
 ?>
 
 <section class="pezeshket-home__section pezeshket-home__magazine" aria-labelledby="pezeshket-magazine">
-    <div class="pezeshket-shell__inner pezeshket-home__magazine-inner" data-home-carousel data-home-autoplay="5000">
+    <div class="pezeshket-shell__inner pezeshket-home__magazine-inner" data-pezeshket-carousel data-pezeshket-autoplay="5000">
         <div class="pezeshket-home__section-heading">
             <p>مجله سلامتی و دانستنی</p>
             <h2 id="pezeshket-magazine">تازه‌ترین مطالب حوزه سلامت را در پزشکت دنبال کنید.</h2>
             <a class="pezeshket-home__button pezeshket-home__button--compact" href="https://pezeshket.com/magazine/">همه مطالب <span aria-hidden="true">←</span></a>
         </div>
         <div>
-            <div class="pezeshket-home__track pezeshket-home__article-list" id="pezeshket-article-list" data-home-track tabindex="0" aria-label="مطالب مجله" aria-describedby="pezeshket-magazine-help">
+            <div class="pezeshket-home__track pezeshket-home__article-list" id="pezeshket-article-list" data-pezeshket-track tabindex="0" aria-label="مطالب مجله" aria-describedby="pezeshket-magazine-help">
                 <?php foreach ( $articles as $article ) : ?>
                     <article class="pezeshket-home__article">
                         <a class="pezeshket-home__article-image" href="<?php echo esc_url( $article['url'] ); ?>" aria-label="<?php echo esc_attr( $article['title'] ); ?>">
@@ -51,7 +51,7 @@ if ( ! $articles ) {
                     </article>
                 <?php endforeach; ?>
             </div>
-            <?php get_template_part( 'template-parts/home/carousel-help', null, array( 'id' => 'pezeshket-magazine-help' ) ); ?>
+            <?php get_template_part( 'template-parts/carousel-help', null, array( 'id' => 'pezeshket-magazine-help' ) ); ?>
             <?php get_template_part( 'template-parts/home/carousel-controls', null, array( 'track' => 'pezeshket-article-list' ) ); ?>
         </div>
     </div>

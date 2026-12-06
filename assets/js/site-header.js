@@ -1,6 +1,7 @@
-const header = document.querySelector('[data-pezeshket-header]');
+const pezeshketSiteHeader = document.querySelector('[data-pezeshket-header]');
 
-if (header) {
+if (pezeshketSiteHeader) {
+    const header = pezeshketSiteHeader;
     const menuButton = header.querySelector('.pezeshket-header__toggle');
     const navigation = header.querySelector('nav');
     const dropdowns = [...navigation.querySelectorAll('details')];
@@ -142,3 +143,30 @@ if (header) {
         search.addEventListener('close', () => searchTrigger?.focus());
     }
 }
+
+document.querySelectorAll('[data-pezeshket-header-search]').forEach((search) => {
+    const input = search.querySelector('input');
+    const items = [...search.querySelectorAll('li')];
+    const empty = search.querySelector('[data-pezeshket-header-search-empty]');
+    const normalize = (value) => value.replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[\s\u200c]/g, '');
+
+    input.addEventListener('input', () => {
+        const query = normalize(input.value);
+        items.forEach((item) => { item.hidden = !normalize(item.textContent).includes(query); });
+        empty.hidden = items.some((item) => !item.hidden);
+    });
+    input.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            input.closest('dialog')?.close();
+        }
+    });
+});
+
+const pezeshketBannerMobile = window.matchMedia('(max-width: 767px)');
+document.querySelectorAll('[data-pezeshket-mobile-href]').forEach((link) => {
+    const desktopHref = link.href;
+    const updateHref = () => { link.href = pezeshketBannerMobile.matches ? link.dataset.pezeshketMobileHref : desktopHref; };
+    pezeshketBannerMobile.addEventListener('change', updateHref);
+    updateHref();
+});
