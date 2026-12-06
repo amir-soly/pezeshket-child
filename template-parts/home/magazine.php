@@ -32,7 +32,7 @@ if ( ! $articles ) {
             <a class="pezeshket-home__button pezeshket-home__button--compact" href="https://pezeshket.com/magazine/">همه مطالب <span aria-hidden="true">←</span></a>
         </div>
         <div>
-            <div class="pezeshket-home__track pezeshket-home__article-list" id="pezeshket-article-list" data-home-track tabindex="0" aria-label="مطالب مجله">
+            <div class="pezeshket-home__track pezeshket-home__article-list" id="pezeshket-article-list" data-home-track tabindex="0" aria-label="مطالب مجله" aria-describedby="pezeshket-magazine-help">
                 <?php foreach ( $articles as $article ) : ?>
                     <article class="pezeshket-home__article">
                         <a class="pezeshket-home__article-image" href="<?php echo esc_url( $article['url'] ); ?>" aria-label="<?php echo esc_attr( $article['title'] ); ?>">
@@ -51,7 +51,8 @@ if ( ! $articles ) {
                     </article>
                 <?php endforeach; ?>
             </div>
-            <?php get_template_part( 'template-parts/home/carousel-controls', null, array( 'autoplay' => true, 'track' => 'pezeshket-article-list', 'count' => count( $articles ) ) ); ?>
+            <?php get_template_part( 'template-parts/home/carousel-help', null, array( 'id' => 'pezeshket-magazine-help' ) ); ?>
+            <?php get_template_part( 'template-parts/home/carousel-controls', null, array( 'track' => 'pezeshket-article-list' ) ); ?>
         </div>
     </div>
 </section>

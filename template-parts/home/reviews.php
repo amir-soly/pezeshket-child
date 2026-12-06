@@ -15,7 +15,7 @@ $reviews = array(
         <p>پزشکت در کنار شما ...</p>
         <h2 id="pezeshket-reviews">گوشه‌ای از دیدگاه کاربران</h2>
     </div>
-    <div class="pezeshket-home__track pezeshket-home__review-list" id="pezeshket-review-list" data-home-track tabindex="0" aria-label="دیدگاه کاربران پزشکت">
+    <div class="pezeshket-home__track pezeshket-home__review-list" id="pezeshket-review-list" data-home-track tabindex="0" aria-label="دیدگاه کاربران پزشکت" aria-describedby="pezeshket-review-help">
         <?php foreach ( $reviews as list( $rating, $review, $author, $date ) ) : ?>
             <figure class="pezeshket-home__review">
                 <p class="pezeshket-home__rating">
@@ -27,7 +27,8 @@ $reviews = array(
             </figure>
         <?php endforeach; ?>
     </div>
-    <?php get_template_part( 'template-parts/home/carousel-controls', null, array( 'autoplay' => true, 'track' => 'pezeshket-review-list', 'count' => count( $reviews ) ) ); ?>
+    <?php get_template_part( 'template-parts/home/carousel-help', null, array( 'id' => 'pezeshket-review-help' ) ); ?>
+    <?php get_template_part( 'template-parts/home/carousel-controls', null, array( 'track' => 'pezeshket-review-list', 'count' => count( $reviews ) ) ); ?>
 </section>
 
 <section class="pezeshket-shell__inner pezeshket-home__section pezeshket-home__support" aria-labelledby="pezeshket-support">

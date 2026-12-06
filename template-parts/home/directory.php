@@ -42,21 +42,22 @@ $services = array(
     </ul>
 </nav>
 
-<section class="pezeshket-shell__inner pezeshket-home__section pezeshket-home__campaign" aria-label="پیشنهادهای پزشکت">
-    <a class="pezeshket-home__campaign-desktop" href="https://web.pezeshket.com/app/advisers?custom=site-banner-shab">
-        <img src="<?php echo esc_url( $assets . 'campaign.webp' ); ?>" width="1260" height="255" alt="مشاوره با پزشکان و روانشناسان پزشکت از ۱۲ شب تا ۸ صبح" loading="lazy" decoding="async">
-    </a>
-    <div class="pezeshket-home__campaign-mobile" data-home-carousel data-home-autoplay="5000">
-        <div class="pezeshket-home__track" id="pezeshket-campaigns" data-home-track tabindex="0" aria-label="بنرهای پزشکت">
-            <a href="https://web.pezeshket.com/app/advisers?custom=site-banner-onyas">
-                <img src="<?php echo esc_url( $assets . 'campaign-mobile.webp' ); ?>" width="1659" height="948" alt="مشاوره با پزشکان و روانشناسان پزشکت از ۱۲ شب تا ۸ صبح" loading="lazy" decoding="async">
-            </a>
-            <a href="https://pezeshket.com/فروشگاه-سلامتی/">
-                <img src="<?php echo esc_url( $assets . 'campaign-shop-mobile.webp' ); ?>" width="700" height="400" alt="پیشنهاد فروشگاه سلامتی پزشکت" loading="lazy" decoding="async">
-            </a>
-        </div>
-        <?php get_template_part( 'template-parts/home/carousel-controls', null, array( 'autoplay' => true, 'track' => 'pezeshket-campaigns', 'count' => 2 ) ); ?>
+<section class="pezeshket-shell__inner pezeshket-home__section pezeshket-home__campaign" data-home-carousel data-home-autoplay="5000" aria-label="پیشنهادهای پزشکت">
+    <div class="pezeshket-home__track pezeshket-home__banner-track" id="pezeshket-campaigns" data-home-track tabindex="0" aria-label="بنرهای پزشکت" aria-describedby="pezeshket-campaign-help">
+        <a href="https://web.pezeshket.com/app/advisers?custom=site-banner-shab" data-home-mobile-href="https://web.pezeshket.com/app/advisers?custom=site-banner-onyas">
+            <picture>
+                <source media="(max-width: 767px)" srcset="<?php echo esc_url( $assets . 'campaign-mobile.webp' ); ?>" width="1659" height="948">
+                <img src="<?php echo esc_url( $assets . 'campaign.webp' ); ?>" width="1260" height="255" alt="مشاوره با پزشکان و روانشناسان پزشکت از ۱۲ شب تا ۸ صبح" loading="lazy" decoding="async">
+            </picture>
+        </a>
+        <a href="https://pezeshket.com/فروشگاه-سلامتی/">
+            <picture>
+                <source media="(max-width: 767px)" srcset="<?php echo esc_url( $assets . 'campaign-shop-mobile.webp' ); ?>" width="700" height="400">
+                <img src="<?php echo esc_url( $assets . 'campaign-shop.webp' ); ?>" width="2520" height="510" alt="پیشنهاد روز مادر در فروشگاه سلامتی پزشکت" loading="lazy" decoding="async">
+            </picture>
+        </a>
     </div>
+    <?php get_template_part( 'template-parts/home/carousel-help', null, array( 'id' => 'pezeshket-campaign-help' ) ); ?>
 </section>
 
 <section class="pezeshket-shell__inner pezeshket-home__section pezeshket-home__specialties" data-home-carousel aria-labelledby="pezeshket-specialties">
@@ -75,6 +76,6 @@ $services = array(
             </li>
         <?php endforeach; ?>
     </ul>
-    <?php get_template_part( 'template-parts/home/carousel-controls', null, array( 'track' => 'pezeshket-specialty-list', 'count' => count( $specialties ) ) ); ?>
+    <?php get_template_part( 'template-parts/home/carousel-controls', null, array( 'track' => 'pezeshket-specialty-list' ) ); ?>
     <a class="pezeshket-home__all" href="https://pezeshket.com/doctors-online/">مشاهده همه <span aria-hidden="true">←</span></a>
 </section>

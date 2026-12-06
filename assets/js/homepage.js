@@ -4,9 +4,9 @@ document.querySelectorAll('[data-home-carousel]').forEach((carousel) => {
     const track = carousel.querySelector('[data-home-track]');
     const controls = carousel.querySelector('[data-home-controls]');
     const slides = [...track.children];
-    const dots = [...controls.querySelectorAll('[data-home-dot]')];
-    const steps = [...controls.querySelectorAll('[data-home-step]')];
-    const pause = controls.querySelector('[data-home-pause]');
+    const dots = [...carousel.querySelectorAll('[data-home-dot]')];
+    const steps = [...carousel.querySelectorAll('[data-home-step]')];
+    const playbackStatus = carousel.querySelector('[data-home-playback-status]');
     const delay = Number(carousel.dataset.homeAutoplay);
     let offsets = [];
     let last = 0;
@@ -14,6 +14,7 @@ document.querySelectorAll('[data-home-carousel]').forEach((carousel) => {
     let timer;
     let frame;
     let visible = false;
+    let direction = 1;
     let paused = false;
     let hovered = false;
     let pointer;
@@ -34,16 +35,11 @@ document.querySelectorAll('[data-home-carousel]').forEach((carousel) => {
             }
         });
         steps.forEach((button) => {
-            button.disabled = !delay && (Number(button.dataset.homeStep) < 0 ? active === 0 : active === last);
+            button.disabled = Number(button.dataset.homeStep) < 0 ? active === 0 : active === last;
         });
     }
 
     function measure() {
-        if (!track.clientWidth || !slides.length) {
-            controls.hidden = true;
-            return;
-        }
-
         const limit = track.scrollWidth - track.clientWidth;
         const start = slides[0].getBoundingClientRect().right;
 
@@ -54,40 +50,41 @@ document.querySelectorAll('[data-home-carousel]').forEach((carousel) => {
             last = offsets.length - 1;
         }
 
-        controls.hidden = limit < 2;
+        if (controls) {
+            controls.hidden = limit < 2;
+        }
         track.tabIndex = limit < 2 ? -1 : 0;
         dots.forEach((dot, index) => { dot.hidden = index > last; });
         syncControls();
     }
 
     function goTo(index) {
-        const wrap = delay && (index < 0 || index > last);
-        const next = wrap ? (index + last + 1) % (last + 1) : Math.max(0, Math.min(last, index));
+        const next = Math.max(0, Math.min(last, index));
         track.scrollTo({
             left: -offsets[next],
-            behavior: wrap || homeReducedMotion.matches ? 'instant' : 'smooth',
+            behavior: homeReducedMotion.matches ? 'instant' : 'smooth',
         });
     }
 
     function schedule() {
         clearTimeout(timer);
-        if (!delay || controls.hidden || paused || hovered || !visible || document.hidden
-            || (carousel.contains(document.activeElement) && document.activeElement !== pause) || homeReducedMotion.matches) {
+        if (!delay || !last || paused || hovered || !visible || document.hidden
+            || carousel.contains(document.activeElement) || homeReducedMotion.matches) {
             return;
         }
 
         timer = setTimeout(() => {
-            goTo(active + 1);
+            // Turn around at the end so autoplay never jumps across the whole row.
+            if (active === last || active === 0) {
+                direction = active === last ? -1 : 1;
+            }
+            goTo(active + direction);
             schedule();
         }, delay);
     }
 
     function setPaused(value) {
         paused = value;
-        if (pause) {
-            pause.setAttribute('aria-label', paused ? 'شروع پخش خودکار' : 'توقف پخش خودکار');
-            pause.firstElementChild.textContent = paused ? '▶' : 'Ⅱ';
-        }
         schedule();
     }
 
@@ -100,14 +97,22 @@ document.querySelectorAll('[data-home-carousel]').forEach((carousel) => {
         goTo(active + Number(button.dataset.homeStep));
     }));
     track.addEventListener('keydown', (event) => {
-        if (event.target !== track || !['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) {
+        if (event.target !== track || !last) {
+            return;
+        }
+        if (event.key === ' ' && delay && !homeReducedMotion.matches) {
+            event.preventDefault();
+            setPaused(!paused);
+            playbackStatus.textContent = paused ? 'پخش خودکار متوقف شد.' : 'پخش خودکار فعال شد.';
             return;
         }
 
-        event.preventDefault();
-        setPaused(true);
         const index = { ArrowRight: active - 1, ArrowLeft: active + 1, Home: 0, End: last }[event.key];
-        goTo(index);
+        if (index !== undefined) {
+            event.preventDefault();
+            setPaused(true);
+            goTo(index);
+        }
     });
     track.addEventListener('scroll', () => {
         cancelAnimationFrame(frame);
@@ -116,7 +121,7 @@ document.querySelectorAll('[data-home-carousel]').forEach((carousel) => {
 
     track.addEventListener('pointerdown', (event) => {
         suppressClick = false;
-        if (event.pointerType === 'mouse' && event.button === 0 && !controls.hidden) {
+        if (event.pointerType === 'mouse' && event.button === 0 && last) {
             pointer = { id: event.pointerId, x: event.clientX, start: track.scrollLeft };
         }
     });
@@ -166,8 +171,7 @@ document.querySelectorAll('[data-home-carousel]').forEach((carousel) => {
         suppressClick = false;
     }, { capture: true });
 
-    if (pause) {
-        pause.addEventListener('click', () => setPaused(!paused));
+    if (delay) {
         carousel.addEventListener('focusin', schedule);
         carousel.addEventListener('focusout', () => requestAnimationFrame(schedule));
         track.addEventListener('pointerenter', (event) => {
@@ -182,13 +186,9 @@ document.querySelectorAll('[data-home-carousel]').forEach((carousel) => {
         });
         track.addEventListener('pointerdown', () => setPaused(true), { passive: true });
         document.addEventListener('visibilitychange', schedule);
-        homeReducedMotion.addEventListener('change', () => {
-            pause.hidden = homeReducedMotion.matches;
-            schedule();
-        });
-        pause.hidden = homeReducedMotion.matches;
+        homeReducedMotion.addEventListener('change', schedule);
         new IntersectionObserver(([entry]) => {
-            visible = entry.isIntersecting;
+            visible = entry.intersectionRatio >= 0.25;
             schedule();
         }, { threshold: 0.25 }).observe(track);
     }
@@ -198,6 +198,14 @@ document.querySelectorAll('[data-home-carousel]').forEach((carousel) => {
         schedule();
     }).observe(track);
     measure();
+});
+
+const mobileBanner = window.matchMedia('(max-width: 767px)');
+document.querySelectorAll('[data-home-mobile-href]').forEach((link) => {
+    const desktopHref = link.href;
+    const updateHref = () => { link.href = mobileBanner.matches ? link.dataset.homeMobileHref : desktopHref; };
+    mobileBanner.addEventListener('change', updateHref);
+    updateHref();
 });
 
 document.querySelectorAll('[data-home-search]').forEach((search) => {

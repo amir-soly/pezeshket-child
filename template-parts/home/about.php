@@ -51,7 +51,7 @@ $partnerships = array(
 </section>
 
 <section class="pezeshket-shell__inner pezeshket-home__section pezeshket-home__partnership" data-home-carousel data-home-autoplay="3000" aria-label="همکاری با پزشکت">
-    <div class="pezeshket-home__track" id="pezeshket-partnerships" data-home-track tabindex="0" aria-label="فرصت‌های همکاری">
+    <div class="pezeshket-home__track pezeshket-home__banner-track" id="pezeshket-partnerships" data-home-track tabindex="0" aria-label="فرصت‌های همکاری" aria-describedby="pezeshket-partnership-help">
         <?php foreach ( $partnerships as list( $asset, $label, $url ) ) : ?>
             <a href="<?php echo esc_url( $url ); ?>">
                 <picture>
@@ -61,5 +61,5 @@ $partnerships = array(
             </a>
         <?php endforeach; ?>
     </div>
-    <?php get_template_part( 'template-parts/home/carousel-controls', null, array( 'autoplay' => true, 'track' => 'pezeshket-partnerships', 'count' => count( $partnerships ) ) ); ?>
+    <?php get_template_part( 'template-parts/home/carousel-help', null, array( 'id' => 'pezeshket-partnership-help' ) ); ?>
 </section>
