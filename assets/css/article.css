@@ -89,7 +89,7 @@
 }
 
 .pezeshket-article__card,
-.pezeshket-article__sidebar,
+.pezeshket-article__side-card,
 .pezeshket-article__related li {
     min-inline-size: 0;
     border: 1px solid var(--article-line);
@@ -181,11 +181,17 @@
 }
 
 .pezeshket-article__sidebar {
-    align-self: start;
+    display: grid;
+    align-content: start;
+    gap: 16px;
+    min-inline-size: 0;
+}
+
+.pezeshket-article__side-card {
     padding: 20px;
 }
 
-.pezeshket-article__sidebar h2,
+.pezeshket-article__side-card h2,
 .pezeshket-article__related h2,
 .pezeshket-article__comments :is(h2, h3) {
     font-size: clamp(18px, 1.6vw, 24px);
@@ -235,8 +241,54 @@
 
 .pezeshket-article__related ul {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+    --article-slides: 3;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--article-slides) - 1) * 16px) / var(--article-slides));
+    gap: 16px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+    scroll-snap-type: inline mandatory;
+}
+
+.pezeshket-article__track > li {
+    scroll-snap-align: start;
+}
+
+.pezeshket-article__track.is-dragging {
+    scroll-snap-type: none;
+    user-select: none;
+}
+
+.pezeshket-article__track:focus-visible,
+.pezeshket-article__related a:focus-visible {
+    outline-offset: -3px;
+}
+
+.pezeshket-article__carousel-controls:not([hidden]) {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-block-start: 12px;
+}
+
+.pezeshket-article__carousel-controls button {
+    display: grid;
+    place-items: center;
+    inline-size: 34px;
+    block-size: 34px;
+    padding: 0;
+    border: 1px solid var(--article-line);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--article-blue);
+    font: 24px/1 system-ui, sans-serif;
+    cursor: pointer;
+}
+
+.pezeshket-article__carousel-controls button:disabled {
+    opacity: .4;
+    cursor: default;
 }
 
 .pezeshket-article__related a {
@@ -289,19 +341,377 @@
     }
 
     .pezeshket-article__related ul {
-        grid-template-columns: none;
-        grid-auto-flow: column;
-        grid-auto-columns: min(86%, 350px);
-        overflow-x: auto;
-        scrollbar-width: none;
-        scroll-snap-type: inline mandatory;
+        --article-slides: 1;
+    }
+}
+
+.pezeshket-article__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 38px;
+    padding: 7px 14px;
+    border-radius: 10px;
+    background: var(--article-blue);
+    color: #fff !important;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+}
+
+.pezeshket-article__doctors-fallback {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.pezeshket-article__doctors-fallback h2 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.pezeshket-article__sidebar-banner img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: 16px;
+}
+
+.pezeshket-article__featured ul {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pezeshket-article__featured li + li {
+    padding-block-start: 12px;
+    border-block-start: 1px solid var(--article-line);
+}
+
+.pezeshket-article__featured a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--article-ink);
+    text-decoration: none;
+}
+
+.pezeshket-article__featured img {
+    flex: none;
+    inline-size: 73px;
+    block-size: 60px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.pezeshket-article__featured strong,
+.pezeshket-article__featured small {
+    display: block;
+}
+
+.pezeshket-article__featured strong {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.pezeshket-article__featured small {
+    color: var(--article-muted);
+}
+
+.pezeshket-article__banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-block: 22px;
+    padding: 15px;
+    border: 1px solid var(--article-line);
+    border-radius: 16px;
+    background: #f3f5f7;
+    color: var(--article-ink);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.pezeshket-article__banner img {
+    flex: none;
+    inline-size: min(27%, 145px);
+    block-size: auto;
+    object-fit: contain;
+}
+
+.pezeshket-article__banner :is(h2, p) {
+    margin: 0;
+}
+
+.pezeshket-article__banner h2 {
+    color: inherit;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.pezeshket-article__banner .pezeshket-article__button {
+    flex: none;
+    margin-inline-start: auto;
+}
+
+.pezeshket-article__banner--consultation,
+.pezeshket-article__support {
+    background: #123954;
+    color: #fff;
+}
+
+.pezeshket-article__banner--consultation .pezeshket-article__button {
+    background: #fff;
+    color: #123954 !important;
+}
+
+.pezeshket-article__support {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    margin-block-start: 36px;
+    padding: 22px;
+    border-radius: 18px;
+    background-image: url('../images/home/support.webp');
+    background-size: cover;
+}
+
+.pezeshket-article__support :is(h2, p) {
+    margin: 0;
+}
+
+.pezeshket-article__support h2 {
+    font-size: clamp(18px, 1.75vw, 26px);
+}
+
+.pezeshket-article__support .pezeshket-article__button {
+    margin-inline-start: auto;
+    background: #c62868;
+}
+
+.pezeshket-article .pezeshket-article__mobile-consultation {
+    display: none;
+}
+
+.pezeshket-article__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.pezeshket-article__rating {
+    flex: 1 1 185px;
+}
+
+/* The existing shortcode owns the markup and the doctor data. */
+.pezeshket-article__doctors .asideDocListBox {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-inline-size: 357px;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #f2f3f5;
+    border-radius: 24px;
+    background: #fff;
+}
+
+.pezeshket-article__doctors .asideDocListTitle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.pezeshket-article__doctors .asideDocListTitle h3 {
+    position: relative;
+    inline-size: 56%;
+    margin: 0;
+    padding-block-end: 8px;
+    color: #1d2129;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 32px;
+}
+
+.pezeshket-article__doctors .asideDocListTitle h3::after {
+    position: absolute;
+    inset: auto 0 0 auto;
+    inline-size: 64px;
+    block-size: 2px;
+    background: #30acff;
+    content: "";
+}
+
+.pezeshket-article__doctors .asideDocListTitle svg {
+    box-sizing: border-box;
+    inline-size: 32px;
+    block-size: 32px;
+    padding: 5px;
+    border: 1px solid #e5e6eb;
+    border-radius: 12px;
+}
+
+.pezeshket-article__doctors .asideDocListTitle a {
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: #ff006e;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 28px;
+    text-decoration: none;
+}
+
+.pezeshket-article__doctors .asideDocListItem,
+.pezeshket-article__doctors .ListItemDataRow,
+.pezeshket-article__doctors .ListItemDataRate {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pezeshket-article__doctors .ListItemData {
+    display: flex;
+    flex-direction: column;
+}
+
+.pezeshket-article__doctors .ListItemData a {
+    margin: 0;
+    color: #1d2129;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 28px;
+}
+
+.pezeshket-article__doctors .ListItemDataRow {
+    gap: 16px;
+}
+
+.pezeshket-article__doctors .ListItemDataRate {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+    color: #4e5969;
+    font-size: 14px;
+    line-height: 28px;
+}
+
+.pezeshket-article__doctors .asideDocListItem img {
+    display: block;
+    inline-size: 52px;
+    block-size: 52px;
+    margin: 0;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.pezeshket-article__doctors .asideDocListItem + .asideDocListItem {
+    margin-block-start: 8px;
+    padding-block-start: 8px;
+    border-block-start: 1px solid #f2f3f5;
+}
+
+.pezeshket-article__doctors .asideDocListItem:is(.online, .offline) > a::after {
+    position: relative;
+    display: block;
+    inline-size: 12px;
+    block-size: 12px;
+    margin-block-start: -16px;
+    border: 1.5px solid #fff;
+    border-radius: 50%;
+    background: #23c343;
+    content: "";
+}
+
+.pezeshket-article__doctors .asideDocListItem.offline > a::after {
+    background: #a4afbd;
+}
+
+@media (min-width: 768px) and (max-width: 1050px) {
+    .pezeshket-article__related ul {
+        --article-slides: 2;
+    }
+}
+
+@media (max-width: 767px) {
+    .pezeshket-article__banner,
+    .pezeshket-article__support {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
     }
 
-    .pezeshket-article__related li {
-        scroll-snap-align: start;
+    .pezeshket-article__support {
+        background-image: url('../images/home/support-mobile.webp');
     }
 
-    .pezeshket-article__related a:focus-visible {
-        outline-offset: -3px;
+    .pezeshket-article__banner .pezeshket-article__button,
+    .pezeshket-article__support .pezeshket-article__button {
+        margin-inline-start: 0;
     }
+
+    .pezeshket-article .pezeshket-article__mobile-consultation {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-block-start: 14px;
+        padding: 13px 15px;
+        border-radius: 12px;
+        background: #e7f4fd;
+        color: #123954;
+        font-size: 13px;
+        text-decoration: none;
+    }
+}
+
+.pezeshket-article__sources {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-block-start: 22px;
+    font-size: 13px;
+}
+
+.pezeshket-article__sources a {
+    padding: 5px 10px;
+    border: 1px solid #b5d8ee;
+    border-radius: 9px;
+}
+
+.pezeshket-article__faq {
+    margin-block-start: 26px;
+}
+
+.pezeshket-article__faq h2 {
+    font-size: clamp(18px, 1.6vw, 23px);
+}
+
+.pezeshket-article__faq details {
+    margin-block: 9px;
+    border: 1px solid var(--article-line);
+    border-radius: 13px;
+    font-size: 14px;
+}
+
+.pezeshket-article__faq details[open] {
+    background: #e6f4fd;
+}
+
+.pezeshket-article__faq :is(summary, details > div) {
+    padding: 10px 14px;
+}
+
+.pezeshket-article__faq summary {
+    cursor: pointer;
 }

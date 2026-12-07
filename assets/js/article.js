@@ -1,5 +1,6 @@
 const articleToc = document.querySelector('[data-pezeshket-article-toc]');
 const articleBody = document.querySelector('[data-pezeshket-article-body]');
+const articleBanner = document.querySelector('[data-pezeshket-article-banner]');
 
 if (articleToc && articleBody) {
     const headings = [...articleBody.querySelectorAll('h2, h3')].filter((heading) => (
@@ -33,6 +34,9 @@ if (articleToc && articleBody) {
         const first = sections[0];
         if (first.parentElement === articleBody && first !== articleBody.firstElementChild) {
             first.before(articleToc);
+            if (articleBanner) {
+                first.before(articleBanner);
+            }
         }
         articleToc.hidden = false;
     }

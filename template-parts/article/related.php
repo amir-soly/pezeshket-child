@@ -1,25 +1,15 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
-$category_ids = wp_list_pluck( $args['categories'], 'term_id' );
-if ( ! $category_ids ) {
-    return;
-}
-
-$related = get_posts( array(
-    'numberposts' => 3,
-    'category__in' => $category_ids,
-    'exclude' => array( $args['post_id'] ),
-    'has_password' => false,
-) );
+$related = pezeshket_article_posts_in_categories( $args['post_id'], $args['categories'], 6 );
 if ( ! $related ) {
     return;
 }
 ?>
 
-<section class="pezeshket-article__related" aria-labelledby="pezeshket-article-related">
+<section class="pezeshket-article__related" aria-labelledby="pezeshket-article-related" data-pezeshket-carousel data-pezeshket-autoplay="5000">
     <h2 id="pezeshket-article-related">مقالات خواندنی دیگر</h2>
-    <ul>
+    <ul class="pezeshket-article__track" id="pezeshket-related-track" data-pezeshket-track tabindex="0" aria-label="مقالات مرتبط" aria-describedby="pezeshket-related-help">
         <?php foreach ( $related as $item ) : ?>
             <li>
                 <a href="<?php echo esc_url( get_permalink( $item ) ); ?>">
@@ -32,4 +22,9 @@ if ( ! $related ) {
             </li>
         <?php endforeach; ?>
     </ul>
+    <div class="pezeshket-article__carousel-controls" data-pezeshket-controls hidden>
+        <button type="button" data-pezeshket-step="-1" aria-controls="pezeshket-related-track" aria-label="مقالهٔ قبلی"><span aria-hidden="true">›</span></button>
+        <button type="button" data-pezeshket-step="1" aria-controls="pezeshket-related-track" aria-label="مقالهٔ بعدی"><span aria-hidden="true">‹</span></button>
+    </div>
+    <?php get_template_part( 'template-parts/carousel-help', null, array( 'id' => 'pezeshket-related-help' ) ); ?>
 </section>

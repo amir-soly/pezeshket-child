@@ -12,7 +12,7 @@ foreach ( $categories as $category ) {
 }
 ?>
 
-<aside class="pezeshket-article__sidebar" aria-labelledby="pezeshket-article-categories">
+<section class="pezeshket-article__side-card" aria-labelledby="pezeshket-article-categories">
     <h2 id="pezeshket-article-categories">سایر مقالات کاربردی پزشکت</h2>
     <ul class="pezeshket-article__categories">
         <?php foreach ( $by_parent[0] ?? array() as $category ) : ?>
@@ -33,4 +33,4 @@ foreach ( $categories as $category ) {
             </li>
         <?php endforeach; ?>
     </ul>
-</aside>
+</section>
