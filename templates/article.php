@@ -45,10 +45,16 @@ while ( have_posts() ) :
                         <?php if ( false === strpos( $body, 'zananmidmagsite' ) ) : ?>
                             <?php get_template_part( 'template-parts/article/banners', null, array( 'position' => 'inline', 'campaign' => $sections['campaign'] ) ); ?>
                         <?php endif; ?>
-                        <?php if ( false === strpos( $body, 'code-block-53' ) && false === strpos( $body, 'code-block-54' ) ) : ?>
-                            <?php get_template_part( 'template-parts/article/banners', null, array( 'position' => 'shop' ) ); ?>
+                        <?php if ( pezeshket_article_show_shop_ctas( $post_id ) ) : ?>
+                            <?php if ( '' !== pezeshket_article_shop_lead_token() && ! pezeshket_article_has_ad_slot( $body, 53 ) ) : ?>
+                                <?php get_template_part( 'template-parts/article/banners', null, array( 'position' => 'shop-contact' ) ); ?>
+                            <?php endif; ?>
+                            <?php if ( ! pezeshket_article_has_ad_slot( $body, 54 ) ) : ?>
+                                <?php get_template_part( 'template-parts/article/banners', null, array( 'position' => 'shop' ) ); ?>
+                            <?php endif; ?>
                         <?php endif; ?>
                         <?php the_tags( '<div class="pezeshket-article__tags">', ' ', '</div>' ); ?>
+                        <?php get_template_part( 'template-parts/article/banners', null, array( 'position' => 'before-faq' ) ); ?>
                         <?php get_template_part( 'template-parts/article/resources', null, array( 'post_id' => $post_id ) ); ?>
                         <?php do_action( 'pezeshket_article_after_content', $post_id ); ?>
                         <div class="pezeshket-article__actions">
@@ -69,7 +75,7 @@ while ( have_posts() ) :
 
             <?php if ( comments_open() || get_comments_number() ) : ?>
                 <section id="pezeshket-article-comments" class="pezeshket-article__comments" aria-label="دیدگاه‌ها">
-                    <?php comments_template(); ?>
+                    <?php comments_template( '/template-parts/article/comments.php' ); ?>
                 </section>
             <?php endif; ?>
 

@@ -306,9 +306,10 @@
 .pezeshket-article__related ul {
     display: grid;
     --article-slides: 3;
+    --article-slide-gap: clamp(16px, 3.8vw, 64px);
     grid-auto-flow: column;
-    grid-auto-columns: calc((100% - (var(--article-slides) - 1) * 16px) / var(--article-slides));
-    gap: 16px;
+    grid-auto-columns: calc((100% - (var(--article-slides) - 1) * var(--article-slide-gap)) / var(--article-slides));
+    gap: var(--article-slide-gap);
     overflow-x: auto;
     overscroll-behavior-inline: contain;
     scrollbar-width: none;
@@ -364,17 +365,32 @@
     text-decoration: none;
 }
 
-.pezeshket-article__related img {
+.pezeshket-article__related a > img {
     inline-size: 100%;
     block-size: auto;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 1.55;
     border-radius: 12px;
     object-fit: cover;
 }
 
 .pezeshket-article__related span {
-    color: var(--article-muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #777;
     font-size: 13px;
+}
+
+.pezeshket-article__carousel-controls button span {
+    display: block;
+    color: inherit;
+    font: inherit;
+}
+
+.pezeshket-article__related strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .pezeshket-article__comments :is(input:not([type='checkbox']), textarea) {
@@ -598,76 +614,184 @@
 }
 
 .pezeshket-article__banner {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-block: 22px;
-    padding: 15px;
-    border: 1px solid var(--article-line);
-    border-radius: 16px;
-    background: #f3f5f7;
-    color: var(--article-ink);
-    font-size: 14px;
-    line-height: 1.7;
+    box-sizing: border-box;
+    margin-block: 8px;
+    color: #121212;
 }
 
-.pezeshket-article__banner img {
-    flex: none;
-    inline-size: min(27%, 145px);
-    block-size: auto;
-    object-fit: contain;
+.pezeshket-article__body > .pezeshket-article__banner {
+    inline-size: 100%;
+    max-inline-size: none;
+    text-align: start;
 }
 
 .pezeshket-article__banner :is(h2, p) {
     margin: 0;
-}
-
-.pezeshket-article__banner h2 {
     color: inherit;
-    font: inherit;
-    font-size: 16px;
-    font-weight: 700;
 }
 
-.pezeshket-article__banner .pezeshket-article__button {
-    flex: none;
-    margin-inline-start: auto;
-}
-
-.pezeshket-article__banner--consultation,
-.pezeshket-article__support {
-    background: #123954;
-    color: #fff;
-}
-
-.pezeshket-article__banner--consultation .pezeshket-article__button {
+.pezeshket-article__banner--shop {
+    display: grid;
+    grid-template-columns: minmax(0, 228px) minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    min-block-size: 226px;
+    padding: 20px;
+    border: 1px solid #f2f3f5;
+    border-radius: 24px;
     background: #fff;
-    color: #123954 !important;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 32px;
 }
 
-.pezeshket-article__support {
+.pezeshket-article__banner--shop img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: 16px;
+}
+
+.pezeshket-article__shop-content > .pezeshket-article__button,
+.pezeshket-article__shop-form {
+    margin-block-start: 20px;
+}
+
+.pezeshket-article__banner--shop .pezeshket-article__button,
+.pezeshket-article__comment-list summary,
+.pezeshket-article__comments .submit {
+    gap: 8px;
+    min-block-size: 48px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 16px;
+    background: #2da8f6;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.pezeshket-article__shop-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 12px;
+}
+
+.pezeshket-article__shop-form input[type='tel'] {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    min-block-size: 50px;
+    padding: 10px 15px;
+    border: 1px solid #00a57f;
+    border-radius: 16px;
+    background: #f8f8f8;
+    color: #1d2129;
+    font: inherit;
+    font-size: 14px;
+    direction: ltr;
+    text-align: right;
+}
+
+.pezeshket-article__shop-form button:disabled {
+    opacity: .7;
+    cursor: wait;
+}
+
+.pezeshket-article__shop-form [role='status'] {
+    grid-column: 1 / -1;
+    color: #4e5969;
+    font-size: 14px;
+}
+
+.pezeshket-article__banner--consultation {
+    display: grid;
+    gap: 12px;
+    min-block-size: 210px;
+    padding: 24px 28px;
+    border-radius: 16px;
+    background: #19659f url('../images/article/midwifery-inline.webp') center / cover no-repeat;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 32px;
+}
+
+.pezeshket-article__banner--consultation h2 {
+    font-size: 24px;
+    line-height: 1.4;
+}
+
+.pezeshket-article__consultation-footer {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px 18px;
-    margin-block-start: 36px;
-    padding: 22px;
-    border-radius: 18px;
-    background-image: url('../images/home/support.webp');
-    background-size: cover;
+    gap: 12px 24px;
+}
+
+.pezeshket-article__consultation-footer img {
+    display: block;
+}
+
+.pezeshket-article__consultation-footer small {
+    font-size: 12px;
+}
+
+.pezeshket-article__banner--consultation .pezeshket-article__button {
+    gap: 10px;
+    margin-inline-start: auto;
+    padding: 10px 20px;
+    border-radius: 16px;
+    background: #fff;
+    color: #1d2129 !important;
+    font-size: 16px;
+    text-decoration: none;
+}
+
+.pezeshket-article__banner--consultation .pezeshket-article__button span {
+    color: #ff006e;
+}
+
+.pezeshket-article__ending-banner {
+    display: block;
+    margin-block: 24px 34px;
+}
+
+.pezeshket-article__ending-banner img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+}
+
+.pezeshket-article__support {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 22px;
+    min-block-size: 128px;
+    margin-block-start: 58px;
+    padding: 24px 40px;
+    border-radius: 32px;
+    background: #123954 url('../images/article/support.webp') center / cover no-repeat;
+    color: #fff;
 }
 
 .pezeshket-article__support :is(h2, p) {
     margin: 0;
+    color: inherit;
 }
 
 .pezeshket-article__support h2 {
-    font-size: clamp(18px, 1.75vw, 26px);
+    font-size: clamp(20px, 2vw, 27px);
 }
 
 .pezeshket-article__support .pezeshket-article__button {
+    min-block-size: 56px;
     margin-inline-start: auto;
-    background: #c62868;
+    padding-inline: 28px;
+    border-radius: 20px;
+    background: #ff2c8a;
+    text-decoration: none;
 }
 
 .pezeshket-article .pezeshket-article__mobile-consultation {
@@ -814,18 +938,28 @@
 }
 
 @media (max-width: 767px) {
-    .pezeshket-article__banner,
+    .pezeshket-article__banner--shop {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pezeshket-article__banner--shop img {
+        max-inline-size: 228px;
+        margin-inline: auto;
+    }
+
+    .pezeshket-article__shop-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
     .pezeshket-article__support {
-        flex-wrap: wrap;
         justify-content: center;
+        min-block-size: 276px;
+        padding-inline: 20px;
+        border-radius: 24px;
+        background-image: url('../images/article/support-mobile.webp');
         text-align: center;
     }
 
-    .pezeshket-article__support {
-        background-image: url('../images/home/support-mobile.webp');
-    }
-
-    .pezeshket-article__banner .pezeshket-article__button,
     .pezeshket-article__support .pezeshket-article__button {
         margin-inline-start: 0;
     }
@@ -850,39 +984,114 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    margin-block-start: 22px;
-    font-size: 13px;
-}
-
-.pezeshket-article__sources a {
-    padding: 5px 10px;
-    border: 1px solid #b5d8ee;
-    border-radius: 9px;
-}
-
-.pezeshket-article__faq {
-    margin-block-start: 26px;
-}
-
-.pezeshket-article__faq h2 {
-    font-size: clamp(18px, 1.6vw, 23px);
-}
-
-.pezeshket-article__faq details {
-    margin-block: 9px;
-    border: 1px solid var(--article-line);
-    border-radius: 13px;
+    margin-block-start: 24px;
+    padding-inline: 10px;
+    color: #858585;
     font-size: 14px;
 }
 
-.pezeshket-article__faq details[open] {
-    background: #e6f4fd;
+.pezeshket-article__sources > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
 }
 
-.pezeshket-article__faq :is(summary, details > div) {
-    padding: 10px 14px;
+.pezeshket-article__faq {
+    margin-block: 32px 42px;
+    padding-inline: 10px;
+}
+
+.pezeshket-article__faq h2 {
+    margin: 0 0 32px;
+    color: #121212;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.pezeshket-article__faq details {
+    margin-block: 10px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--article-ink);
 }
 
 .pezeshket-article__faq summary {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    min-block-size: 56px;
+    padding: 12px 15px;
+    list-style: none;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.45;
     cursor: pointer;
+}
+
+.pezeshket-article__faq summary::-webkit-details-marker,
+.pezeshket-article__comment-list summary::-webkit-details-marker {
+    display: none;
+}
+
+.pezeshket-article__faq details[open] summary {
+    border-block-end: 1px solid #e0e0e0;
+}
+
+.pezeshket-article__faq details > div {
+    padding: 12px 15px;
+    color: var(--article-muted);
+    font-size: 14px;
+    line-height: 28px;
+}
+
+.pezeshket-article__comment-list {
+    margin-block-end: 58px;
+}
+
+.pezeshket-article__comment-list summary {
+    width: fit-content;
+    min-block-size: 42px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.pezeshket-article__comments .comment-reply-title {
+    font-size: 18px;
+}
+
+.pezeshket-article__comments :is(.screen-reader-text, .comment-form-author > label, .comment-form-email > label) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.pezeshket-article__comments .comment-notes,
+.pezeshket-article__comments .comment-form {
+    color: var(--article-muted);
+    font-size: 14px;
+}
+
+.pezeshket-article__comments .comment-form :is(input:not([type='checkbox'], [type='submit'], [type='hidden']), textarea) {
+    box-sizing: border-box;
+    inline-size: 100%;
+    border: 1px solid #e0e0e0;
+    border-radius: 16px;
+}
+
+.pezeshket-article__comments textarea {
+    min-block-size: 130px;
+    resize: vertical;
+}
+
+@media (max-width: 767px) {
+    .pezeshket-article__faq h2 {
+        font-size: 20px;
+    }
+
+    .pezeshket-article__faq summary {
+        font-size: 12px;
+    }
 }

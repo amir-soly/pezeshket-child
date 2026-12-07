@@ -1,6 +1,5 @@
 const articleToc = document.querySelector('[data-pezeshket-article-toc]');
 const articleBody = document.querySelector('[data-pezeshket-article-body]');
-const articleBanner = document.querySelector('[data-pezeshket-article-banner]');
 
 if (articleToc && articleBody) {
     const headings = [...articleBody.querySelectorAll('h2, h3')].filter((heading) => (
@@ -39,12 +38,58 @@ if (articleToc && articleBody) {
     }
 }
 
-if (articleBanner && articleBody) {
-    const sections = articleBody.querySelectorAll(':scope > h2');
-    if (sections.length > 2) {
-        sections[2].before(articleBanner);
-    }
+if (articleBody) {
+    const sections = [...articleBody.querySelectorAll(':scope > h2')];
+    const slots = [
+        ['shop-contact', 0, 4],
+        ['consultation', 1, 3],
+        ['shop', 2, 1],
+    ];
+
+    slots.forEach(([slot, section, paragraph]) => {
+        const banner = document.querySelector(`[data-pezeshket-article-banner="${slot}"]`);
+        let current = sections[section]?.nextElementSibling;
+        if (!banner || !current) {
+            return;
+        }
+
+        while (current && !current.matches('h2, h3')) {
+            if (current.matches('p') && current.textContent.trim() && --paragraph === 0) {
+                current.after(banner);
+                break;
+            }
+            current = current.nextElementSibling;
+        }
+    });
 }
+
+document.querySelectorAll('[data-pezeshket-shop-form]').forEach((form) => {
+    const status = form.querySelector('[data-pezeshket-shop-status]');
+    const button = form.querySelector('button');
+
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (button.disabled) {
+            return;
+        }
+
+        button.disabled = true;
+        status.hidden = false;
+        status.textContent = 'در حال ارسال درخواست…';
+        try {
+            const response = await fetch(form.getAttribute('action'), {method: 'POST', body: new FormData(form)});
+            const result = await response.json();
+            status.textContent = typeof result.data === 'string' ? result.data : 'ثبت درخواست انجام نشد. لطفاً دوباره تلاش کنید.';
+            if (response.ok && result.success) {
+                form.reset();
+            }
+        } catch {
+            status.textContent = 'ارتباط برقرار نشد. لطفاً دوباره تلاش کنید.';
+        } finally {
+            button.disabled = false;
+        }
+    });
+});
 
 const articleCopy = document.querySelector('[data-pezeshket-copy-article]');
 if (articleCopy && navigator.clipboard) {
