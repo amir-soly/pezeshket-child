@@ -12,8 +12,8 @@ foreach ( $categories as $category ) {
 }
 ?>
 
-<section class="pezeshket-article__side-card" aria-labelledby="pezeshket-article-categories">
-    <h2 id="pezeshket-article-categories">سایر مقالات کاربردی پزشکت</h2>
+<details class="pezeshket-article__side-card pezeshket-article__category-card">
+    <summary>مقالات همهٔ دسته‌بندی‌ها <span aria-hidden="true">←</span></summary>
     <ul class="pezeshket-article__categories">
         <?php foreach ( $by_parent[0] ?? array() as $category ) : ?>
             <li>
@@ -33,4 +33,4 @@ foreach ( $categories as $category ) {
             </li>
         <?php endforeach; ?>
     </ul>
-</section>
+</details>

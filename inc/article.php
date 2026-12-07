@@ -23,12 +23,40 @@ function pezeshket_enqueue_article_assets() {
     $script = 'assets/js/article.js';
 
     wp_enqueue_style( 'pezeshket-article', get_theme_file_uri( $style ), array( 'pezeshket-site-shell' ), (string) filemtime( get_theme_file_path( $style ) ) );
+    pezeshket_enqueue_article_fonts();
     wp_enqueue_script( 'pezeshket-article', get_theme_file_uri( $script ), array(), (string) filemtime( get_theme_file_path( $script ) ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 
     // Shortcodes can enqueue styles while they render.
     pezeshket_article_doctors_html();
 }
 add_action( 'wp_enqueue_scripts', 'pezeshket_enqueue_article_assets' );
+
+function pezeshket_enqueue_article_fonts() {
+    $uploads = wp_get_upload_dir();
+    $faces = array(
+        '300' => 'IRANSansX-Regular.woff2',
+        '400 500' => 'IRANSansX-Medium-1.woff2',
+        '700' => 'IRANSansX-Bold.woff2',
+    );
+    $css = '';
+
+    foreach ( $faces as $weight => $file ) {
+        foreach ( array( '/pezeshket-fonts/', '/2024/12/' ) as $directory ) {
+            $path = $directory . $file;
+            if ( ! is_readable( $uploads['basedir'] . $path ) ) {
+                continue;
+            }
+
+            $url = esc_url_raw( $uploads['baseurl'] . $path );
+            $css .= sprintf( '@font-face{font-family:PezeshketArticleIRANSans;src:url(%s) format("woff2");font-style:normal;font-weight:%s;font-display:swap}', wp_json_encode( $url ), $weight );
+            break;
+        }
+    }
+
+    if ( $css ) {
+        wp_add_inline_style( 'pezeshket-article', $css );
+    }
+}
 
 function pezeshket_article_comment_form( $defaults ) {
     if ( pezeshket_uses_article_template() ) {
@@ -41,9 +69,26 @@ function pezeshket_article_comment_form( $defaults ) {
 add_filter( 'comment_form_defaults', 'pezeshket_article_comment_form' );
 
 function pezeshket_article_reading_time( $post ) {
+    $details = pezeshket_article_editorial_details( $post );
+    if ( ! empty( $details['reading_time'] ) ) {
+        return number_format_i18n( $details['reading_time'] );
+    }
+
     $text = wp_strip_all_tags( strip_shortcodes( $post->post_content ) );
     $words = preg_split( '/\s+/u', $text, -1, PREG_SPLIT_NO_EMPTY );
     return number_format_i18n( max( 1, (int) ceil( count( $words ?: array() ) / 200 ) ) );
+}
+
+function pezeshket_article_editorial_details( $post ) {
+    // These labels and times already appear on the corresponding live articles.
+    $verified = array(
+        'هورمون-درمانی-یائسگی' => array( 'reviewed' => true, 'team' => true, 'reading_time' => 9 ),
+        'گلودرد-در-بارداری' => array( 'reviewed' => true, 'reading_time' => 6 ),
+        'خارش-واژن-بعد-از-قاعدگی' => array( 'reviewed' => true, 'reading_time' => 8 ),
+        'استروژن-کم-در-زنان' => array( 'reviewed' => true, 'reading_time' => 8 ),
+    );
+
+    return apply_filters( 'pezeshket_article_editorial_details', $verified[ rawurldecode( $post->post_name ) ] ?? array(), $post );
 }
 
 function pezeshket_article_doctors_html() {

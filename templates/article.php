@@ -19,54 +19,19 @@ while ( have_posts() ) :
         'categories' => $categories,
         'campaign' => pezeshket_article_midwifery_campaign( $post_id ),
     );
-    $magazine = get_option( 'page_for_posts' );
-    $magazine_url = $magazine ? get_permalink( $magazine ) : home_url( '/magazine/' );
     ?>
 
     <main id="content" class="pezeshket-article" dir="rtl">
         <div class="pezeshket-shell__inner">
-            <div class="pezeshket-article__top">
-                <nav aria-label="مسیر مقاله">
-                    <ol class="pezeshket-article__breadcrumbs">
-                        <li><a href="<?php echo esc_url( home_url( '/' ) ); ?>">صفحه اصلی</a></li>
-                        <li><a href="<?php echo esc_url( $magazine_url ); ?>">مجله سلامتی</a></li>
-                        <?php if ( $category ) : ?>
-                            <li><a href="<?php echo esc_url( get_category_link( $category ) ); ?>"><?php echo esc_html( $category->name ); ?></a></li>
-                        <?php endif; ?>
-                        <li aria-current="page"><?php the_title(); ?></li>
-                    </ol>
-                </nav>
-                <form class="pezeshket-article__search" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
-                    <label class="screen-reader-text" for="pezeshket-article-search">جستجو در مقالات</label>
-                    <input id="pezeshket-article-search" type="search" name="s" placeholder="جستجو در مقالات…">
-                    <input type="hidden" name="post_type" value="post">
-                    <button type="submit">جستجو</button>
-                </form>
-            </div>
-
             <div class="pezeshket-article__layout">
                 <article <?php post_class( 'pezeshket-article__card' ); ?>>
-                    <?php if ( has_post_thumbnail() ) : ?>
-                        <?php the_post_thumbnail( 'large', array( 'class' => 'pezeshket-article__cover', 'loading' => 'eager', 'fetchpriority' => 'high' ) ); ?>
+                    <?php get_template_part( 'template-parts/article/header', null, compact( 'category', 'restricted' ) ); ?>
+                    <?php if ( apply_filters( 'pezeshket_article_show_toc', false, $post_id ) ) : ?>
+                        <details class="pezeshket-article__toc" data-pezeshket-article-toc open hidden>
+                            <summary>فهرست موضوعی</summary>
+                            <ol></ol>
+                        </details>
                     <?php endif; ?>
-                    <ul class="pezeshket-article__meta">
-                        <?php if ( ! $restricted ) : ?>
-                            <li>مدت مطالعه: <?php echo esc_html( pezeshket_article_reading_time( get_post() ) ); ?> دقیقه</li>
-                        <?php endif; ?>
-                        <li>انتشار: <time datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time></li>
-                        <?php if ( comments_open() || get_comments_number() ) : ?>
-                            <li><a href="#pezeshket-article-comments"><?php comments_number( 'بدون دیدگاه', '۱ دیدگاه', '% دیدگاه' ); ?></a></li>
-                        <?php endif; ?>
-                        <?php if ( (int) get_the_author_meta( 'ID' ) ) : ?>
-                            <li>نویسنده: <?php the_author_posts_link(); ?></li>
-                        <?php endif; ?>
-                    </ul>
-                    <?php the_title( '<h1 class="pezeshket-article__title">', '</h1>' ); ?>
-                    <details class="pezeshket-article__toc" data-pezeshket-article-toc open hidden>
-                        <summary>فهرست موضوعی</summary>
-                        <ol></ol>
-                    </details>
-                    <?php get_template_part( 'template-parts/article/banners', null, array( 'position' => 'inline', 'campaign' => $sections['campaign'] ) ); ?>
                     <div class="pezeshket-article__body" data-pezeshket-article-body>
                         <?php
                         ob_start();
@@ -77,7 +42,12 @@ while ( have_posts() ) :
                         <?php wp_link_pages(); ?>
                     </div>
                     <?php if ( ! $restricted ) : ?>
-                        <?php get_template_part( 'template-parts/article/banners', null, array( 'position' => 'shop' ) ); ?>
+                        <?php if ( false === strpos( $body, 'zananmidmagsite' ) ) : ?>
+                            <?php get_template_part( 'template-parts/article/banners', null, array( 'position' => 'inline', 'campaign' => $sections['campaign'] ) ); ?>
+                        <?php endif; ?>
+                        <?php if ( false === strpos( $body, 'code-block-53' ) && false === strpos( $body, 'code-block-54' ) ) : ?>
+                            <?php get_template_part( 'template-parts/article/banners', null, array( 'position' => 'shop' ) ); ?>
+                        <?php endif; ?>
                         <?php the_tags( '<div class="pezeshket-article__tags">', ' ', '</div>' ); ?>
                         <?php get_template_part( 'template-parts/article/resources', null, array( 'post_id' => $post_id ) ); ?>
                         <?php do_action( 'pezeshket_article_after_content', $post_id ); ?>

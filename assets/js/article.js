@@ -34,11 +34,15 @@ if (articleToc && articleBody) {
         const first = sections[0];
         if (first.parentElement === articleBody && first !== articleBody.firstElementChild) {
             first.before(articleToc);
-            if (articleBanner) {
-                first.before(articleBanner);
-            }
         }
         articleToc.hidden = false;
+    }
+}
+
+if (articleBanner && articleBody) {
+    const sections = articleBody.querySelectorAll(':scope > h2');
+    if (sections.length > 2) {
+        sections[2].before(articleBanner);
     }
 }
 
