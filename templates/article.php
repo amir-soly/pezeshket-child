@@ -45,19 +45,21 @@ while ( have_posts() ) :
                         <?php wp_link_pages(); ?>
                     </div>
                     <?php if ( ! $restricted ) : ?>
-                        <?php if ( false === strpos( $body, 'zananmidmagsite' ) ) : ?>
-                            <?php get_template_part( 'template-parts/article/banners', null, array( 'position' => 'inline', 'campaign' => $sections['campaign'] ) ); ?>
-                        <?php endif; ?>
-                        <?php if ( pezeshket_article_show_shop_ctas( $post_id ) ) : ?>
-                            <?php if ( '' !== pezeshket_article_shop_lead_token() && ! pezeshket_article_has_ad_slot( $body, 53 ) ) : ?>
-                                <?php get_template_part( 'template-parts/article/banners', null, array( 'position' => 'shop-contact' ) ); ?>
+                        <?php if ( ! pezeshket_article_ad_inserter_active() ) : ?>
+                            <?php if ( $sections['campaign'] && false === strpos( $body, 'zananmidmagsite' ) && false === strpos( $body, 'pezeshket-article__banner--consultation' ) ) : ?>
+                                <?php get_template_part( 'template-parts/article/banners', null, array( 'position' => 'inline', 'campaign' => $sections['campaign'], 'fallback' => true ) ); ?>
                             <?php endif; ?>
-                            <?php if ( ! pezeshket_article_has_ad_slot( $body, 54 ) ) : ?>
-                                <?php get_template_part( 'template-parts/article/banners', null, array( 'position' => 'shop' ) ); ?>
+                            <?php if ( pezeshket_article_show_shop_ctas( $post_id ) && false === strpos( $body, 'pezeshket-article__banner--shop' ) ) : ?>
+                                <?php if ( '' !== pezeshket_article_shop_lead_token() ) : ?>
+                                    <?php get_template_part( 'template-parts/article/banners', null, array( 'position' => 'shop-contact', 'fallback' => true ) ); ?>
+                                <?php endif; ?>
+                                <?php get_template_part( 'template-parts/article/banners', null, array( 'position' => 'shop', 'fallback' => true ) ); ?>
                             <?php endif; ?>
                         <?php endif; ?>
                         <?php the_tags( '<div class="pezeshket-article__tags">', ' ', '</div>' ); ?>
-                        <?php get_template_part( 'template-parts/article/banners', null, array( 'position' => 'before-faq' ) ); ?>
+                        <?php if ( ! pezeshket_article_ad_inserter_active() && false === strpos( $body, 'pezeshket-article__ending-banner' ) ) : ?>
+                            <?php get_template_part( 'template-parts/article/banners', null, array( 'position' => 'before-faq' ) ); ?>
+                        <?php endif; ?>
                         <?php get_template_part( 'template-parts/article/resources', null, array( 'post_id' => $post_id, 'body' => $body ) ); ?>
                         <?php do_action( 'pezeshket_article_after_content', $post_id ); ?>
                         <div class="pezeshket-article__actions">

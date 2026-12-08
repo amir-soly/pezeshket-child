@@ -501,26 +501,73 @@
     text-decoration: none;
 }
 
-.pezeshket-article__banner {
+.pezeshket-article :is(.pezeshket-article__banner, .pezeshket-article__picture-banner, .pezeshket-article__ending-banner, .pezeshket-article__support) {
     box-sizing: border-box;
-    margin-block: 8px;
-    color: #121212;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    margin-inline: 0;
 }
 
-.pezeshket-article__body > .pezeshket-article__banner {
-    inline-size: 100%;
-    max-inline-size: none;
+.pezeshket-article__banner,
+.pezeshket-article__picture-banner {
+    margin-block: 8px;
     text-align: start;
 }
 
-.pezeshket-article__banner :is(h2, p) {
+.pezeshket-article__banner {
+    color: #121212;
+}
+
+/* Ad Inserter may wrap an existing Elementor banner in a fixed-size block. */
+.pezeshket-article .pezeshket-article__body .code-block:has(> .elementor, > .pezeshket-article__banner, > .pezeshket-article__picture-banner, > .pezeshket-article__ending-banner, > img, > a > img, > picture, > a > picture) {
+    box-sizing: border-box;
+    inline-size: 100% !important;
+    max-inline-size: 100% !important;
+    min-inline-size: 0;
+    margin-inline: 0 !important;
+    float: none !important;
+    clear: both;
+}
+
+.pezeshket-article .pezeshket-article__body .code-block > .elementor,
+.pezeshket-article .pezeshket-article__body .code-block > .elementor > .e-con {
+    box-sizing: border-box;
+    inline-size: 100% !important;
+    max-inline-size: 100% !important;
+    min-inline-size: 0;
+    margin-inline: 0;
+}
+
+.pezeshket-article .pezeshket-article__body .code-block > :is(a:has(> img, > picture), picture),
+.pezeshket-article__picture-banner > a {
+    display: block;
+    inline-size: 100% !important;
+    max-inline-size: 100% !important;
+}
+
+.pezeshket-article :is(.pezeshket-article__picture-banner, .pezeshket-article__ending-banner) img,
+.pezeshket-article .pezeshket-article__body .code-block > img,
+.pezeshket-article .pezeshket-article__body .code-block > a > img,
+.pezeshket-article .pezeshket-article__body .code-block > picture > img,
+.pezeshket-article .pezeshket-article__body .code-block > a > picture > img {
+    display: block;
+    inline-size: 100% !important;
+    max-inline-size: 100% !important;
+    block-size: auto !important;
+    max-block-size: none !important;
+    object-fit: contain;
+    border-radius: 16px;
+}
+
+.pezeshket-article__banner :is(h2, .pezeshket-article__banner-copy) {
     margin: 0;
     color: inherit;
 }
 
 .pezeshket-article__banner--shop {
     display: grid;
-    grid-template-columns: minmax(0, 228px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, min(30%, 228px)) minmax(0, 1fr);
     gap: 12px;
     align-items: center;
     min-block-size: 226px;
@@ -642,12 +689,6 @@
 .pezeshket-article__ending-banner {
     display: block;
     margin-block: 24px 34px;
-}
-
-.pezeshket-article__ending-banner img {
-    display: block;
-    inline-size: 100%;
-    block-size: auto;
 }
 
 .pezeshket-article__support {

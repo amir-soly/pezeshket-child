@@ -125,11 +125,6 @@ function pezeshket_article_show_shop_ctas( $post_id ) {
     return apply_filters( 'pezeshket_article_show_shop_ctas', pezeshket_article_is_menopause_reference( $post_id ), $post_id );
 }
 
-function pezeshket_article_has_ad_slot( $body, $slot ) {
-    $pattern = '/class=(["\x27])[^"\x27]*\bcode-block-' . (int) $slot . '\b[^"\x27]*\1[^>]*>\s*+(?!<\/|\z)/';
-    return 1 === preg_match( $pattern, $body );
-}
-
 function pezeshket_article_primary_category( $post_id, $categories ) {
     $rank_math_category = (int) get_post_meta( $post_id, 'rank_math_primary_category', true );
     foreach ( $categories as $category ) {
@@ -173,23 +168,6 @@ function pezeshket_article_faq_items( $post_id ) {
             && is_string( $item['question'] ) && is_string( $item['answer'] );
     } );
 }
-
-function pezeshket_article_skip_replaced_ads( $allowed, $block ) {
-    if ( ! pezeshket_uses_article_template() || post_password_required() ) {
-        return $allowed;
-    }
-
-    // These are the account's existing Ad Inserter slots. Keep every other slot intact.
-    if ( in_array( (int) $block, array( 53, 54 ), true ) && pezeshket_article_show_shop_ctas( get_queried_object_id() ) ) {
-        return false;
-    }
-    if ( 10 === (int) $block && pezeshket_article_midwifery_campaign( get_queried_object_id() ) ) {
-        return false;
-    }
-
-    return $allowed;
-}
-add_filter( 'ai_block_insertion_check', 'pezeshket_article_skip_replaced_ads', 10, 2 );
 
 function pezeshket_article_doctors_html() {
     static $html;
