@@ -100,6 +100,9 @@ function pezeshket_enqueue_shell_assets() {
 add_action( 'wp_enqueue_scripts', 'pezeshket_enqueue_shell_assets' );
 
 function pezeshket_page_asset_key() {
+    if ( pezeshket_magazine_view() ) {
+        return 'magazine';
+    }
     if ( ! is_page() ) {
         return '';
     }
@@ -154,7 +157,7 @@ function pezeshket_is_unused_home_asset( $handle, $src ) {
 }
 
 function pezeshket_prepare_native_home() {
-    if ( 'homepage' !== pezeshket_page_asset_key() ) {
+    if ( ! in_array( pezeshket_page_asset_key(), array( 'homepage', 'magazine' ), true ) ) {
         return;
     }
 
@@ -202,7 +205,7 @@ function pezeshket_trim_page_assets() {
                 continue;
             }
 
-            $remove = 'homepage' === $page
+            $remove = in_array( $page, array( 'homepage', 'magazine' ), true )
                 ? pezeshket_is_unused_home_asset( $handle, $asset->src )
                 : ( $asset->src && pezeshket_is_unused_preview_asset( $asset->src ) );
 
@@ -221,7 +224,7 @@ function pezeshket_skip_unused_page_asset_tag( $tag, $handle, $src ) {
     // WordPress can pull a dequeued file back in as a dependency.
     $page = pezeshket_page_asset_key();
 
-    if ( ( 'homepage' === $page && pezeshket_is_unused_home_asset( $handle, $src ) )
+    if ( ( in_array( $page, array( 'homepage', 'magazine' ), true ) && pezeshket_is_unused_home_asset( $handle, $src ) )
         || ( 'preview' === $page && pezeshket_is_unused_preview_asset( $src ) ) ) {
         return '';
     }

@@ -47,7 +47,7 @@ $has_search = $native_search || '' !== $args['search'];
                     <a class="pezeshket-header__mobile-link" href="https://social.pezeshket.com/app/social/social">پزشکگرام</a>
                 <?php endif; ?>
             <?php endforeach; ?>
-            <a href="<?php echo esc_url( home_url( '/magazine' ) ); ?>">مجله سلامتی</a>
+            <a href="<?php echo esc_url( pezeshket_magazine_url() ); ?>">مجله سلامتی</a>
             <a href="<?php echo esc_url( home_url( '/ثبت-نام-پزشکت/' ) ); ?>">ثبت‌نام پزشکان</a>
         </nav>
         <div class="pezeshket-header__actions">

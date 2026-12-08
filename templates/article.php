@@ -12,7 +12,10 @@ while ( have_posts() ) :
     the_post();
     $post_id = get_the_ID();
     $categories = get_the_category( $post_id );
-    $category = reset( $categories );
+    $category = pezeshket_article_primary_category( $post_id, $categories );
+    if ( $category ) {
+        $categories = array( $category );
+    }
     $restricted = post_password_required();
     $sections = array(
         'post_id' => $post_id,
@@ -55,12 +58,13 @@ while ( have_posts() ) :
                         <?php endif; ?>
                         <?php the_tags( '<div class="pezeshket-article__tags">', ' ', '</div>' ); ?>
                         <?php get_template_part( 'template-parts/article/banners', null, array( 'position' => 'before-faq' ) ); ?>
-                        <?php get_template_part( 'template-parts/article/resources', null, array( 'post_id' => $post_id ) ); ?>
+                        <?php get_template_part( 'template-parts/article/resources', null, array( 'post_id' => $post_id, 'body' => $body ) ); ?>
                         <?php do_action( 'pezeshket_article_after_content', $post_id ); ?>
                         <div class="pezeshket-article__actions">
                             <?php get_template_part( 'template-parts/article/share' ); ?>
                             <?php if ( shortcode_exists( 'ratemypost' ) && false === strpos( $body, 'rmp-widgets-container' ) ) : ?>
                                 <div class="pezeshket-article__rating">
+                                    <strong>امتیاز شما به این مقاله</strong>
                                     <?php echo do_shortcode( '[ratemypost]' ); // Rendered by the active rating plugin. ?>
                                 </div>
                             <?php endif; ?>

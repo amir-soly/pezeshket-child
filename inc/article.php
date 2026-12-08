@@ -19,10 +19,11 @@ function pezeshket_enqueue_article_assets() {
         return;
     }
 
+    pezeshket_enqueue_article_sidebar();
     $style = 'assets/css/article.css';
     $script = 'assets/js/article.js';
 
-    wp_enqueue_style( 'pezeshket-article', get_theme_file_uri( $style ), array( 'pezeshket-site-shell' ), (string) filemtime( get_theme_file_path( $style ) ) );
+    wp_enqueue_style( 'pezeshket-article', get_theme_file_uri( $style ), array( 'pezeshket-site-shell', 'pezeshket-article-sidebar' ), (string) filemtime( get_theme_file_path( $style ) ) );
     pezeshket_enqueue_article_fonts();
     wp_enqueue_script( 'pezeshket-article', get_theme_file_uri( $script ), array(), (string) filemtime( get_theme_file_path( $script ) ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 
@@ -31,7 +32,12 @@ function pezeshket_enqueue_article_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'pezeshket_enqueue_article_assets' );
 
-function pezeshket_enqueue_article_fonts() {
+function pezeshket_enqueue_article_sidebar() {
+    $style = 'assets/css/article-sidebar.css';
+    wp_enqueue_style( 'pezeshket-article-sidebar', get_theme_file_uri( $style ), array( 'pezeshket-site-shell' ), (string) filemtime( get_theme_file_path( $style ) ) );
+}
+
+function pezeshket_enqueue_article_fonts( $handle = 'pezeshket-article' ) {
     $uploads = wp_get_upload_dir();
     $faces = array(
         '300' => 'IRANSansX-Regular.woff2',
@@ -54,7 +60,7 @@ function pezeshket_enqueue_article_fonts() {
     }
 
     if ( $css ) {
-        wp_add_inline_style( 'pezeshket-article', $css );
+        wp_add_inline_style( $handle, $css );
     }
 }
 
@@ -124,10 +130,41 @@ function pezeshket_article_has_ad_slot( $body, $slot ) {
     return 1 === preg_match( $pattern, $body );
 }
 
+function pezeshket_article_primary_category( $post_id, $categories ) {
+    $rank_math_category = (int) get_post_meta( $post_id, 'rank_math_primary_category', true );
+    foreach ( $categories as $category ) {
+        if ( $rank_math_category === $category->term_id ) {
+            return $category;
+        }
+    }
+
+    return reset( $categories ) ?: null;
+}
+
+function pezeshket_article_rank_math_faq( $post_id ) {
+    $schema = get_post_meta( $post_id, 'rank_math_schema_FAQPage', true );
+    if ( ! is_array( $schema ) || ! is_array( $schema['mainEntity'] ?? null ) ) {
+        return array();
+    }
+
+    $items = array();
+    foreach ( $schema['mainEntity'] as $entry ) {
+        $question = $entry['name'] ?? '';
+        $answer = $entry['acceptedAnswer']['text'] ?? '';
+        if ( is_string( $question ) && '' !== trim( $question ) && is_string( $answer ) && '' !== trim( $answer ) ) {
+            $items[] = array( 'question' => $question, 'answer' => $answer );
+        }
+    }
+    return $items;
+}
+
 function pezeshket_article_faq_items( $post_id ) {
     $items = get_post_meta( $post_id, '_pezeshket_article_faq', true );
-    if ( '' === $items && pezeshket_article_is_menopause_reference( $post_id ) ) {
-        $items = wp_json_file_decode( get_theme_file_path( 'inc/article-data/menopause-faq.json' ), array( 'associative' => true ) );
+    if ( '' === $items ) {
+        $items = pezeshket_article_rank_math_faq( $post_id );
+        if ( ! $items && pezeshket_article_is_menopause_reference( $post_id ) ) {
+            $items = wp_json_file_decode( get_theme_file_path( 'inc/article-data/menopause-faq.json' ), array( 'associative' => true ) );
+        }
     }
 
     $items = apply_filters( 'pezeshket_article_faq', is_array( $items ) ? $items : array(), $post_id );
@@ -157,7 +194,7 @@ add_filter( 'ai_block_insertion_check', 'pezeshket_article_skip_replaced_ads', 1
 function pezeshket_article_doctors_html() {
     static $html;
     if ( null === $html ) {
-        $html = ! post_password_required() && shortcode_exists( 'sidebar_doctors' )
+        $html = ( ! is_singular() || ! post_password_required() ) && shortcode_exists( 'sidebar_doctors' )
             ? trim( do_shortcode( '[sidebar_doctors]' ) )
             : '';
     }
