@@ -3,6 +3,10 @@
     background: #fff;
 }
 
+.pezeshket-native-magazine [data-elementor-type="popup"]:not(.elementor-popup-modal *) {
+    display: none;
+}
+
 .pezeshket-magazine--home *,
 .pezeshket-magazine--home *::before,
 .pezeshket-magazine--home *::after {
@@ -19,6 +23,9 @@
 }
 
 #content.pezeshket-magazine--home .pezeshket-magazine__sidebar {
+    position: static;
+    inset: auto;
+    z-index: auto;
     padding: 0;
     border: 0;
     background: transparent;

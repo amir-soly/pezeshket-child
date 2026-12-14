@@ -5,6 +5,11 @@
     font-family: var(--pezeshket-font-family);
 }
 
+/* Elementor can print its popup templates even when the native page skips its scripts. */
+.pezeshket-native-home [data-elementor-type="popup"]:not(.elementor-popup-modal *) {
+    display: none;
+}
+
 .pezeshket-native-home .screen-reader-text {
     position: absolute;
     inline-size: 1px;
@@ -514,6 +519,7 @@
 
 .pezeshket-home__review-list {
     --slides: 4;
+    position: relative;
     margin-block-start: 26px;
 }
 
