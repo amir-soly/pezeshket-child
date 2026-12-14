@@ -23,7 +23,7 @@ $has_carousel = count( $slides ) > 1;
                         <?php list( , $mobile_width, $mobile_height, $mobile_srcset ) = $slide['mobile']; ?>
                         <source media="(max-width: 767px)" srcset="<?php echo esc_attr( $mobile_srcset ); ?>" sizes="100vw" width="<?php echo esc_attr( $mobile_width ); ?>" height="<?php echo esc_attr( $mobile_height ); ?>">
                     <?php endif; ?>
-                    <img src="<?php echo esc_url( $src ); ?>" srcset="<?php echo esc_attr( $srcset ); ?>" sizes="100vw" width="<?php echo esc_attr( $width ); ?>" height="<?php echo esc_attr( $height ); ?>" alt="<?php echo esc_attr( $slide['label'] ); ?>" loading="<?php echo 0 === $index ? 'eager' : 'lazy'; ?>" decoding="async">
+                    <img src="<?php echo esc_url( $src ); ?>" srcset="<?php echo esc_attr( $srcset ); ?>" sizes="100vw" width="<?php echo esc_attr( $width ); ?>" height="<?php echo esc_attr( $height ); ?>" alt="<?php echo esc_attr( $slide['label'] ); ?>" loading="<?php echo 0 === $index ? 'eager' : 'lazy'; ?>"<?php if ( 0 === $index ) : ?> fetchpriority="high" data-no-lazy="1"<?php endif; ?> decoding="async">
                 </picture>
             </<?php echo $tag; ?>>
         <?php endforeach; ?>

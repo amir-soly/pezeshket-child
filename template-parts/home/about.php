@@ -29,7 +29,7 @@ $partnerships = array(
     </div>
     <picture class="pezeshket-home__mission-art">
         <source media="(max-width: 767px)" srcset="<?php echo esc_url( $assets . 'app-mobile.webp' ); ?>" width="700" height="536">
-        <img src="<?php echo esc_url( $assets . 'app.webp' ); ?>" width="623" height="495" alt="نمای اپلیکیشن پزشکت" loading="lazy" decoding="async">
+        <img src="<?php echo esc_url( $assets . 'app-optimized.webp' ); ?>" width="623" height="495" alt="نمای اپلیکیشن پزشکت" loading="lazy" decoding="async">
     </picture>
 </section>
 

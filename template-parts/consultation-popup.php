@@ -13,7 +13,7 @@ $frequency = is_customize_preview() ? 'page' : get_theme_mod( 'pezeshket_consult
         </form>
         <div class="pezeshket-consultation__photo">
             <template>
-                <img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/consultation-doctor.webp' ) ); ?>" width="452" height="482" alt="" decoding="async">
+                <img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/consultation-doctor-256.webp' ) ); ?>" srcset="<?php echo esc_url( get_theme_file_uri( 'assets/images/consultation-doctor-256.webp' ) ); ?> 256w, <?php echo esc_url( get_theme_file_uri( 'assets/images/consultation-doctor.webp' ) ); ?> 452w" sizes="256px" width="452" height="482" alt="" decoding="async">
             </template>
         </div>
         <h2 id="pezeshket-consultation-title">چه مشاوره‌ای نیاز داری؟</h2>

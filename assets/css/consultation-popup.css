@@ -91,7 +91,7 @@ html:has(#pezeshket-consultation[open]) {
     min-height: 48px;
     padding: 10px 20px;
     border-radius: 16px;
-    background: #2ba8f5;
+    background: #0870ad;
     color: #fff;
     font-size: 15px;
     font-weight: 700;
@@ -99,7 +99,7 @@ html:has(#pezeshket-consultation[open]) {
 }
 
 #pezeshket-consultation .pezeshket-consultation__actions .pezeshket-consultation__psychology {
-    background: #ff2d87;
+    background: #c61961;
 }
 
 #pezeshket-consultation :is(a, button):focus-visible {

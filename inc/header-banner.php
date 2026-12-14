@@ -58,12 +58,14 @@ function pezeshket_header_banner_slides() {
         $mobile = pezeshket_header_banner_attachment( (int) get_theme_mod( $setting . 'mobile' ) );
         if ( ! $desktop ) {
             $url = get_theme_file_uri( 'assets/images/header/' . $key . '.webp' );
-            $desktop = array( $url, 2560, 100, $url );
+            $small = get_theme_file_uri( 'assets/images/header/' . $key . '-1440.webp' );
+            $desktop = array( $url, 2560, 100, $small . ' 1440w, ' . $url . ' 2560w' );
 
             if ( ! $mobile ) {
                 $mobile_url = get_theme_file_uri( 'assets/images/header/' . $key . '-mobile.webp' );
                 list( $width, $height ) = $defaults['mobile_size'];
-                $mobile = array( $mobile_url, $width, $height, $mobile_url );
+                $small_mobile = get_theme_file_uri( 'assets/images/header/' . $key . '-mobile-740.webp' );
+                $mobile = array( $mobile_url, $width, $height, $small_mobile . ' 740w, ' . $mobile_url . ' ' . $width . 'w' );
             }
         }
 

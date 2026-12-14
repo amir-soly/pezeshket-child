@@ -46,14 +46,14 @@ $services = array(
     <div class="pezeshket-home__track pezeshket-home__banner-track" id="pezeshket-campaigns" data-pezeshket-track tabindex="0" aria-label="بنرهای پزشکت" aria-describedby="pezeshket-campaign-help">
         <a href="https://web.pezeshket.com/app/advisers?custom=site-banner-shab" data-pezeshket-mobile-href="https://web.pezeshket.com/app/advisers?custom=site-banner-onyas">
             <picture>
-                <source media="(max-width: 767px)" srcset="<?php echo esc_url( $assets . 'campaign-mobile.webp' ); ?>" width="1659" height="948">
-                <img src="<?php echo esc_url( $assets . 'campaign.webp' ); ?>" width="1260" height="255" alt="مشاوره با پزشکان و روانشناسان پزشکت از ۱۲ شب تا ۸ صبح" loading="lazy" decoding="async">
+                <source media="(max-width: 767px)" srcset="<?php echo esc_url( $assets . 'campaign-mobile-700.webp' ); ?> 700w, <?php echo esc_url( $assets . 'campaign-mobile.webp' ); ?> 1659w" sizes="calc(100vw - 40px)" width="700" height="400">
+                <img src="<?php echo esc_url( $assets . 'campaign-compact.webp' ); ?>" width="1260" height="255" alt="مشاوره با پزشکان و روانشناسان پزشکت از ۱۲ شب تا ۸ صبح" loading="lazy" data-no-lazy="1" decoding="async">
             </picture>
         </a>
         <a href="https://pezeshket.com/فروشگاه-سلامتی/">
             <picture>
                 <source media="(max-width: 767px)" srcset="<?php echo esc_url( $assets . 'campaign-shop-mobile.webp' ); ?>" width="700" height="400">
-                <img src="<?php echo esc_url( $assets . 'campaign-shop.webp' ); ?>" width="2520" height="510" alt="پیشنهاد روز مادر در فروشگاه سلامتی پزشکت" loading="lazy" decoding="async">
+                <img src="<?php echo esc_url( $assets . 'campaign-shop-1280.webp' ); ?>" srcset="<?php echo esc_url( $assets . 'campaign-shop-1280.webp' ); ?> 1280w, <?php echo esc_url( $assets . 'campaign-shop.webp' ); ?> 2520w" sizes="(max-width: 1312px) calc(100vw - 32px), 1280px" width="1280" height="259" alt="پیشنهاد روز مادر در فروشگاه سلامتی پزشکت" loading="lazy" decoding="async">
             </picture>
         </a>
     </div>

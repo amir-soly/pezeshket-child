@@ -192,6 +192,44 @@ function pezeshket_is_unused_preview_asset( $src ) {
     );
 }
 
+function pezeshket_home_preloads( $resources ) {
+    if ( 'homepage' !== pezeshket_page_asset_key() ) {
+        return $resources;
+    }
+
+    $bold = pezeshket_font_url( 'IRANSansWeb_Bold.woff2' );
+    if ( $bold ) {
+        $resources[] = array( 'href' => $bold, 'as' => 'font', 'type' => 'font/woff2', 'crossorigin' => 'anonymous' );
+    }
+
+    // On desktop the first campaign is visible at the bottom of the initial viewport.
+    $resources[] = array(
+        'href' => get_theme_file_uri( 'assets/images/home/campaign-compact.webp' ),
+        'as' => 'image',
+        'type' => 'image/webp',
+        'media' => '(min-width: 1025px) and (min-height: 880px)',
+        'fetchpriority' => 'high',
+    );
+
+    return $resources;
+}
+add_filter( 'wp_preload_resources', 'pezeshket_home_preloads' );
+
+function pezeshket_optimize_home_plugin_assets() {
+    if ( 'homepage' !== pezeshket_page_asset_key() ) {
+        return;
+    }
+
+    // The doctor archive filters have no markup on the native homepage.
+    wp_dequeue_style( 'pezcat-front-style' );
+    wp_dequeue_script( 'pezcat-front-script' );
+
+    // Let WordPress keep the ordering for any scripts that depend on these.
+    wp_script_add_data( 'pza-chat', 'strategy', 'defer' );
+    wp_script_add_data( 'imagesloaded', 'strategy', 'defer' );
+}
+add_action( 'wp_enqueue_scripts', 'pezeshket_optimize_home_plugin_assets', PHP_INT_MAX - 1 );
+
 function pezeshket_trim_page_assets() {
     $page = pezeshket_page_asset_key();
 
