@@ -19,7 +19,16 @@ $campaign = $args['campaign'];
 
     <?php if ( $campaign ) : ?>
         <a class="pezeshket-article__sidebar-banner" href="<?php echo esc_url( $campaign['sidebar_url'] ); ?>">
-            <img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/article/midwifery.webp' ) ); ?>" width="880" height="394" alt="مشاوره با متخصص زنان و زایمان" loading="lazy" decoding="async">
+            <img
+                src="<?php echo esc_url( get_theme_file_uri( 'assets/images/article/midwifery.webp' ) ); ?>"
+                srcset="<?php echo esc_url( get_theme_file_uri( 'assets/images/article/midwifery-360.webp' ) ); ?> 360w, <?php echo esc_url( get_theme_file_uri( 'assets/images/article/midwifery-720.webp' ) ); ?> 720w, <?php echo esc_url( get_theme_file_uri( 'assets/images/article/midwifery.webp' ) ); ?> 880w"
+                sizes="(max-width: 740px) calc(100vw - 40px), (max-width: 1024px) 700px, (max-width: 1300px) 300px, 357px"
+                width="880"
+                height="394"
+                alt="مشاوره با متخصص زنان و زایمان"
+                loading="lazy"
+                decoding="async"
+            >
         </a>
     <?php endif; ?>
 

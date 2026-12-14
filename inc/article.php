@@ -32,6 +32,41 @@ function pezeshket_enqueue_article_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'pezeshket_enqueue_article_assets' );
 
+function pezeshket_optimize_article_assets() {
+    if ( ! pezeshket_uses_article_template() ) {
+        return;
+    }
+
+    // Keep monitoring in order while letting the article render first.
+    wp_script_add_data( 'wp-sentry-browser-bundle', 'strategy', 'defer' );
+    wp_script_add_data( 'wp-sentry-browser', 'strategy', 'defer' );
+
+    $post = get_queried_object();
+    $content = $post->post_content;
+
+    // Embedded layouts and shortcodes can load the old slider or doctor filters.
+    if ( 'builder' === get_post_meta( $post->ID, '_elementor_edit_mode', true )
+        || ( str_contains( $content, '[' ) && $GLOBALS['shortcode_tags']
+            && preg_match( '/' . get_shortcode_regex() . '/s', $content ) )
+        || preg_match( '/pezeshket-slider|slick-|pezDropdownMulti|pezdoc|\bslider\b/i', $content ) ) {
+        return;
+    }
+
+    foreach ( array( 'slick', 'slick-theme', 'pezeshket-slider-custom', 'pezcat-front-style' ) as $handle ) {
+        wp_dequeue_style( $handle );
+    }
+
+    wp_dequeue_script( 'slick' );
+    wp_dequeue_script( 'pezcat-front-script' );
+}
+add_action( 'wp_enqueue_scripts', 'pezeshket_optimize_article_assets', PHP_INT_MAX - 1 );
+
+function pezeshket_exclude_article_cover_from_lazy_load( $excluded ) {
+    $excluded[] = 'pezeshket-article__cover';
+    return $excluded;
+}
+add_filter( 'perfmatters_lazyload_excluded_attributes', 'pezeshket_exclude_article_cover_from_lazy_load' );
+
 function pezeshket_enqueue_article_sidebar() {
     $style = 'assets/css/article-sidebar.css';
     wp_enqueue_style( 'pezeshket-article-sidebar', get_theme_file_uri( $style ), array( 'pezeshket-site-shell' ), (string) filemtime( get_theme_file_path( $style ) ) );

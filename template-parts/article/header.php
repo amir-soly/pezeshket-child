@@ -21,7 +21,7 @@ $icons = get_theme_file_uri( 'assets/images/article/' );
 
     <?php if ( has_post_thumbnail() ) : ?>
         <div class="pezeshket-article__cover-frame">
-            <?php the_post_thumbnail( 'full', array( 'class' => 'pezeshket-article__cover', 'loading' => 'eager', 'fetchpriority' => 'high', 'sizes' => '(max-width: 390px) calc(100vw - 42px), (max-width: 767px) 348px, (max-width: 1024px) 658px, (max-width: 1300px) 558px, 840px' ) ); ?>
+            <?php the_post_thumbnail( 'full', array( 'class' => 'pezeshket-article__cover', 'loading' => 'eager', 'fetchpriority' => 'high', 'data-no-lazy' => '1', 'sizes' => '(max-width: 390px) calc(100vw - 42px), (max-width: 767px) 348px, (max-width: 1024px) 658px, (max-width: 1300px) 558px, 840px' ) ); ?>
         </div>
     <?php endif; ?>
 
