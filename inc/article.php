@@ -38,7 +38,6 @@ function pezeshket_enqueue_article_sidebar() {
 }
 
 function pezeshket_enqueue_article_fonts( $handle = 'pezeshket-article' ) {
-    $uploads = wp_get_upload_dir();
     $faces = array(
         '300' => 'IRANSansX-Regular.woff2',
         '400 500' => 'IRANSansX-Medium-1.woff2',
@@ -47,15 +46,9 @@ function pezeshket_enqueue_article_fonts( $handle = 'pezeshket-article' ) {
     $css = '';
 
     foreach ( $faces as $weight => $file ) {
-        foreach ( array( '/pezeshket-fonts/', '/2024/12/' ) as $directory ) {
-            $path = $directory . $file;
-            if ( ! is_readable( $uploads['basedir'] . $path ) ) {
-                continue;
-            }
-
-            $url = esc_url_raw( $uploads['baseurl'] . $path );
-            $css .= sprintf( '@font-face{font-family:PezeshketArticleIRANSans;src:url(%s) format("woff2");font-style:normal;font-weight:%s;font-display:swap}', wp_json_encode( $url ), $weight );
-            break;
+        $url = pezeshket_font_url( $file, array( '/pezeshket-fonts/', '/2024/12/' ) );
+        if ( $url ) {
+            $css .= sprintf( '@font-face{font-family:PezeshketArticleIRANSans;src:url(%s) format("woff2");font-style:normal;font-weight:%s;font-display:swap}', wp_json_encode( esc_url_raw( $url ) ), $weight );
         }
     }
 

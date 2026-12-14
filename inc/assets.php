@@ -1,11 +1,25 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
-function pezeshket_enqueue_typography() {
-    $uploads = wp_get_upload_dir();
-    $directory = '/pezeshket-fonts/';
+function pezeshket_font_url( $filename, $upload_folders = array( '/pezeshket-fonts/' ) ) {
+    $asset = 'assets/fonts/' . $filename;
+    if ( is_readable( get_theme_file_path( $asset ) ) ) {
+        return get_theme_file_uri( $asset );
+    }
 
-    if ( ! is_readable( $uploads['basedir'] . $directory . 'IRANSansWeb.woff2' ) ) {
+    $uploads = wp_get_upload_dir();
+    foreach ( $upload_folders as $directory ) {
+        $path = $directory . $filename;
+        if ( is_readable( $uploads['basedir'] . $path ) ) {
+            return $uploads['baseurl'] . $path;
+        }
+    }
+
+    return '';
+}
+
+function pezeshket_enqueue_typography() {
+    if ( ! pezeshket_font_url( 'IRANSansWeb.woff2' ) ) {
         return;
     }
 
@@ -20,14 +34,14 @@ function pezeshket_enqueue_typography() {
     $css = '';
 
     foreach ( $weights as $weight => $filename ) {
-        if ( ! is_readable( $uploads['basedir'] . $directory . $filename ) ) {
+        $url = pezeshket_font_url( $filename );
+        if ( ! $url ) {
             continue;
         }
 
-        $url = esc_url_raw( $uploads['baseurl'] . $directory . $filename );
         $css .= sprintf(
             '@font-face{font-family:PezeshketIRANSans;src:url(%s) format("woff2");font-weight:%d;font-style:normal;font-display:swap;}',
-            wp_json_encode( $url, JSON_UNESCAPED_SLASHES ),
+            wp_json_encode( esc_url_raw( $url ), JSON_UNESCAPED_SLASHES ),
             $weight
         );
     }
@@ -36,19 +50,8 @@ function pezeshket_enqueue_typography() {
         body {
             --pezeshket-font-family: PezeshketIRANSans, Tahoma, sans-serif;
         }
-        body,
-        body[class*="elementor-kit-"],
-        .pezeshket-header,
-        .pezeshket-header dialog {
-            font-family: var(--pezeshket-font-family);
-        }
-        body[class*="elementor-kit-"] {
-            --e-global-typography-primary-font-family: PezeshketIRANSans;
-            --e-global-typography-secondary-font-family: PezeshketIRANSans;
-            --e-global-typography-text-font-family: PezeshketIRANSans;
-            --e-global-typography-accent-font-family: PezeshketIRANSans;
-        }
-        h1, h2, h3, h4, h5, h6, button, input, select, textarea {
+        :is(.pezeshket-header, .pezeshket-footer, .pezeshket-home, .pezeshket-article, .pezeshket-magazine, .pezeshket-consultation, .page-template-custom-page #main-content)
+        :is(h1, h2, h3, h4, h5, h6, button, input, select, textarea) {
             font-family: inherit;
         }
     ';
@@ -180,8 +183,7 @@ function pezeshket_is_unused_preview_asset( $src ) {
     }
 
     if ( preg_match( '~/Vazirmatn-font-face\.css$~i', $path ) ) {
-        $uploads = wp_get_upload_dir();
-        return is_readable( $uploads['basedir'] . '/pezeshket-fonts/IRANSansWeb.woff2' );
+        return '' !== pezeshket_font_url( 'IRANSansWeb.woff2' );
     }
 
     return (bool) preg_match(
