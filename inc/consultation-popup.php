@@ -86,6 +86,7 @@ function pezeshket_customize_consultation_popup( $customizer ) {
     $customizer->add_control( $section . '_delay', array(
         'section' => $section,
         'label' => 'تأخیر نمایش (ثانیه)',
+        'description' => 'در صفحهٔ اصلی، نمایش حداقل ۸ ثانیه پس از بارگذاری صفحه انجام می‌شود.',
         'type' => 'number',
         'input_attrs' => array( 'min' => 0, 'max' => 60, 'step' => 1 ),
     ) );

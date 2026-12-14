@@ -4,7 +4,6 @@
         return;
     }
 
-    const compact = popup.classList.contains('pezeshket-consultation--compact');
     const oncePerSession = popup.dataset.frequency !== 'page';
     const storageKey = 'pezeshket-consultation-shown';
     const delay = Number(popup.dataset.delay ?? 3) * 1000;
@@ -20,18 +19,10 @@
     }
 
     popup.addEventListener('click', (event) => {
-        if (!compact && event.target === popup) {
+        if (event.target === popup) {
             popup.close();
         }
     });
-
-    if (compact) {
-        popup.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape') {
-                popup.close();
-            }
-        });
-    }
 
     function openPopup() {
         if (document.hidden) {
@@ -49,12 +40,7 @@
             return;
         }
 
-        if (compact) {
-            // Leave focus where it is when the homepage card appears.
-            popup.open = true;
-        } else {
-            popup.showModal();
-        }
+        popup.showModal();
         const image = popup.querySelector('template');
         if (image) {
             image.replaceWith(image.content);
@@ -69,5 +55,13 @@
         }
     }
 
-    window.setTimeout(openPopup, delay);
+    function schedulePopup() {
+        window.setTimeout(openPopup, delay);
+    }
+
+    if (popup.hasAttribute('data-wait-for-load') && document.readyState !== 'complete') {
+        window.addEventListener('load', schedulePopup, { once: true });
+    } else {
+        schedulePopup();
+    }
 })();
