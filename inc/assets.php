@@ -83,7 +83,7 @@ function pezeshket_enqueue_shell_assets() {
         array( 'in_footer' => true, 'strategy' => 'defer' )
     );
 
-    if ( count( pezeshket_header_banner_slides() ) > 1 || 'homepage' === pezeshket_page_asset_key() || pezeshket_uses_article_template() ) {
+    if ( count( pezeshket_header_banner_slides() ) > 1 || 'homepage' === pezeshket_page_asset_key() || 'magazine' === pezeshket_magazine_view() || pezeshket_uses_article_template() ) {
         $carousel = 'assets/js/carousel.js';
         wp_enqueue_script(
             'pezeshket-carousel',

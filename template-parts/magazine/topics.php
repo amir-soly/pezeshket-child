@@ -1,7 +1,7 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
-$topics = pezeshket_magazine_topics();
+$topics = $args['topics'] ?? pezeshket_magazine_topics();
 if ( ! $topics ) {
     return;
 }

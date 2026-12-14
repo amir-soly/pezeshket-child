@@ -3,11 +3,11 @@ defined( 'ABSPATH' ) || exit;
 
 $item = $args['post'];
 $variant = $args['variant'] ?? 'regular';
-$category = pezeshket_article_primary_category( $item->ID, get_the_category( $item->ID ) );
+$category = 'spotlight' === $variant ? pezeshket_article_primary_category( $item->ID, get_the_category( $item->ID ) ) : null;
 $thumbnail = get_the_post_thumbnail( $item, 'medium_large', array(
     'alt' => '',
     'loading' => ! empty( $args['eager'] ) ? 'eager' : 'lazy',
-    'sizes' => '(max-width: 600px) 90vw, (max-width: 1024px) 45vw, 350px',
+    'sizes' => 'compact' === $variant ? '(max-width: 767px) 28vw, 150px' : '(max-width: 767px) 90vw, (max-width: 1024px) 45vw, 380px',
 ) );
 ?>
 <article class="pezeshket-magazine__card pezeshket-magazine__card--<?php echo esc_attr( $variant ); ?>">
@@ -21,6 +21,9 @@ $thumbnail = get_the_post_thumbnail( $item, 'medium_large', array(
         <div class="pezeshket-magazine__card-copy">
             <h3><?php echo esc_html( get_the_title( $item ) ); ?></h3>
             <span class="pezeshket-magazine__reading-time"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/article/time.svg' ) ); ?>" alt="" width="15" height="15"> مدت مطالعه: <?php echo esc_html( pezeshket_article_reading_time( $item ) ); ?> دقیقه</span>
+            <?php if ( 'featured' === $variant ) : ?>
+                <span class="pezeshket-magazine__published">انتشار: <?php echo esc_html( get_the_date( '', $item ) ); ?></span>
+            <?php endif; ?>
             <?php if ( 'archive' === $variant ) : ?>
                 <p><?php echo esc_html( wp_trim_words( wp_strip_all_tags( get_the_excerpt( $item ) ), 19 ) ); ?></p>
                 <span class="pezeshket-magazine__more">ادامه مطلب ←</span>

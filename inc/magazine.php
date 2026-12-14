@@ -45,6 +45,10 @@ function pezeshket_magazine_assets() {
 
     $style = 'assets/css/magazine.css';
     wp_enqueue_style( 'pezeshket-magazine', get_theme_file_uri( $style ), $dependencies, (string) filemtime( get_theme_file_path( $style ) ) );
+    if ( 'magazine' === $view ) {
+        $landing_style = 'assets/css/magazine-home.css';
+        wp_enqueue_style( 'pezeshket-magazine-home', get_theme_file_uri( $landing_style ), array( 'pezeshket-magazine' ), (string) filemtime( get_theme_file_path( $landing_style ) ) );
+    }
     pezeshket_enqueue_article_fonts( 'pezeshket-magazine' );
 }
 add_action( 'wp_enqueue_scripts', 'pezeshket_magazine_assets' );
@@ -71,23 +75,47 @@ function pezeshket_magazine_topics() {
 
 function pezeshket_magazine_spotlight() {
     $slugs = array(
-        'گلودرد-در-بارداری', 'خارش-واژن-بعد-از-قاعدگی', 'استروژن-کم-در-زنان',
-        'شیاف-اسید-بوریک-برای-واژن', 'لرزش-واژن-چیست؟', 'ectopic-pregnancy-surgery',
+        'روانپزشکی-سالمندی-چیست-و-در-چه-حیطه-ای-ف',
+        'درد-دندان-در-شب-را-چگونه-درمان-کنیم؟',
+        'نزدیک-بینی-در-کودکان-از-علل-تا-درمان',
+        'عوارض-قرص-هالوپریدول-چیست؟',
+        'پریود-یا-قاعدگی-دیررس-چیست؟',
+        'اختلال-دوقطبی-در-کودکان',
     );
-    $posts = get_posts( array(
-        'numberposts' => count( $slugs ),
-        'post_name__in' => $slugs,
-        'orderby' => 'post_name__in',
-        'has_password' => false,
-    ) );
-    if ( count( $posts ) < count( $slugs ) ) {
-        $posts = array_merge( $posts, get_posts( array(
-            'numberposts' => count( $slugs ) - count( $posts ),
+    return pezeshket_magazine_posts( count( $slugs ), null, $slugs );
+}
+
+function pezeshket_magazine_posts( $limit, $term = null, $slugs = array() ) {
+    $query = array( 'has_password' => false );
+    if ( $term ) {
+        $query['cat'] = $term->term_id;
+    }
+
+    $posts = array();
+    if ( $slugs ) {
+        $posts = get_posts( $query + array(
+            'numberposts' => min( count( $slugs ), $limit ),
+            'post_name__in' => $slugs,
+            'orderby' => 'post_name__in',
+        ) );
+    }
+
+    // Fill the remaining cards if an editorial pick has been moved or unpublished.
+    if ( count( $posts ) < $limit ) {
+        $posts = array_merge( $posts, get_posts( $query + array(
+            'numberposts' => $limit - count( $posts ),
             'exclude' => wp_list_pluck( $posts, 'ID' ),
-            'has_password' => false,
         ) ) );
     }
     return $posts;
+}
+
+function pezeshket_magazine_sections() {
+    return array(
+        'اخبار' => array( 'اخبار پربازدید پزشکت', array( 'پزشکت-هفت-ساله-شد', 'جایزه-تاب-آوری', 'قرص-های-ضد-حساسیت-دیگه-جواب-نمیده' ) ),
+        'skin-hair-beauty' => array( 'مقالات پوست و مو', array( 'شایع-ترین-علت-خارش-ساق-پا-چیست؟', 'جوش-صورت', 'ریزش-مو-در-زنان-و-مردان' ) ),
+        'midwifery' => array( 'مقالات سلامت بانوان', array( 'هورمون-درمانی-یائسگی', 'تنبلی-تخمدان', 'فواید-سرکه-سیب-در-زنان' ) ),
+    );
 }
 
 function pezeshket_magazine_category_campaign( $term ) {
