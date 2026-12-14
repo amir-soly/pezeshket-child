@@ -25,7 +25,7 @@
     background: rgb(0 0 0 / 60%);
 }
 
-html:has(#pezeshket-consultation[open]) {
+html:has(#pezeshket-consultation[open]:not(.pezeshket-consultation--compact)) {
     overflow: hidden;
 }
 
@@ -105,4 +105,29 @@ html:has(#pezeshket-consultation[open]) {
 #pezeshket-consultation :is(a, button):focus-visible {
     outline: 2px solid #202630;
     outline-offset: 3px;
+}
+
+#pezeshket-consultation.pezeshket-consultation--compact {
+    position: fixed;
+    z-index: 20;
+    inset: auto auto max(76px, env(safe-area-inset-bottom)) 16px;
+    max-height: calc(100dvh - 92px);
+    margin: 0;
+    border: 1px solid #dce5ec;
+    border-radius: 18px;
+    box-shadow: 0 6px 24px rgb(23 39 61 / 18%);
+    text-align: start;
+}
+
+.pezeshket-consultation--compact .pezeshket-consultation__content {
+    padding: 18px;
+}
+
+#pezeshket-consultation.pezeshket-consultation--compact :is(h2, p) {
+    padding-inline-end: 34px;
+}
+
+.pezeshket-consultation--compact .pezeshket-consultation__actions {
+    gap: 8px;
+    margin-block-start: 16px;
 }

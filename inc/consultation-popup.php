@@ -16,7 +16,7 @@ function pezeshket_consultation_popup_post_rule( $post_id ) {
 }
 
 function pezeshket_consultation_popup_visible() {
-    if ( is_front_page() || ! get_theme_mod( 'pezeshket_consultation_popup_enabled', true )
+    if ( ! get_theme_mod( 'pezeshket_consultation_popup_enabled', true )
         || is_404() || is_feed() || is_embed()
         || pezeshket_is_elementor_preview() ) {
         return false;
@@ -50,7 +50,7 @@ function pezeshket_customize_consultation_popup( $customizer ) {
     $choices = array(
         'scope' => array(
             'محدودهٔ نمایش',
-            'پاپ‌آپ در صفحهٔ اصلی نمایش داده نمی‌شود. محدودهٔ نمایش در سایر برگه‌ها و نوشته‌ها را می‌توانید جداگانه تنظیم کنید.',
+            'برای نمایش یا استثنا کردن یک برگه یا نوشته، تنظیم پاپ‌آپ را در ویرایش همان مورد تغییر دهید.',
             'sitewide',
             array( 'sitewide' => 'سراسری', 'selected' => 'فقط موارد انتخاب‌شده' ),
         ),

@@ -232,6 +232,20 @@ function pezeshket_optimize_home_plugin_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'pezeshket_optimize_home_plugin_assets', PHP_INT_MAX - 1 );
 
+function pezeshket_litespeed_script_exclusions( $exclusions ) {
+    // Keep inline configuration and locale data in order with the scripts that need them.
+    return array_merge( $exclusions, array(
+        'var rmp_frontend',
+        '/rate-my-post/public/js/rate-my-post.min.js',
+        '/wp-includes/js/dist/hooks.min.js',
+        '/wp-includes/js/dist/i18n.min.js',
+        'wp.i18n.setLocaleData',
+    ) );
+}
+add_filter( 'litespeed_optm_js_defer_exc', 'pezeshket_litespeed_script_exclusions' );
+add_filter( 'litespeed_optm_gm_js_exc', 'pezeshket_litespeed_script_exclusions' );
+add_filter( 'litespeed_optimize_js_excludes', 'pezeshket_litespeed_script_exclusions' );
+
 function pezeshket_trim_page_assets() {
     $page = pezeshket_page_asset_key();
 
