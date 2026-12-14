@@ -53,6 +53,59 @@ function pezeshket_magazine_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'pezeshket_magazine_assets' );
 
+function pezeshket_magazine_card_image( $post, $variant, $eager ) {
+    $thumbnail = get_the_post_thumbnail( $post, 'medium_large', array(
+        'alt' => '',
+        'loading' => $eager ? 'eager' : 'lazy',
+        'sizes' => 'compact' === $variant ? '(max-width: 767px) 28vw, 150px' : '(max-width: 767px) 90vw, (max-width: 1024px) 45vw, 380px',
+    ) + ( 'archive' === $variant ? array() : array( 'data-no-lazy' => '1' ) ) );
+
+    if ( ! $thumbnail || 'archive' === $variant ) {
+        return $thumbnail;
+    }
+
+    $host = wp_parse_url( home_url(), PHP_URL_HOST );
+    if ( 'production' === wp_get_environment_type() && ! preg_match( '/(?:^|\.)(?:stage|test|local|localhost)$/i', (string) $host ) ) {
+        return $thumbnail;
+    }
+
+    $image = new WP_HTML_Tag_Processor( $thumbnail );
+    if ( ! $image->next_tag( 'IMG' ) ) {
+        return $thumbnail;
+    }
+
+    $uploads = wp_get_upload_dir();
+    $base = trailingslashit( $uploads['baseurl'] );
+    $src = (string) $image->get_attribute( 'src' );
+    if ( 0 !== strpos( $src, $base ) ) {
+        return $thumbnail;
+    }
+
+    // Local can have the attachment metadata without the generated sizes or the actual upload.
+    $relative = rawurldecode( (string) wp_parse_url( substr( $src, strlen( $base ) ), PHP_URL_PATH ) );
+    if ( ! $relative || validate_file( $relative ) ) {
+        return $thumbnail;
+    }
+
+    $image->remove_attribute( 'srcset' );
+    $image->remove_attribute( 'sizes' );
+    if ( ! is_file( trailingslashit( $uploads['basedir'] ) . $relative ) ) {
+        $attachment_id = get_post_thumbnail_id( $post );
+        $original = wp_get_attachment_url( $attachment_id );
+        if ( is_file( (string) get_attached_file( $attachment_id, true ) ) && $original ) {
+            $image->set_attribute( 'src', $original );
+        } else {
+            $file = (string) get_post_meta( $attachment_id, '_wp_attached_file', true );
+            if ( ! preg_match( '~^\d{4}/\d{2}/[^/\\\\]+\.(?:avif|gif|jpe?g|png|webp)$~iuD', $file ) || validate_file( $file ) ) {
+                return '';
+            }
+            $image->set_attribute( 'src', 'https://pezeshket.com/wp-content/uploads/' . implode( '/', array_map( 'rawurlencode', explode( '/', $file ) ) ) );
+        }
+    }
+
+    return $image->get_updated_html();
+}
+
 function pezeshket_magazine_topics() {
     $topics = array();
     foreach ( array(

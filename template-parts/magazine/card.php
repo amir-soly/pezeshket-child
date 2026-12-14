@@ -4,11 +4,9 @@ defined( 'ABSPATH' ) || exit;
 $item = $args['post'];
 $variant = $args['variant'] ?? 'regular';
 $category = 'spotlight' === $variant ? pezeshket_article_primary_category( $item->ID, get_the_category( $item->ID ) ) : null;
-$thumbnail = get_the_post_thumbnail( $item, 'medium_large', array(
-    'alt' => '',
-    'loading' => ! empty( $args['eager'] ) ? 'eager' : 'lazy',
-    'sizes' => 'compact' === $variant ? '(max-width: 767px) 28vw, 150px' : '(max-width: 767px) 90vw, (max-width: 1024px) 45vw, 380px',
-) );
+$thumbnail = pezeshket_magazine_card_image( $item, $variant, ! empty( $args['eager'] ) );
+$is_overlay = in_array( $variant, array( 'spotlight', 'featured' ), true );
+$excerpt = 'compact' === $variant ? wp_trim_words( wp_strip_all_tags( get_the_excerpt( $item ) ), 19 ) : '';
 ?>
 <article class="pezeshket-magazine__card pezeshket-magazine__card--<?php echo esc_attr( $variant ); ?>">
     <a class="pezeshket-magazine__card-link" href="<?php echo esc_url( get_permalink( $item ) ); ?>">
@@ -20,9 +18,13 @@ $thumbnail = get_the_post_thumbnail( $item, 'medium_large', array(
         <?php endif; ?>
         <div class="pezeshket-magazine__card-copy">
             <h3><?php echo esc_html( get_the_title( $item ) ); ?></h3>
-            <span class="pezeshket-magazine__reading-time"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/article/time.svg' ) ); ?>" alt="" width="15" height="15"> مدت مطالعه: <?php echo esc_html( pezeshket_article_reading_time( $item ) ); ?> دقیقه</span>
-            <?php if ( 'featured' === $variant ) : ?>
-                <span class="pezeshket-magazine__published">انتشار: <?php echo esc_html( get_the_date( '', $item ) ); ?></span>
+            <?php if ( $is_overlay ) : ?>
+                <span class="pezeshket-magazine__published">انتشار: <?php echo esc_html( human_time_diff( get_post_timestamp( $item ) ) ); ?> پیش</span>
+            <?php else : ?>
+                <span class="pezeshket-magazine__reading-time"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/article/time.svg' ) ); ?>" alt="" width="15" height="15"> مدت مطالعه: <?php echo esc_html( pezeshket_article_reading_time( $item ) ); ?> دقیقه</span>
+            <?php endif; ?>
+            <?php if ( $excerpt ) : ?>
+                <p class="pezeshket-magazine__card-excerpt"><?php echo esc_html( $excerpt ); ?></p>
             <?php endif; ?>
             <?php if ( 'archive' === $variant ) : ?>
                 <p><?php echo esc_html( wp_trim_words( wp_strip_all_tags( get_the_excerpt( $item ) ), 19 ) ); ?></p>

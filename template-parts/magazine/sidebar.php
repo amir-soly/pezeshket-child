@@ -20,7 +20,7 @@ $episodes = array(
                     <a href="<?php echo esc_url( home_url( '/' . $slug . '/' ) ); ?>">
                         <img src="<?php echo esc_url( $images . 'episode.webp' ); ?>" width="60" height="60" alt="" loading="lazy" decoding="async">
                         <span><strong><?php echo esc_html( $title ); ?></strong><small><?php echo esc_html( $length ); ?></small></span>
-                        <span class="pezeshket-magazine__episode-play" aria-hidden="true">▶</span>
+                        <span class="pezeshket-magazine__episode-play" aria-hidden="true">←</span>
                     </a>
                 </li>
             <?php endforeach; ?>
