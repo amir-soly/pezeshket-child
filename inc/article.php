@@ -58,6 +58,13 @@ function pezeshket_optimize_article_assets() {
 
     wp_dequeue_script( 'slick' );
     wp_dequeue_script( 'pezcat-front-script' );
+
+    // Classic article markup uses the theme's styles. Keep block CSS for block content.
+    if ( ! has_blocks( $content ) && ! preg_match( '/wp-block-|wp-element-button/i', $content ) ) {
+        wp_dequeue_style( 'wp-block-library' );
+        wp_dequeue_style( 'wp-block-library-theme' );
+        wp_dequeue_style( 'classic-theme-styles' );
+    }
 }
 add_action( 'wp_enqueue_scripts', 'pezeshket_optimize_article_assets', PHP_INT_MAX - 1 );
 
@@ -79,9 +86,22 @@ function pezeshket_enqueue_article_fonts( $handle = 'pezeshket-article' ) {
         '700' => 'IRANSansX-Bold.woff2',
     );
     $css = '';
+    $uploads = pezeshket_uses_article_template() ? wp_get_upload_dir() : null;
 
     foreach ( $faces as $weight => $file ) {
         $url = pezeshket_font_url( $file, array( '/pezeshket-fonts/', '/2024/12/' ) );
+        if ( $uploads ) {
+            // Share Elementor's URL when its uploaded font matches the bundled copy.
+            $path = '/2024/12/' . $file;
+            $uploaded = $uploads['basedir'] . $path;
+            $bundled = get_theme_file_path( 'assets/fonts/' . $file );
+            if ( is_readable( $uploaded ) && is_readable( $bundled ) ) {
+                $bundled_hash = hash_file( 'sha256', $bundled );
+                if ( false !== $bundled_hash && $bundled_hash === hash_file( 'sha256', $uploaded ) ) {
+                    $url = $uploads['baseurl'] . $path;
+                }
+            }
+        }
         if ( $url ) {
             $css .= sprintf( '@font-face{font-family:PezeshketArticleIRANSans;src:url(%s) format("woff2");font-style:normal;font-weight:%s;font-display:swap}', wp_json_encode( esc_url_raw( $url ) ), $weight );
         }
