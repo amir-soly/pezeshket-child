@@ -227,6 +227,8 @@ function pezeshket_optimize_home_plugin_assets() {
     // Let WordPress keep the ordering for any scripts that depend on these.
     wp_script_add_data( 'pza-chat', 'strategy', 'defer' );
     wp_script_add_data( 'imagesloaded', 'strategy', 'defer' );
+    wp_script_add_data( 'wp-sentry-browser-bundle', 'strategy', 'defer' );
+    wp_script_add_data( 'wp-sentry-browser', 'strategy', 'defer' );
 }
 add_action( 'wp_enqueue_scripts', 'pezeshket_optimize_home_plugin_assets', PHP_INT_MAX - 1 );
 

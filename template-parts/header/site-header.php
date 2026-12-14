@@ -12,7 +12,7 @@ $has_search = $native_search || '' !== $args['search'];
     <?php get_template_part( 'template-parts/header/site-banner' ); ?>
     <div class="pezeshket-header__row">
         <a class="pezeshket-header__brand" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-            <img src="<?php echo esc_url( $logo ); ?>" width="152" height="40" alt="پزشکت" fetchpriority="high">
+            <img src="<?php echo esc_url( $logo ); ?>" width="152" height="40" alt="پزشکت" loading="eager" fetchpriority="high" data-no-lazy="1">
         </a>
         <button type="button" class="pezeshket-header__icon pezeshket-header__toggle" aria-expanded="false" aria-haspopup="dialog" aria-controls="pezeshket-mobile-menu" aria-label="منوی اصلی">
             <span class="pezeshket-header__menu-glyph" aria-hidden="true"></span>
