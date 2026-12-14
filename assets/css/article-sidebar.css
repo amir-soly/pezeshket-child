@@ -6,6 +6,14 @@
     padding-block-start: 21px;
 }
 
+/* Keep the article sidebar in the page when legacy mobile styles fix every aside. */
+:is(.pezeshket-article__layout, .pezeshket-magazine__archive-layout) > .pezeshket-article__sidebar {
+    position: static;
+    inset: auto;
+    z-index: auto;
+    block-size: auto;
+}
+
 .pezeshket-article__side-card {
     padding: 16px 20px;
 }
