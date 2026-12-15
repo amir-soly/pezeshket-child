@@ -77,6 +77,7 @@ function pezeshket_app_sanitize( $input ) {
             continue;
         }
         $output['items'][] = array(
+            'enabled' => true,
             'id' => sanitize_key( $item['id'] ?? 'item-' . $i ),
             'label' => sanitize_text_field( $item['label'] ),
             'url' => $url,

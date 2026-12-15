@@ -45,8 +45,8 @@ function pezeshket_app_endpoint() {
             'start_url' => home_url( $o['start_path'] ), 'scope' => trailingslashit( home_url( '/' ) ),
             'display' => 'standalone', 'theme_color' => $o['theme_color'], 'background_color' => $o['background_color'],
             'icons' => array(
-                array( 'src' => pezeshket_app_icon_url( 192 ), 'sizes' => '192x192', 'type' => ( $o['icon_id'] ? get_post_mime_type( $o['icon_id'] ) : 'image/png' ), 'purpose' => 'any' ),
-                array( 'src' => pezeshket_app_icon_url( 512 ), 'sizes' => '512x512', 'type' => ( $o['icon_id'] ? get_post_mime_type( $o['icon_id'] ) : 'image/png' ), 'purpose' => 'any' ),
+                array( 'src' => pezeshket_app_icon_url( 192 ), 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any' ),
+                array( 'src' => pezeshket_app_icon_url( 512 ), 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any' ),
                 array( 'src' => get_theme_file_uri( 'assets/app/icon-maskable.png' ), 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'maskable' ),
             ),
         ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
