@@ -38,9 +38,6 @@ function pezeshket_magazine_assets() {
 
     $dependencies = array( 'pezeshket-site-shell' );
     if ( 'category' === $view ) {
-        pezeshket_enqueue_article_sidebar();
-        $dependencies[] = 'pezeshket-article-sidebar';
-        pezeshket_article_doctors_html();
         $category_style = 'assets/css/magazine-category.css';
     }
 
