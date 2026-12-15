@@ -1,0 +1,220 @@
+:root {
+    --pz-app-active: #0870ad;
+    --pz-app-bg: #fff;
+    --pz-app-gap: 12px;
+    --pz-app-blur: 12px;
+    --pz-app-shadow: .16;
+    --pz-app-chat: #30acff;
+    --pz-app-chat-size: 56px;
+    --pz-app-ai: #0870ad;
+    --pz-app-floor: calc(var(--pz-app-gap) + env(safe-area-inset-bottom, 0px));
+}
+.pz-app-dock, .pz-app-install, .pz-app-manual, .pz-app-update, .pz-app-test {
+    font-family: var(--pezeshket-font-family, Tahoma, sans-serif);
+    box-sizing: border-box;
+}
+.pz-app-dock[hidden], .pz-app-chat[hidden], .pz-app-manual[hidden], .pz-app-update[hidden], .pz-app-install [hidden] { display: none !important; }
+html.pz-app-mobile.pz-app-nav-on body { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+html.pz-app-standalone body { padding-top: env(safe-area-inset-top, 0px); }
+.pz-app-dock {
+    position: fixed;
+    z-index: 980;
+    inset: auto max(12px, env(safe-area-inset-right, 0px)) var(--pz-app-floor) max(12px, env(safe-area-inset-left, 0px));
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 560px;
+    margin-inline: auto;
+    transition: opacity 180ms ease, transform 180ms ease;
+}
+.pz-app-dock[data-chat-side="right"] { flex-direction: row-reverse; }
+.pz-app-nav {
+    box-sizing: border-box;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    min-width: 0;
+    min-height: 64px;
+    padding: 4px 7px;
+    border: 1px solid #e2edf5;
+    border-radius: 40px;
+    background: var(--pz-app-bg);
+    box-shadow: 0 5px 24px rgb(18 57 84 / var(--pz-app-shadow));
+}
+@supports (backdrop-filter: blur(1px)) {
+    .pz-app-nav { background: color-mix(in srgb, var(--pz-app-bg) 94%, transparent); backdrop-filter: blur(var(--pz-app-blur)); }
+}
+.pz-app-nav a {
+    box-sizing: border-box;
+    display: flex;
+    flex: 1;
+    min-width: 44px;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 3px;
+    padding: 2px;
+    color: #596574;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color 180ms ease, transform 180ms ease;
+}
+.pz-app-nav-icon { display: grid; place-items: center; width: 40px; height: 28px; border-radius: 20px; }
+.pz-app-nav a[aria-current] { color: var(--pz-app-active); font-weight: 700; }
+.pz-app-nav a[aria-current] .pz-app-nav-icon { background: #e6f4fd; }
+.pz-app-nav .pz-app-consult { color: #252850; font-weight: 700; }
+.pz-app-consult .pz-app-nav-icon { background: #252850; color: #fff; }
+.pz-app-nav a:active, .pz-app-chat:active { transform: scale(.94); }
+.pz-app-chat {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: var(--pz-app-chat-size);
+    height: var(--pz-app-chat-size);
+    padding: 0;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--pz-app-chat);
+    color: #fff;
+    box-shadow: 0 5px 20px rgb(18 57 84 / .16);
+    cursor: pointer;
+}
+.pz-app-dock svg, .pz-app-install svg, .pz-app-manual svg { flex: none; width: 24px; height: 24px; }
+.pz-app-dock :is(a,button):focus-visible, .pz-app-install button:focus-visible, .pz-app-manual:focus-visible {
+    outline: 3px solid #0870ad;
+    outline-offset: 3px;
+}
+html.pz-app-mobile.pz-app-nav-on .consult-btn { display: none !important; }
+html.pz-app-mobile.pz-app-nav-on.pz-app-overlay .pz-app-dock,
+html.pz-app-mobile.pz-app-nav-on.pz-app-keyboard .pz-app-dock { visibility: hidden; opacity: 0; pointer-events: none; transform: translateY(10px); }
+/* The plugin keeps its original button and click listener. */
+html.pz-app-mobile.pz-app-nav-on .pza-root.pz-app-ai-managed .pza-toggle {
+    position: fixed !important;
+    inset: auto 16px calc(var(--pz-app-floor) + 80px) auto !important;
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    width: auto !important;
+    height: 48px !important;
+    max-width: calc(100vw - 32px);
+    padding: 6px 12px !important;
+    border-radius: 28px !important;
+    background: linear-gradient(120deg, var(--pz-app-ai), #30acff) !important;
+    box-shadow: 0 3px 16px rgb(18 57 84 / .14) !important;
+    color: #fff !important;
+    z-index: 970 !important;
+}
+html.pz-app-mobile.pz-app-nav-on .pza-root.pz-app-ai-managed[data-app-side="left"] .pza-toggle { right: auto !important; left: 16px !important; }
+.pz-app-ai-label { display: grid; text-align: start; font-family: var(--pezeshket-font-family, Tahoma, sans-serif); font-size: 12px; line-height: 1.7; }
+.pz-app-ai-label small { font-size: 10px; opacity: .9; }
+html.pz-app-mobile.pz-app-nav-on .pza-root.pz-app-ai-managed .pza-toggle img { width: 32px !important; height: 32px !important; object-fit: contain; }
+html.pz-app-mobile.pz-app-nav-on.pz-app-scrolled .pza-root.pz-app-ai-managed .pz-app-ai-label { display: none; }
+html.pz-app-mobile.pz-app-nav-on.pz-app-overlay .pza-root.pz-app-ai-managed .pza-toggle,
+html.pz-app-mobile.pz-app-nav-on.pz-app-keyboard .pza-root.pz-app-ai-managed .pza-toggle,
+html.pz-app-mobile.pz-app-nav-on.pz-app-install-open .pza-root.pz-app-ai-managed .pza-toggle { visibility: hidden !important; pointer-events: none; }
+html.pz-app-mobile.pz-app-nav-on .pza-root.pz-app-ai-managed .pza-toggle[hidden] { display: none !important; }
+html:not(.pz-app-mobile.pz-app-nav-on) .pz-app-ai-label { display: none; }
+.pz-app-manual {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    margin: 12px;
+    padding: 10px 16px;
+    min-height: 44px;
+    border: 1px solid #dce5ec;
+    border-radius: 12px;
+    background: #fff;
+    color: #0870ad;
+    font-size: 13px;
+    cursor: pointer;
+}
+.pz-app-install {
+    position: fixed;
+    inset: auto 0 0;
+    width: min(100%, 480px);
+    max-height: calc(100dvh - 40px);
+    overflow: auto;
+    margin: auto;
+    padding: 28px 24px max(24px, env(safe-area-inset-bottom, 0px));
+    border: 1px solid #e2edf5;
+    border-radius: 28px 28px 0 0;
+    background: #fff;
+    color: #1d2129;
+    text-align: start;
+    box-shadow: 0 -6px 40px rgb(18 57 84 / .16);
+}
+.pz-app-install:not([open]) { display: none; }
+.pz-app-install[open] { animation: pz-app-enter 200ms ease-out; }
+.pz-app-install::backdrop { background: rgb(18 35 50 / .42); backdrop-filter: blur(3px); }
+.pz-app-close {
+    position: absolute;
+    top: 12px;
+    inset-inline-end: 12px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #f2f7fa;
+    color: #4e5969;
+    font: 26px / 1 sans-serif;
+    cursor: pointer;
+}
+.pz-app-install-logo { display: block; border-radius: 18px; margin-bottom: 16px; }
+.pz-app-install h2 { margin: 0 0 10px; font: 700 21px / 1.7 var(--pezeshket-font-family, Tahoma, sans-serif); }
+.pz-app-install p { margin: 0; font-size: 13px; line-height: 2; color: #596574; }
+.pz-app-benefits { display: grid; gap: 14px; padding: 0; margin: 24px 0; list-style: none; }
+.pz-app-benefits li { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.pz-app-benefits svg { color: #0870ad; }
+.pz-app-install-primary, .pz-app-install-dismiss {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+    margin-top: 12px;
+    border: 0;
+    border-radius: 14px;
+    font: 500 14px / 1.7 var(--pezeshket-font-family, Tahoma, sans-serif);
+    cursor: pointer;
+}
+.pz-app-install-primary { background: #0870ad; color: #fff; }
+.pz-app-install-dismiss { color: #596574; background: #f3f8fc; }
+.pz-app-install-guide { padding: 16px; background: #f3f8fc; border-radius: 16px; margin-top: 12px; font-size: 13px; }
+.pz-app-install-guide ol { padding-inline-start: 20px; line-height: 2.2; margin-bottom: 0; }
+.pz-app-install-guide svg { display: inline; width: 18px; height: 18px; vertical-align: middle; }
+.pz-app-install--top, .pz-app-install--floating {
+    display: grid;
+    grid-template-columns: 48px minmax(0,1fr);
+    gap: 10px;
+    width: min(calc(100% - 24px), 480px);
+    padding: 16px;
+    border-radius: 20px;
+}
+.pz-app-install--top { inset: calc(12px + env(safe-area-inset-top,0px)) 0 auto; }
+.pz-app-install--floating { inset: auto 0 calc(var(--pz-app-floor) + 84px); }
+.pz-app-install--top .pz-app-install-logo, .pz-app-install--floating .pz-app-install-logo { width: 48px; height: 48px; margin: 0; }
+:is(.pz-app-install--top,.pz-app-install--floating) h2 { font-size: 15px; padding-inline-end: 24px; }
+:is(.pz-app-install--top,.pz-app-install--floating) .pz-app-benefits { display: none; }
+:is(.pz-app-install--top,.pz-app-install--floating) :is(.pz-app-install-guide,.pz-app-install-primary,.pz-app-install-dismiss,.pz-app-install-status) { grid-column: 1 / -1; }
+.pz-app-update { position: fixed; inset: 16px 16px auto; margin-inline: auto; max-width: 420px; z-index: 1100; padding: 16px; border-radius: 16px; background: #123954; color: #fff; font-size: 13px; }
+.pz-app-update button { color: #fff; background: #0870ad; border: 1px solid #fff; border-radius: 8px; padding: 10px; cursor: pointer; font: inherit; }
+.pz-app-test { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px; background: #e6f4fd; position: relative; z-index: 990; }
+.pz-app-test button { min-height: 44px; padding: 8px; cursor: pointer; }
+@keyframes pz-app-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .pz-app-dock, .pz-app-nav a, .pz-app-install[open] { animation: none; transition: none; } }
+@media (max-width: 350px) { .pz-app-dock { gap: 6px; left: 10px; right: 10px; } .pz-app-nav { padding-inline: 3px; } .pz-app-nav a { font-size: 10px; } .pz-app-nav-icon { width: 32px; } }
+html.pz-app-mobile.pz-app-nav-on #goftino_w.pz-app-native-chat {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+.pz-app-ai-symbol { display: none; }
+html.pz-app-mobile.pz-app-nav-on .pz-app-ai-managed .pz-app-ai-symbol { display: grid; place-items: center; }
+html.pz-app-mobile.pz-app-nav-on .pz-app-ai-managed :is(.pza-launch-icon,.pza-launch-text,.pza-launch-dot) { display: none !important; }
+
+.pz-app-nav a > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
