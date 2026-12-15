@@ -91,6 +91,9 @@
     padding: 0;
 }
 .pezeshket-magazine--category .pezeshket-magazine__card--archive {
+    inline-size: 100%;
+    box-sizing: border-box;
+    gap: 0;
     border-color: #f2f3f5;
     border-radius: 24px;
 }
@@ -138,7 +141,19 @@
     color: #fff;
 }
 .pezeshket-magazine--category .nav-links :is(.prev, .next) { background: transparent; }
-.pezeshket-category-sidebar {
+.pezeshket-magazine__archive-layout > .pezeshket-category-sidebar {
+    box-sizing: border-box;
+    position: static;
+    inset: auto;
+    z-index: auto;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    block-size: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
     grid-area: sidebar;
     display: grid;
     gap: 20px;
@@ -224,7 +239,7 @@
         grid-template-rows: auto;
         gap: 16px;
     }
-    .pezeshket-category-sidebar { inline-size: min(100%, 357px); justify-self: center; }
+    .pezeshket-magazine__archive-layout > .pezeshket-category-sidebar { inline-size: min(100%, 357px); justify-self: center; }
     .pezeshket-magazine--category .pezeshket-magazine__topics strong { display: none; }
     .pezeshket-magazine--category .pezeshket-magazine__topics ul {
         display: flex;
