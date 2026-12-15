@@ -26,10 +26,7 @@ $excerpt = 'compact' === $variant ? wp_trim_words( wp_strip_all_tags( get_the_ex
             <?php if ( $excerpt ) : ?>
                 <p class="pezeshket-magazine__card-excerpt"><?php echo esc_html( $excerpt ); ?></p>
             <?php endif; ?>
-            <?php if ( 'archive' === $variant ) : ?>
-                <p><?php echo esc_html( wp_trim_words( wp_strip_all_tags( get_the_excerpt( $item ) ), 19 ) ); ?></p>
-                <span class="pezeshket-magazine__more">ادامه مطلب ←</span>
-            <?php endif; ?>
+
         </div>
     </a>
 </article>

@@ -41,6 +41,7 @@ function pezeshket_magazine_assets() {
         pezeshket_enqueue_article_sidebar();
         $dependencies[] = 'pezeshket-article-sidebar';
         pezeshket_article_doctors_html();
+        $category_style = 'assets/css/magazine-category.css';
     }
 
     $style = 'assets/css/magazine.css';
@@ -48,6 +49,9 @@ function pezeshket_magazine_assets() {
     if ( 'magazine' === $view ) {
         $landing_style = 'assets/css/magazine-home.css';
         wp_enqueue_style( 'pezeshket-magazine-home', get_theme_file_uri( $landing_style ), array( 'pezeshket-magazine' ), (string) filemtime( get_theme_file_path( $landing_style ) ) );
+    }
+    if ( 'category' === $view ) {
+        wp_enqueue_style( 'pezeshket-magazine-category', get_theme_file_uri( $category_style ), array( 'pezeshket-magazine' ), (string) filemtime( get_theme_file_path( $category_style ) ) );
     }
     pezeshket_enqueue_article_fonts( 'pezeshket-magazine' );
 }
@@ -57,8 +61,8 @@ function pezeshket_magazine_card_image( $post, $variant, $eager ) {
     $thumbnail = get_the_post_thumbnail( $post, 'medium_large', array(
         'alt' => '',
         'loading' => $eager ? 'eager' : 'lazy',
-        'sizes' => 'compact' === $variant ? '(max-width: 767px) 28vw, 150px' : '(max-width: 767px) 90vw, (max-width: 1024px) 45vw, 380px',
-    ) + ( 'archive' === $variant ? array() : array( 'data-no-lazy' => '1' ) ) );
+        'sizes' => 'archive' === $variant ? '(max-width: 767px) calc(100vw - 64px), (max-width: 1024px) 44vw, 410px' : ( 'compact' === $variant ? '(max-width: 767px) 28vw, 150px' : '(max-width: 767px) 90vw, (max-width: 1024px) 45vw, 380px' ),
+    ) + ( $eager || 'archive' !== $variant ? array( 'data-no-lazy' => '1' ) : array() ) + ( $eager ? array( 'fetchpriority' => 'high' ) : array() ) );
 
     if ( ! $thumbnail || 'archive' === $variant ) {
         return $thumbnail;
@@ -181,3 +185,11 @@ function pezeshket_magazine_category_campaign( $term ) {
         'archive_label' => 'متخصصان زنان و زایمان',
     );
 }
+
+function pezeshket_category_page_size( $query ) {
+    if ( ! is_admin() && $query->is_main_query() && $query->is_category()
+        && ! $query->is_feed() && ! is_preview() && ! pezeshket_is_elementor_preview() ) {
+        $query->set( 'posts_per_page', 8 );
+    }
+}
+add_action( 'pre_get_posts', 'pezeshket_category_page_size' );

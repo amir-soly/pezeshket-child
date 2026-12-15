@@ -1,0 +1,259 @@
+/* Category pages share the cards and fonts with the magazine. */
+.pezeshket-magazine--category {
+    padding-block: 38px 75px;
+    background: #fafafa;
+}
+.pezeshket-magazine--category .pezeshket-magazine__topics {
+    margin-block-end: 38px;
+}
+.pezeshket-magazine--category .pezeshket-magazine__archive-layout {
+    grid-template-columns: minmax(0, 889px) minmax(0, 357px);
+    grid-template-areas: "archive search" "archive sidebar";
+    grid-template-rows: 56px auto;
+    gap: 24px;
+}
+.pezeshket-magazine--category .pezeshket-magazine__archive {
+    grid-area: archive;
+    min-inline-size: 0;
+}
+.pezeshket-category-search {
+    grid-area: search;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    border: 1px solid #f2f3f5;
+    border-radius: 16px;
+    background: #fff;
+    min-block-size: 56px;
+}
+.pezeshket-category-search input[type="search"] {
+    min-inline-size: 0;
+    inline-size: 100%;
+    border: 0;
+    background: transparent;
+    color: #4e5969;
+    font: inherit;
+    font-size: 13px;
+}
+.pezeshket-category-search input::placeholder { color: #86909c; }
+.pezeshket-category-search button {
+    flex: none;
+    border: 0;
+    padding: 0 8px;
+    background: transparent;
+    color: #86909c;
+    font: 30px / 1 sans-serif;
+    cursor: pointer;
+}
+.pezeshket-magazine--category .pezeshket-magazine__breadcrumbs {
+    min-block-size: 56px;
+    align-items: center;
+    margin-block-end: 24px;
+    font-size: 12px;
+}
+.pezeshket-magazine--category .pezeshket-magazine__archive-heading {
+    padding: 24px;
+    margin-block-end: 20px;
+    border-color: #f2f3f5;
+    border-radius: 24px;
+}
+.pezeshket-category-magazine-link { display: none; }
+.pezeshket-magazine--category .pezeshket-magazine__archive-heading h1 {
+    margin: 0 0 16px;
+    font-size: 24px;
+    line-height: 36px;
+}
+.pezeshket-magazine--category .pezeshket-magazine__archive-heading p {
+    margin: 0;
+    color: #86909c;
+    font-size: 16px;
+    line-height: 29px;
+}
+.pezeshket-category-children {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-block-start: 24px;
+    font-size: 14px;
+}
+.pezeshket-category-children span { margin-inline-end: 12px; }
+.pezeshket-category-children a {
+    padding: 8px 18px;
+    border: 1px solid #30acff;
+    border-radius: 12px;
+    color: #1685c5;
+    font-size: 12px;
+}
+.pezeshket-magazine--category .pezeshket-magazine__cards--archive {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 0;
+}
+.pezeshket-magazine--category .pezeshket-magazine__card--archive {
+    border-color: #f2f3f5;
+    border-radius: 24px;
+}
+.pezeshket-magazine--category .pezeshket-magazine__card--archive .pezeshket-magazine__card-image {
+    margin: 15px 15px 0;
+    border-radius: 16px;
+    aspect-ratio: 1.88;
+}
+.pezeshket-magazine--category .pezeshket-magazine__card-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+}
+.pezeshket-magazine--category .pezeshket-magazine__reading-time {
+    order: -1;
+    justify-content: flex-start;
+    color: #86909c;
+}
+.pezeshket-magazine--category .pezeshket-magazine__card-copy h3 {
+    margin: 0;
+    font-size: 16px;
+    line-height: 28px;
+}
+.pezeshket-magazine--category .nav-links {
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-block-start: 56px;
+}
+.pezeshket-magazine--category .nav-links .page-numbers {
+    display: grid;
+    place-items: center;
+    min-inline-size: 48px;
+    min-block-size: 48px;
+    padding: 6px;
+    border: 0;
+    border-radius: 12px;
+    background: #f2f3f5;
+    color: #4e5969;
+    font-size: 16px;
+}
+.pezeshket-magazine--category .nav-links .current {
+    background: #30acff;
+    color: #fff;
+}
+.pezeshket-magazine--category .nav-links :is(.prev, .next) { background: transparent; }
+.pezeshket-category-sidebar {
+    grid-area: sidebar;
+    display: grid;
+    gap: 20px;
+    min-inline-size: 0;
+    align-content: start;
+}
+.pezeshket-category-sidebar > a > img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: 16px;
+}
+.pezeshket-category-online {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #f2f3f5;
+    border-radius: 16px;
+    background: #fff;
+    color: #1d2129;
+    font-size: 16px;
+}
+.pezeshket-category-sidebar .pezeshket-category-online img {
+    box-sizing: border-box;
+    inline-size: 54px;
+    block-size: 54px;
+    flex: none;
+    object-fit: contain;
+    padding: 8px;
+    border-radius: 12px;
+    background: #e6f4fd;
+}
+.pezeshket-category-online > span:last-child {
+    margin-inline-start: auto;
+    color: #1676b7;
+}
+.pezeshket-magazine--category .pezeshket-magazine__directory {
+    padding: 24px 20px;
+    border: 1px solid #f2f3f5;
+    border-radius: 24px;
+    background: #fff;
+}
+.pezeshket-magazine--category .pezeshket-magazine__directory h2 {
+    margin: 0 0 24px;
+    font-size: 18px;
+    line-height: 28px;
+}
+.pezeshket-magazine--category .pezeshket-magazine__directory :is(summary, .pezeshket-magazine__directory-link) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-block: 20px;
+    color: #1d2129;
+    font-size: 16px;
+    list-style: none;
+    cursor: pointer;
+}
+.pezeshket-magazine--category .pezeshket-magazine__directory summary::-webkit-details-marker { display: none; }
+.pezeshket-magazine--category .pezeshket-magazine__directory :is(summary, .pezeshket-magazine__directory-link)::after {
+    content: '‹' / '';
+    color: #ff006e;
+}
+.pezeshket-magazine--category .pezeshket-magazine__directory details[open] > summary::after { transform: rotate(-90deg); }
+.pezeshket-magazine--category .pezeshket-magazine__directory ul {
+    display: grid;
+    gap: 6px;
+    margin: 0 0 6px;
+    padding: 0 12px 0 0;
+    list-style: none;
+    border-inline-end: 2px solid #c9cdd4;
+}
+.pezeshket-magazine--category .pezeshket-magazine__directory li a {
+    color: #4e5969;
+    font-size: 14px;
+    line-height: 28px;
+}
+@media (max-width: 1024px) {
+    .pezeshket-magazine--category .pezeshket-magazine__archive-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "search" "archive" "sidebar";
+        grid-template-rows: auto;
+        gap: 16px;
+    }
+    .pezeshket-category-sidebar { inline-size: min(100%, 357px); justify-self: center; }
+    .pezeshket-magazine--category .pezeshket-magazine__topics strong { display: none; }
+    .pezeshket-magazine--category .pezeshket-magazine__topics ul {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 24px;
+        margin: 0;
+        padding-block-end: 8px;
+        scroll-snap-type: x proximity;
+    }
+    .pezeshket-magazine--category .pezeshket-magazine__topics li { flex: 0 0 72px; scroll-snap-align: start; }
+    .pezeshket-magazine--category .pezeshket-magazine__topics a { font-size: 12px; }
+}
+@media (max-width: 767px) {
+    .pezeshket-magazine--category { padding-block: 20px 24px; }
+    .pezeshket-magazine--category > .pezeshket-shell__inner { inline-size: calc(100% - 32px); }
+    .pezeshket-magazine--category .pezeshket-magazine__topics { margin-block-end: 12px; }
+    .pezeshket-category-search { min-block-size: 44px; border-radius: 12px; }
+    .pezeshket-magazine--category .pezeshket-magazine__breadcrumbs { min-block-size: 36px; margin-block-end: 8px; font-size: 10px; }
+    .pezeshket-magazine--category .pezeshket-magazine__archive-heading { padding: 20px; margin-block-end: 20px; }
+    .pezeshket-category-magazine-link { display: block; margin-block-end: 8px; color: #86909c; font-size: 12px; }
+    .pezeshket-magazine--category .pezeshket-magazine__archive-heading h1 { font-size: 20px; line-height: 32px; margin-block-end: 12px; }
+    .pezeshket-magazine--category .pezeshket-magazine__archive-heading p { font-size: 14px; line-height: 28px; }
+    .pezeshket-category-children { gap: 8px; font-size: 12px; }
+    .pezeshket-category-children span { margin-inline-end: 0; }
+    .pezeshket-category-children a { padding: 6px 12px; font-size: 11px; }
+    .pezeshket-magazine--category .pezeshket-magazine__cards--archive { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .pezeshket-magazine--category .pezeshket-magazine__card--archive .pezeshket-magazine__card-image { margin: 12px 12px 0; aspect-ratio: 1.68; }
+    .pezeshket-magazine--category .pezeshket-magazine__card-copy h3 { font-size: 14px; line-height: 26px; }
+    .pezeshket-magazine--category .nav-links { gap: 8px; margin-block: 28px 32px; }
+    .pezeshket-magazine--category .nav-links .page-numbers { min-inline-size: 32px; min-block-size: 36px; font-size: 13px; }
+}
