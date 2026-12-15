@@ -69,7 +69,7 @@ html.pz-app-standalone body { padding-top: env(safe-area-inset-top, 0px); }
 .pz-app-nav .pz-app-consult { color: #252850; font-weight: 700; }
 .pz-app-consult .pz-app-nav-icon { background: #252850; color: #fff; }
 .pz-app-nav a:active, .pz-app-chat:active { transform: scale(.94); }
-.pz-app-chat {
+.pz-app-dock .pz-app-chat {
     box-sizing: border-box;
     display: grid;
     place-items: center;
@@ -89,7 +89,7 @@ html.pz-app-standalone body { padding-top: env(safe-area-inset-top, 0px); }
     outline: 3px solid #0870ad;
     outline-offset: 3px;
 }
-html.pz-app-mobile.pz-app-nav-on .consult-btn { display: none !important; }
+html.pz-app-mobile.pz-app-nav-on :is(.consult-btn, #consultWidget) { display: none !important; }
 html.pz-app-mobile.pz-app-nav-on.pz-app-overlay .pz-app-dock,
 html.pz-app-mobile.pz-app-nav-on.pz-app-keyboard .pz-app-dock { visibility: hidden; opacity: 0; pointer-events: none; transform: translateY(10px); }
 /* The plugin keeps its original button and click listener. */
@@ -151,7 +151,7 @@ html:not(.pz-app-mobile.pz-app-nav-on) .pz-app-ai-label { display: none; }
 .pz-app-install:not([open]) { display: none; }
 .pz-app-install[open] { animation: pz-app-enter 200ms ease-out; }
 .pz-app-install::backdrop { background: rgb(18 35 50 / .42); backdrop-filter: blur(3px); }
-.pz-app-close {
+#pz-app-install .pz-app-close {
     position: absolute;
     top: 12px;
     inset-inline-end: 12px;
@@ -171,7 +171,7 @@ html:not(.pz-app-mobile.pz-app-nav-on) .pz-app-ai-label { display: none; }
 .pz-app-benefits { display: grid; gap: 14px; padding: 0; margin: 24px 0; list-style: none; }
 .pz-app-benefits li { display: flex; align-items: center; gap: 10px; font-size: 13px; }
 .pz-app-benefits svg { color: #0870ad; }
-.pz-app-install-primary, .pz-app-install-dismiss {
+#pz-app-install .pz-app-install-primary, #pz-app-install .pz-app-install-dismiss {
     display: block;
     width: 100%;
     min-height: 48px;
@@ -182,8 +182,8 @@ html:not(.pz-app-mobile.pz-app-nav-on) .pz-app-ai-label { display: none; }
     font: 500 14px / 1.7 var(--pezeshket-font-family, Tahoma, sans-serif);
     cursor: pointer;
 }
-.pz-app-install-primary { background: #0870ad; color: #fff; }
-.pz-app-install-dismiss { color: #596574; background: #f3f8fc; }
+#pz-app-install .pz-app-install-primary { background: #0870ad; color: #fff; }
+#pz-app-install .pz-app-install-dismiss { color: #596574; background: #f3f8fc; }
 .pz-app-install-guide { padding: 16px; background: #f3f8fc; border-radius: 16px; margin-top: 12px; font-size: 13px; }
 .pz-app-install-guide ol { padding-inline-start: 20px; line-height: 2.2; margin-bottom: 0; }
 .pz-app-install-guide svg { display: inline; width: 18px; height: 18px; vertical-align: middle; }

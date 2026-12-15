@@ -201,12 +201,12 @@
         const rect = nativeChat?.getBoundingClientRect();
         const ready = !chatFailed && config.chat && typeof window.Goftino?.open === 'function' && Boolean(nativeChat);
         // A large iframe is the real conversation, so it must stay available.
-        if (ready && rect?.width > 180 && rect?.height > 180 && visible(nativeChat)) {
+        if (ready && rect?.width > 180 && rect?.height > 300 && chatRequested > 0 && visible(nativeChat)) {
             chatOpen = true;
             chatVerified = true;
             if (!chatReported) { chatReported = true; event('bottom_nav_chat_open'); }
         }
-        const nativeSmall = ready && rect?.width <= 180 && rect?.height <= 180;
+        const nativeSmall = ready && rect?.height <= 300;
         if (chatOpen && nativeSmall && Date.now() - chatRequested > 1200) { chatOpen = false; chatReported = false; }
         if (nativeChat) {
             const hide = active && ready && chatVerified && nativeSmall && !chatOpen;
