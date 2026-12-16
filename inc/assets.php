@@ -238,8 +238,6 @@ function pezeshket_litespeed_script_exclusions( $exclusions ) {
         'var rmp_frontend',
         'window.pezeshketApp=',
         '/assets/app/experience.js',
-        'var PZA_CONFIG',
-        '/pezeshket-assistant/assets/chat.js',
         '/rate-my-post/public/js/rate-my-post.min.js',
         '/wp-includes/js/dist/hooks.min.js',
         '/wp-includes/js/dist/i18n.min.js',

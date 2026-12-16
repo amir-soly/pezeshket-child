@@ -8,7 +8,6 @@
     const dock = document.getElementById('pz-app-dock');
     const chatButton = dock?.querySelector('.pz-app-chat');
     const assistantItem = dock?.querySelector('[data-pezeshket-assistant]');
-    const managedAssistants = new WeakSet();
     let aiWasOpen = false, aiOpener;
     const chatStatus = dock?.querySelector('[data-app-chat-status]');
     const install = document.getElementById('pz-app-install');
@@ -205,33 +204,16 @@
             refresh();
         }
     });
-    function setupAI() {
-        if (!assistant || !config.ai) return;
-        const toggle = assistant.querySelector('.pza-toggle');
-        if (!toggle || !assistant.querySelector('.pza-panel') || managedAssistants.has(toggle)) return;
-        managedAssistants.add(toggle);
-        assistant.classList.add('pz-app-ai-managed');
-        assistant.dataset.appSide = config.aiSide;
-        const label = document.createElement('span');
-        label.className = 'pz-app-ai-label';
-        const title = document.createElement('span');
-        title.textContent = config.aiTitle;
-        const subtitle = document.createElement('small');
-        subtitle.textContent = config.aiSubtitle;
-        label.append(title, subtitle);
-        const symbol = document.createElement('span');
-        symbol.className = 'pz-app-ai-symbol';
-        symbol.innerHTML = config.aiIcon;
-        toggle.append(symbol, label);
-
-    }
-    // همان دکمهٔ افزونه کلیک می‌شود؛ پنجره یا گفتگوی دیگری ساخته نمی‌شود.
+    // این بخش فقط پنجرهٔ خود افزونه را به منوی پایین وصل می‌کند.
     function openAssistant(trigger) {
         const root = document.querySelector('.pza-root');
         const panel = root?.querySelector('.pza-panel');
         const toggle = root?.querySelector('.pza-toggle');
         if (!panel || !toggle) return false;
-        if (panel.hidden) toggle.click();
+        if (panel.hidden) {
+            if (window.PezeshketAssistant?.open) window.PezeshketAssistant.open();
+            else toggle.click();
+        }
         if (panel.hidden) return false;
         aiOpener = trigger;
         scheduleRefresh();
@@ -240,21 +222,19 @@
     function closeAssistant() {
         const root = document.querySelector('.pza-root');
         if (!root || root.querySelector('.pza-panel')?.hidden !== false) return false;
-        root.querySelector('.pza-close-all')?.click();
+        if (window.PezeshketAssistant?.close) window.PezeshketAssistant.close();
+        else root.querySelector('.pza-close-all')?.click();
         return root.querySelector('.pza-panel')?.hidden === true;
     }
     window.pezeshketAssistantBridge = Object.freeze({
         open: () => openAssistant(), close: closeAssistant,
         isOpen: () => visible(document.querySelector('.pza-root .pza-panel')),
     });
-    document.addEventListener('click', e => {
-        const trigger = e.target.closest?.('[data-pezeshket-assistant], a[href="#pezeshket-assistant"]');
-        if (!trigger || !openAssistant(trigger)) return;
+    assistantItem?.addEventListener('click', e => {
+        if (!openAssistant(assistantItem)) return;
         e.preventDefault();
-        if (trigger === assistantItem) event('bottom_nav_click', {item_name:'assistant'});
+        event('bottom_nav_click', {item_name:'assistant'});
     });
-    window.addEventListener('pezeshket:assistant-open', () => openAssistant());
-    window.addEventListener('pezeshket:assistant-close', closeAssistant);
     function refresh() {
         queued = false;
         const mobile = media.matches;
@@ -264,7 +244,7 @@
         flag('pz-app-standalone', appMode());
         if (appMode() && !announced) { event('pwa_standalone_open'); announced = true; }
         assistant = document.querySelector('.pza-root');
-        setupAI();
+        if (assistant && assistant.classList.contains('pza-in-app') !== Boolean(active && config.ai)) assistant.classList.toggle('pza-in-app', Boolean(active && config.ai));
         const aiInMenu = config.ai && config.aiPlacement === 'menu' && Boolean(assistant?.querySelector('.pza-toggle'));
         if (assistantItem) assistantItem.hidden = !aiInMenu;
         const consult = dock?.querySelector('[data-app-item="consult"]');
@@ -304,7 +284,6 @@
             if (ready && chatStatus) chatStatus.hidden = true;
         }
         const keyboard = editable() && (mobile || Boolean(window.visualViewport && window.innerHeight - visualViewport.height > 140));
-        flag('pz-app-scrolled', config.compact && scrollY > 180);
         flag('pz-app-keyboard', keyboard);
         flag('pz-app-overlay', isBusy());
         if (dock) dock.hidden = !active;

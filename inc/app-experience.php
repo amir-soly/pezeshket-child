@@ -14,13 +14,14 @@ function pezeshket_app_schema() {
             'allowed_paths' => array( 'مسیرهای مجاز، هر خط یک مسیر؛ خالی یعنی همه', 'textarea', '' ),
             'excluded_paths' => array( 'مسیرهای استثنا، هر خط یک مسیر', 'textarea', "/checkout/\n/cart/\n/payment/\n/my-account/\n/wp-login.php" ),
         ) ),
-        'integrations' => array( 'گفتینو و دستیار', array(
+        'integrations' => array( 'گفتینو', array(
             'chat_enabled' => array( 'دکمه گفتینو موجود', 'checkbox', true ),
             'chat_color' => array( 'رنگ گفتینو', 'color', '#30acff' ),
             'chat_icon' => array( 'آیکون گفتینو', 'icon', 'chat' ),
             'chat_size' => array( 'قطر گفتینو', 'number', 56, 44, 60 ),
             'chat_side' => array( 'موقعیت گفتینو', 'select', 'left', array( 'left' => 'چپ', 'right' => 'راست' ) ),
-            'ai_enabled' => array( 'ساماندهی دکمه دستیار موجود', 'checkbox', true ),
+            // مقادیر قدیمی فقط برای سازگاری حفظ می‌شوند؛ تنظیمات دستیار داخل افزونه است.
+            'ai_enabled' => array( 'اتصال دستیار به منوی موبایل', 'checkbox', true ),
             'ai_placement' => array( 'محل دسترسی به دستیار', 'select', 'floating', array( 'floating' => 'کپسول بالای منو', 'menu' => 'داخل منوی پایین' ) ),
             'ai_title' => array( 'عنوان دستیار', 'text', 'دستیار پزشکت' ),
             'ai_subtitle' => array( 'زیرعنوان دستیار', 'text', 'راهنمای هوشمند' ),
@@ -141,15 +142,15 @@ function pezeshket_app_assets() {
         'breakpoint' => $options['breakpoint'], 'delay' => $options['delay'], 'scroll' => $options['scroll'],
         'visits' => $options['visits'], 'logic' => $options['trigger_logic'], 'cooldown' => $options['cooldown'],
         'install' => (bool) $options['install_enabled'], 'mode' => $options['install_mode'],
-        'chat' => (bool) $options['chat_enabled'], 'ai' => (bool) $options['ai_enabled'],
-        'compact' => (bool) $options['ai_compact'], 'aiSide' => $options['ai_side'], 'aiPlacement' => $options['ai_placement'], 'aiIcon' => pezeshket_app_icon( $options['ai_icon'] ), 'aiTitle' => $options['ai_title'], 'aiSubtitle' => $options['ai_subtitle'],
+        'chat' => (bool) $options['chat_enabled'], 'ai' => true,
+        'aiPlacement' => get_option( 'pza_settings', array() )['launcher_placement'] ?? $options['ai_placement'],
         'worker' => add_query_arg( 'pezeshket_app', 'worker', home_url( '/' ) ), 'scope' => trailingslashit( home_url( '/' ) ),
         'pageType' => is_front_page() ? 'home' : ( is_singular( 'post' ) ? 'article' : ( is_category() ? 'category' : 'page' ) ),
     );
     wp_add_inline_script( 'pezeshket-app-experience', 'window.pezeshketApp=' . wp_json_encode( $data ) . ';', 'before' );
-    $vars = sprintf( '--pz-app-active:%s;--pz-app-bg:%s;--pz-app-blur:%dpx;--pz-app-shadow:%s;--pz-app-gap:%dpx;--pz-app-chat:%s;--pz-app-chat-size:%dpx;--pz-app-ai:%s;',
+    $vars = sprintf( '--pz-app-active:%s;--pz-app-bg:%s;--pz-app-blur:%dpx;--pz-app-shadow:%s;--pz-app-gap:%dpx;--pz-app-chat:%s;--pz-app-chat-size:%dpx;',
         $options['active_color'], $options['nav_background'], $options['blur'], $options['shadow'] / 100,
-        $options['bottom_gap'], $options['chat_color'], $options['chat_size'], $options['ai_color'] );
+        $options['bottom_gap'], $options['chat_color'], $options['chat_size'] );
     wp_add_inline_style( 'pezeshket-app-experience', ':root{' . $vars . '}' );
 }
 add_action( 'wp_enqueue_scripts', 'pezeshket_app_assets', 120 );
@@ -191,14 +192,14 @@ add_action( 'wp_footer', static function () {
 
 // منو برای مهمان هم باید بدون انتظار برای اولین کلیک آماده باشد.
 add_filter( 'script_loader_tag', static function ( $tag, $handle ) {
-    if ( ! in_array( $handle, array( 'pezeshket-app-experience', 'pza-chat' ), true ) ) {
+    if ( 'pezeshket-app-experience' !== $handle ) {
         return $tag;
     }
     return str_replace( '<script ', '<script data-no-optimize="1" data-no-defer="1" data-cfasync="false" ', $tag );
 }, 20, 2 );
 
 add_filter( 'wp_inline_script_attributes', static function ( $attributes ) {
-    if ( in_array( $attributes['id'] ?? '', array( 'pezeshket-app-experience-js-before', 'pza-chat-js-extra' ), true ) ) {
+    if ( 'pezeshket-app-experience-js-before' === ( $attributes['id'] ?? '' ) ) {
         $attributes['data-no-optimize'] = '1';
         $attributes['data-no-defer'] = '1';
         $attributes['data-cfasync'] = 'false';
