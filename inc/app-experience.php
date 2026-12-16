@@ -42,11 +42,15 @@ function pezeshket_app_schema() {
             'offline_message' => array( 'متن قطع اتصال', 'textarea', 'اتصال اینترنت برقرار نیست. لطفاً اتصال خود را بررسی کرده و دوباره تلاش کنید.' ),
             'launch_enabled' => array( 'نمایش نشان هنگام شروع نسخه نصب‌شده', 'checkbox', true ),
             'launch_color' => array( 'رنگ صفحه شروع', 'color', '#30acff' ),
+            'launch_minimum' => array( 'حداقل نمایش صفحه شروع نسخه نصب‌شده، ثانیه', 'number', 3, 0, 6 ),
+            'launch_caption' => array( 'متن زیر لوگوی صفحه شروع', 'text', 'پزشکت، همیشه کنار شما' ),
             'cache_version' => array( 'نسخه کش؛ با تغییر آن فایل‌های قبلی این قابلیت پاک می‌شوند', 'text', '1' ),
         ) ),
         'install' => array( 'پیشنهاد نصب', array(
             'install_enabled' => array( 'فعال‌سازی پیشنهاد نصب', 'checkbox', true ),
             'install_mode' => array( 'نوع پیشنهاد', 'select', 'compact', array( 'compact' => 'کارت کوچک؛ بالای دسکتاپ و پایین موبایل' ) ),
+            'install_trigger' => array( 'زمان نمایش پیشنهاد', 'select', 'automatic', array( 'automatic' => 'خودکار، بدون نیاز به کلیک یا اسکرول', 'conditional' => 'براساس شروط حضور، اسکرول و نشست' ) ),
+            'auto_delay' => array( 'تأخیر پیشنهاد خودکار، ثانیه', 'number', 8, 1, 120 ),
             'trigger_logic' => array( 'ترکیب شروط غیرصفر', 'select', 'or', array( 'or' => 'OR؛ رسیدن به یکی از شروط', 'and' => 'AND؛ رسیدن به همه شروط' ) ),
             'delay' => array( 'ثانیه حضور؛ صفر یعنی حذف این شرط', 'number', 20, 0, 600 ),
             'scroll' => array( 'درصد اسکرول؛ صفر یعنی حذف این شرط', 'number', 30, 0, 100 ),
@@ -121,7 +125,7 @@ function pezeshket_app_icon_url( $size = 192 ) {
     $id = (int) pezeshket_app_options()['icon_id'];
     $custom = get_option( 'pezeshket_app_experience', array() );
     $image = $id && isset( $custom['custom_icons'][ $size ] ) ? $custom['custom_icons'][ $size ] : false;
-    return $image ?: get_theme_file_uri( 'assets/app/icon-' . $size . '.png' );
+    return $image ?: add_query_arg( 'ver', wp_get_theme()->get( 'Version' ), get_theme_file_uri( 'assets/app/icon-' . $size . '.png' ) );
 }
 
 function pezeshket_app_assets() {
@@ -144,6 +148,7 @@ function pezeshket_app_assets() {
         'breakpoint' => $options['breakpoint'], 'delay' => $options['delay'], 'scroll' => $options['scroll'],
         'visits' => $options['visits'], 'logic' => $options['trigger_logic'], 'cooldown' => $options['cooldown'],
         'install' => (bool) $options['install_enabled'], 'mode' => 'compact',
+        'installTrigger' => $options['install_trigger'], 'autoDelay' => $options['auto_delay'],
         'chat' => (bool) $options['chat_enabled'], 'ai' => true,
         'aiPlacement' => get_option( 'pza_settings', array() )['launcher_placement'] ?? $options['ai_placement'],
         'worker' => add_query_arg( 'pezeshket_app', 'worker', home_url( '/' ) ), 'scope' => trailingslashit( home_url( '/' ) ),
@@ -162,7 +167,7 @@ function pezeshket_app_head() {
     if ( ! $o['pwa_enabled'] || is_feed() || is_embed() || pezeshket_is_elementor_preview() ) {
         return;
     }
-    echo '<link rel="manifest" href="' . esc_url( add_query_arg( 'pezeshket_app', 'manifest', home_url( '/' ) ) ) . '">';
+    echo '<link rel="manifest" href="' . esc_url( add_query_arg( array( 'pezeshket_app' => 'manifest', 'app_version' => wp_get_theme()->get( 'Version' ) ), home_url( '/' ) ) ) . '">';
     echo '<meta name="theme-color" content="' . esc_attr( $o['theme_color'] ) . '">';
     echo '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="' . esc_attr( $o['short_name'] ) . '">';
     echo '<link rel="apple-touch-icon" href="' . esc_url( pezeshket_app_icon_url( 180 ) ) . '">';

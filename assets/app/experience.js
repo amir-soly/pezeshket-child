@@ -17,12 +17,13 @@
     const guide = install?.querySelector('.pz-app-install-guide');
     const status = install?.querySelector('[role="status"]');
     const manual = document.querySelector('.pz-app-manual');
-    const keys = {dismissed:'pezeshket-app-dismissed', visits:'pezeshket-app-visits', session:'pezeshket-app-session', shown:'pezeshket-app-shown', launched:'pezeshket-app-launched'};
+    const keys = {dismissed:'pezeshket-app-dismissed', visits:'pezeshket-app-visits', session:'pezeshket-app-session', shown:'pezeshket-app-shown', launched:'pezeshket-app-launched', installed:'pezeshket-app-installed'};
     const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     let promptEvent, trigger, chatOpen = false, chatReported = false, started = Date.now(), queued = false;
     let chatRequested = 0, chatFailed = false, chatPending = false;
     let nativeChat, assistant, updateRegistration, announced = false;
     let visitCount = 1, visited = false;
+    let suggestionTimer;
     function stored(storage, key, fallback = '') {
         try { return storage.getItem(key) ?? fallback; } catch { return fallback; }
     }
@@ -62,6 +63,10 @@
         if (typeof install.hidePopover === 'function' && install.matches(':popover-open')) install.hidePopover();
         install.hidden = true;
         flag('pz-app-install-open', false);
+        // اگر فرم یا گفتگویی باز شد، پیشنهاد خودکار را بعد از پایان آن دوباره نشان می‌دهیم.
+        if (!dismiss && !restoreFocus && !trigger) {
+            try { sessionStorage.removeItem(keys.shown); } catch {}
+        }
         if (restoreFocus && trigger) {
             const target = visible(trigger) ? trigger : document.querySelector('.pezeshket-header__toggle');
             if (visible(target)) target.focus({preventScroll:true});
@@ -70,7 +75,7 @@
     }
     function hideGuide() {
         guide.hidden = true;
-        installButton.textContent = promptEvent ? config.installLabel : 'راهنمای نصب';
+        installButton.textContent = config.installLabel;
         installButton.setAttribute('aria-expanded', 'false');
     }
     function manualGuide() {
@@ -107,11 +112,13 @@
     });
     config.installLabel = installButton?.textContent;
     installButton?.addEventListener('click', async () => {
+        if (installButton.disabled) return;
         if (!promptEvent && !guide.hidden) { hideGuide(); return; }
         event('pwa_install_click', {install_method:promptEvent?'browser':ios?'ios_manual':'manual'});
         if (!promptEvent) { manualGuide(); return; }
         const pending = promptEvent;
         promptEvent = null;
+        installButton.disabled = true;
         try {
             event('pwa_install_prompt', {install_method:'browser'});
             await pending.prompt();
@@ -122,6 +129,8 @@
         } catch {
             status.textContent = 'مرورگر پنجره نصب را ارائه نکرد. از راهنمای نصب دستی استفاده کنید.';
             manualGuide();
+        } finally {
+            installButton.disabled = false;
         }
     });
     window.addEventListener('beforeinstallprompt', eventObject => {
@@ -133,6 +142,7 @@
     });
     window.addEventListener('appinstalled', () => {
         promptEvent = null;
+        save(localStorage, keys.installed, '1');
         closeInstall();
         event('pwa_installed', {install_method:'browser'});
         refresh();
@@ -312,7 +322,7 @@
         if (restoreAIFocus && visible(aiOpener)) { aiOpener.focus({preventScroll:true}); aiOpener = null; }
         if (active && !visited) { visited = true; event('bottom_nav_view'); }
         if (manual) {
-            const hideManual = !config.pwa || appMode() || !config.surface;
+            const hideManual = !config.pwa || appMode() || !config.surface || Boolean(stored(localStorage, keys.installed));
             if (manual.hidden !== hideManual) manual.hidden = hideManual;
             const slot = headerDesktop.matches ? document.querySelector('.pezeshket-header__actions') : document.querySelector('#pezeshket-mobile-menu .pezeshket-header__drawer-content');
             if (slot && manual.parentElement !== slot) slot.append(manual);
@@ -325,20 +335,31 @@
         requestAnimationFrame(refresh);
     }
     function checkSuggestion() {
-        if (!install || !install.hidden || !config.pwa || !config.install || !config.installAllowed || appMode() || document.hidden || isBusy()) return;
-        if (!engaged || performance.now() - interactionAt < 450 || visible(document.querySelector('.pz-app-update'))) return;
-        // پیشنهاد نصب فقط با پنجرهٔ واقعی مرورگر یا راهنمای آیفون نمایش داده می‌شود.
-        if (!promptEvent && !ios) return;
+        clearTimeout(suggestionTimer);
+        if (!install || !install.hidden || !config.pwa || !config.install || !config.installAllowed || appMode() || stored(localStorage, keys.installed)) return;
         if (stored(sessionStorage, keys.shown)) return;
         const last = Number(stored(localStorage, keys.dismissed, '0'));
         if (Date.now() - last < config.cooldown * 86400000) return;
+        if (document.hidden || isBusy() || visible(document.querySelector('.pz-app-update'))) {
+            suggestionTimer = setTimeout(checkSuggestion, 1000);
+            return;
+        }
+        // پنجره مرورگر فقط با کلیک کاربر باز می‌شود؛ خود کارت منتظر کلیک یا رویداد نصب نمی‌ماند.
+        if (config.installTrigger !== 'conditional') {
+            const remaining = Math.max(1000, Number(config.autoDelay || 8) * 1000) - (Date.now() - started);
+            if (remaining > 0) suggestionTimer = setTimeout(checkSuggestion, remaining);
+            else openInstall();
+            return;
+        }
+        if (!engaged || performance.now() - interactionAt < 450) return;
         const length = document.documentElement.scrollHeight - innerHeight;
         const progress = length > 0 ? scrollY / length * 100 : 0;
         const checks = [];
         if (config.delay > 0) checks.push(Date.now() - started >= config.delay * 1000);
         if (config.scroll > 0) checks.push(progress >= config.scroll);
         if (config.visits > 0) checks.push(visitCount >= config.visits);
-        if (checks.length && (config.logic === 'and' ? checks.every(Boolean) : checks.some(Boolean))) openInstall();
+        if (!checks.length || (config.logic === 'and' ? checks.every(Boolean) : checks.some(Boolean))) openInstall();
+        else if (config.delay > 0 && Date.now() - started < config.delay * 1000) suggestionTimer = setTimeout(checkSuggestion, config.delay * 1000 - (Date.now() - started));
     }
     media.addEventListener('change', scheduleRefresh);
     standalone.addEventListener('change', scheduleRefresh);
@@ -359,7 +380,6 @@
         if (records.some(record => !record.target.closest?.('#pz-app-install, #pz-app-dock') && record.target !== html)) scheduleRefresh();
     });
     observer.observe(document.body, {subtree:true, childList:true, attributes:true, attributeFilter:['hidden','class','style','open']});
-    setTimeout(checkSuggestion, Math.max(config.delay * 1000, 1000));
     refresh();
 
     async function registerWorker() {

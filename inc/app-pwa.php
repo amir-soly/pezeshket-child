@@ -8,6 +8,7 @@ function pezeshket_app_endpoint() {
         return;
     }
     $o = pezeshket_app_options();
+    do_action( 'litespeed_control_set_nocache', 'Pezeshket PWA endpoint' );
     nocache_headers();
     header( 'X-Content-Type-Options: nosniff' );
     if ( 'worker' === $route ) {
@@ -22,9 +23,9 @@ function pezeshket_app_endpoint() {
             'assets' => array(
                 get_theme_file_uri( 'assets/app/offline.css' ),
                 get_theme_file_uri( 'assets/app/offline.js' ),
-                get_theme_file_uri( 'assets/app/icon-192.png' ),
-                get_theme_file_uri( 'assets/app/icon-512.png' ),
-                get_theme_file_uri( 'assets/app/icon-180.png' ),
+                pezeshket_app_icon_url( 192 ),
+                pezeshket_app_icon_url( 512 ),
+                pezeshket_app_icon_url( 180 ),
                 get_theme_file_uri( 'assets/fonts/IRANSansWeb.woff2' ),
                 add_query_arg( 'ver', filemtime( get_theme_file_path( 'assets/app/experience.css' ) ), get_theme_file_uri( 'assets/app/experience.css' ) ),
                 add_query_arg( 'ver', filemtime( get_theme_file_path( 'assets/app/experience.js' ) ), get_theme_file_uri( 'assets/app/experience.js' ) ),
@@ -47,7 +48,7 @@ function pezeshket_app_endpoint() {
             'icons' => array(
                 array( 'src' => pezeshket_app_icon_url( 192 ), 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any' ),
                 array( 'src' => pezeshket_app_icon_url( 512 ), 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any' ),
-                array( 'src' => get_theme_file_uri( 'assets/app/icon-maskable.png' ), 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'maskable' ),
+                array( 'src' => add_query_arg( 'ver', wp_get_theme()->get( 'Version' ), get_theme_file_uri( 'assets/app/icon-maskable.png' ) ), 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'maskable' ),
             ),
         ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
         exit;
@@ -60,7 +61,7 @@ function pezeshket_app_endpoint() {
     <title><?php echo esc_html( $o['app_name'] ); ?> — اتصال اینترنت</title>
     <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'assets/app/offline.css' ) ); ?>">
     <main>
-        <img src="<?php echo esc_url( get_theme_file_uri( 'assets/app/icon-192.png' ) ); ?>" width="96" height="96" alt="پزشکت">
+        <img src="<?php echo esc_url( pezeshket_app_icon_url( 192 ) ); ?>" width="96" height="96" alt="پزشکت">
         <?php echo pezeshket_app_icon( 'offline' ); ?>
         <h1>اتصال اینترنت برقرار نیست</h1>
         <p><?php echo esc_html( $o['offline_message'] ); ?></p>
