@@ -236,6 +236,8 @@ function pezeshket_litespeed_script_exclusions( $exclusions ) {
     // Keep inline configuration and locale data in order with the scripts that need them.
     return array_merge( $exclusions, array(
         'var rmp_frontend',
+        'window.pezeshketApp=',
+        '/assets/app/experience.js',
         '/rate-my-post/public/js/rate-my-post.min.js',
         '/wp-includes/js/dist/hooks.min.js',
         '/wp-includes/js/dist/i18n.min.js',

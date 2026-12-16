@@ -187,3 +187,20 @@ add_action( 'wp_footer', static function () {
     }
     echo '<script>if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>{const w=r.active||r.waiting||r.installing;if(w&&new URL(w.scriptURL).searchParams.get("pezeshket_app")==="worker"){r.unregister();caches.keys().then(ks=>ks.filter(k=>k.startsWith("pezeshket-app-")).forEach(k=>caches.delete(k)));}}));}</script>';
 }, 20 );
+
+// منو برای مهمان هم باید بدون انتظار برای اولین کلیک آماده باشد.
+add_filter( 'script_loader_tag', static function ( $tag, $handle ) {
+    if ( 'pezeshket-app-experience' !== $handle ) {
+        return $tag;
+    }
+    return str_replace( '<script ', '<script data-no-optimize="1" data-no-defer="1" data-cfasync="false" ', $tag );
+}, 20, 2 );
+
+add_filter( 'wp_inline_script_attributes', static function ( $attributes ) {
+    if ( 'pezeshket-app-experience-js-before' === ( $attributes['id'] ?? '' ) ) {
+        $attributes['data-no-optimize'] = '1';
+        $attributes['data-no-defer'] = '1';
+        $attributes['data-cfasync'] = 'false';
+    }
+    return $attributes;
+} );
