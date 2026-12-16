@@ -16,7 +16,7 @@
     const keys = {dismissed:'pezeshket-app-dismissed', visits:'pezeshket-app-visits', session:'pezeshket-app-session', shown:'pezeshket-app-shown'};
     const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     let promptEvent, trigger, chatOpen = false, chatReported = false, started = Date.now(), queued = false;
-    let chatRequested = 0, chatFailed = false, chatVerified = false;
+    let chatRequested = 0, chatFailed = false;
     let nativeChat, assistant, initializedAI = false, updateRegistration, announced = false;
     let visitCount = 1, visited = false;
     function stored(storage, key, fallback = '') {
@@ -140,7 +140,6 @@
     function chatState(open) {
         if (!open) chatRequested = 0;
         chatOpen = open;
-        if (open) chatVerified = true;
         if (open && !chatReported) { event('bottom_nav_chat_open'); chatReported = true; }
         if (!open) chatReported = false;
         refresh();
@@ -152,7 +151,7 @@
         if (chatButton.getAttribute('aria-disabled') === 'true') {
             if (chatStatus) {
                 chatStatus.hidden = false;
-                chatStatus.textContent = 'گفتگوی آنلاین هنوز آماده نشده است؛ چند لحظه دیگر دوباره تلاش کنید.';
+                chatStatus.textContent = 'گفتینو هنوز آماده نشده است؛ چند لحظه دیگر دوباره تلاش کنید.';
                 setTimeout(() => { chatStatus.hidden = true; }, 5000);
             }
             return;
@@ -170,7 +169,7 @@
             chatOpen = false;
             if (chatStatus) {
                 chatStatus.hidden = false;
-                chatStatus.textContent = 'ارتباط با گفتگوی آنلاین برقرار نشد؛ دوباره تلاش کنید.';
+                chatStatus.textContent = 'ارتباط با گفتینو برقرار نشد؛ دوباره تلاش کنید.';
                 setTimeout(() => { chatStatus.hidden = true; }, 5000);
             }
             nativeChat?.classList.remove('pz-app-native-chat');
@@ -183,18 +182,6 @@
         if (!toggle || !assistant.querySelector('.pza-panel')) return;
         initializedAI = true;
         assistant.classList.add('pz-app-ai-managed');
-        assistant.dataset.appSide = config.aiSide;
-        const label = document.createElement('span');
-        label.className = 'pz-app-ai-label';
-        const title = document.createElement('span');
-        title.textContent = config.aiTitle;
-        const subtitle = document.createElement('small');
-        subtitle.textContent = config.aiSubtitle;
-        label.append(title, subtitle);
-        const symbol = document.createElement('span');
-        symbol.className = 'pz-app-ai-symbol';
-        symbol.innerHTML = config.aiIcon;
-        toggle.append(symbol, label);
         toggle.addEventListener('click', () => {
             if (visible(assistant.querySelector('.pza-panel'))) event('bottom_nav_ai_open');
         });
@@ -215,26 +202,25 @@
         // A large iframe is the real conversation, so it must stay available.
         if (ready && rect?.width > 180 && rect?.height > 300 && chatRequested > 0 && visible(nativeChat)) {
             chatOpen = true;
-            chatVerified = true;
             if (!chatReported) { chatReported = true; event('bottom_nav_chat_open'); }
         }
         const nativeSmall = ready && rect?.height <= 300;
         if (chatOpen && nativeSmall && Date.now() - chatRequested > 1200) { chatOpen = false; chatReported = false; }
         if (nativeChat) {
-            const hide = active && ready && chatVerified && nativeSmall && !chatOpen;
+            const hide = active && ready && nativeSmall && !chatOpen;
             if (nativeChat.classList.contains('pz-app-native-chat') !== hide) nativeChat.classList.toggle('pz-app-native-chat', hide);
+            nativeChat.inert = hide;
         }
         if (chatButton) {
             chatButton.hidden = !config.chat;
             const unavailable = ready ? 'false' : 'true';
             if (chatButton.getAttribute('aria-disabled') !== unavailable) chatButton.setAttribute('aria-disabled', unavailable);
-            chatButton.title = ready ? 'گفتگوی آنلاین با پشتیبانی' : 'گفتگوی آنلاین هنوز آماده نشده است';
+            chatButton.title = ready ? 'گفتینو' : 'گفتینو هنوز آماده نشده است';
             if (ready && chatStatus) chatStatus.hidden = true;
         }
         const keyboard = editable() && (mobile || Boolean(window.visualViewport && window.innerHeight - visualViewport.height > 140));
         flag('pz-app-keyboard', keyboard);
         flag('pz-app-overlay', isBusy());
-        flag('pz-app-scrolled', config.compact && scrollY > 180);
         if (dock) dock.hidden = !active;
         if (active && !visited) { visited = true; event('bottom_nav_view'); }
         if (manual) {
