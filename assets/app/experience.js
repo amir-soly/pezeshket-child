@@ -7,6 +7,7 @@
     const standalone = matchMedia('(display-mode: standalone)');
     const dock = document.getElementById('pz-app-dock');
     const chatButton = dock?.querySelector('.pz-app-chat');
+    const chatStatus = dock?.querySelector('[data-app-chat-status]');
     const install = document.getElementById('pz-app-install');
     const installButton = install?.querySelector('[data-app-prompt]');
     const guide = install?.querySelector('.pz-app-install-guide');
@@ -148,7 +149,14 @@
     window.addEventListener('goftino_closeWidget', () => chatState(false));
     window.addEventListener('goftino_ready', () => { chatFailed = false; refresh(); });
     chatButton?.addEventListener('click', () => {
-        if (typeof window.Goftino?.open !== 'function') return;
+        if (chatButton.getAttribute('aria-disabled') === 'true') {
+            if (chatStatus) {
+                chatStatus.hidden = false;
+                chatStatus.textContent = 'گفتگوی آنلاین هنوز آماده نشده است؛ چند لحظه دیگر دوباره تلاش کنید.';
+                setTimeout(() => { chatStatus.hidden = true; }, 5000);
+            }
+            return;
+        }
         try {
             // Restore the real widget before asking its own API to open it.
             nativeChat?.classList.remove('pz-app-native-chat');
@@ -160,7 +168,11 @@
         } catch {
             chatFailed = true;
             chatOpen = false;
-            chatButton.hidden = true;
+            if (chatStatus) {
+                chatStatus.hidden = false;
+                chatStatus.textContent = 'ارتباط با گفتگوی آنلاین برقرار نشد؛ دوباره تلاش کنید.';
+                setTimeout(() => { chatStatus.hidden = true; }, 5000);
+            }
             nativeChat?.classList.remove('pz-app-native-chat');
             refresh();
         }
@@ -212,7 +224,13 @@
             const hide = active && ready && chatVerified && nativeSmall && !chatOpen;
             if (nativeChat.classList.contains('pz-app-native-chat') !== hide) nativeChat.classList.toggle('pz-app-native-chat', hide);
         }
-        if (chatButton) chatButton.hidden = !ready;
+        if (chatButton) {
+            chatButton.hidden = !config.chat;
+            const unavailable = ready ? 'false' : 'true';
+            if (chatButton.getAttribute('aria-disabled') !== unavailable) chatButton.setAttribute('aria-disabled', unavailable);
+            chatButton.title = ready ? 'گفتگوی آنلاین با پشتیبانی' : 'گفتگوی آنلاین هنوز آماده نشده است';
+            if (ready && chatStatus) chatStatus.hidden = true;
+        }
         const keyboard = editable() && (mobile || Boolean(window.visualViewport && window.innerHeight - visualViewport.height > 140));
         flag('pz-app-keyboard', keyboard);
         flag('pz-app-overlay', isBusy());

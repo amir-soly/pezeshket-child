@@ -218,3 +218,19 @@ html.pz-app-mobile.pz-app-nav-on .pz-app-ai-managed .pz-app-ai-symbol { display:
 html.pz-app-mobile.pz-app-nav-on .pz-app-ai-managed :is(.pza-launch-icon,.pza-launch-text,.pza-launch-dot) { display: none !important; }
 
 .pz-app-nav a > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+
+.pz-app-chat-status {
+    position: absolute;
+    inset-inline: 0;
+    bottom: calc(100% + 12px);
+    margin: 0;
+    padding: 12px 16px;
+    border: 1px solid #dcebf5;
+    border-radius: 16px;
+    background: #fff;
+    color: #33475b;
+    box-shadow: 0 4px 18px rgb(25 57 81 / .12);
+    font-size: 12px;
+    line-height: 1.9;
+}
+.pz-app-chat-status[hidden] { display: none !important; }
