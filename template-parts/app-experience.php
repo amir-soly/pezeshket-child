@@ -17,6 +17,10 @@ $preview = isset( $_GET['pezeshket_app_preview'] ) && current_user_can( 'manage_
                     <span><?php echo esc_html( $item['label'] ); ?></span>
                 </a>
             <?php endforeach; ?>
+            <button type="button" class="pz-app-assistant-item" data-pezeshket-assistant hidden aria-label="باز کردن دستیار پزشکت">
+                <span class="pz-app-nav-icon"><?php echo pezeshket_app_icon( 'heart' ); ?></span>
+                <span>دستیار</span>
+            </button>
         </nav>
         <button class="pz-app-chat" type="button" aria-label="گفتگو با پشتیبانی" <?php if ( ! $o['chat_enabled'] ) : ?>hidden<?php endif; ?>><?php echo pezeshket_app_icon( $o['chat_icon'] ); ?></button>
         <p class="pz-app-chat-status" data-app-chat-status role="status" hidden></p>

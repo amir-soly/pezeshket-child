@@ -21,3 +21,5 @@
 فایل‌های ظاهری پاپ‌آپ مشاورهٔ قبلی و فایل‌های صفحه‌های اصلی، مجله و مقاله با این انتشار بازنویسی نشده‌اند.
 
 آیکون گفتگو از نماد MessageCircle در Lucide استفاده می‌کند. متن مجوز آن در assets/app/LICENSE-lucide.txt قرار دارد.
+
+در ۰.۲.۵، اتصال افزونهٔ دستیار در assets/app/experience.js و template-parts/app-experience.php، رفع تداخل ظاهر در assets/app/experience.css، تنظیم حالت نمایش در inc/app-experience.php و استثنای بهینه‌سازی اجرای افزونه در inc/assets.php قرار دارد. هیچ فایل افزونهٔ دستیار داخل قالب کپی نشده است.

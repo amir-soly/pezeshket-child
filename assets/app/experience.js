@@ -7,6 +7,9 @@
     const standalone = matchMedia('(display-mode: standalone)');
     const dock = document.getElementById('pz-app-dock');
     const chatButton = dock?.querySelector('.pz-app-chat');
+    const assistantItem = dock?.querySelector('[data-pezeshket-assistant]');
+    const managedAssistants = new WeakSet();
+    let aiWasOpen = false, aiOpener;
     const chatStatus = dock?.querySelector('[data-app-chat-status]');
     const install = document.getElementById('pz-app-install');
     const installButton = install?.querySelector('[data-app-prompt]');
@@ -17,7 +20,7 @@
     const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     let promptEvent, trigger, chatOpen = false, chatReported = false, started = Date.now(), queued = false;
     let chatRequested = 0, chatFailed = false, chatPending = false;
-    let nativeChat, assistant, initializedAI = false, updateRegistration, announced = false;
+    let nativeChat, assistant, updateRegistration, announced = false;
     let visitCount = 1, visited = false;
     function stored(storage, key, fallback = '') {
         try { return storage.getItem(key) ?? fallback; } catch { return fallback; }
@@ -203,10 +206,10 @@
         }
     });
     function setupAI() {
-        if (!assistant || initializedAI || !config.ai) return;
+        if (!assistant || !config.ai) return;
         const toggle = assistant.querySelector('.pza-toggle');
-        if (!toggle || !assistant.querySelector('.pza-panel')) return;
-        initializedAI = true;
+        if (!toggle || !assistant.querySelector('.pza-panel') || managedAssistants.has(toggle)) return;
+        managedAssistants.add(toggle);
         assistant.classList.add('pz-app-ai-managed');
         assistant.dataset.appSide = config.aiSide;
         const label = document.createElement('span');
@@ -220,10 +223,38 @@
         symbol.className = 'pz-app-ai-symbol';
         symbol.innerHTML = config.aiIcon;
         toggle.append(symbol, label);
-        toggle.addEventListener('click', () => {
-            if (visible(assistant.querySelector('.pza-panel'))) event('bottom_nav_ai_open');
-        });
+
     }
+    // همان دکمهٔ افزونه کلیک می‌شود؛ پنجره یا گفتگوی دیگری ساخته نمی‌شود.
+    function openAssistant(trigger) {
+        const root = document.querySelector('.pza-root');
+        const panel = root?.querySelector('.pza-panel');
+        const toggle = root?.querySelector('.pza-toggle');
+        if (!panel || !toggle) return false;
+        if (panel.hidden) toggle.click();
+        if (panel.hidden) return false;
+        aiOpener = trigger;
+        scheduleRefresh();
+        return true;
+    }
+    function closeAssistant() {
+        const root = document.querySelector('.pza-root');
+        if (!root || root.querySelector('.pza-panel')?.hidden !== false) return false;
+        root.querySelector('.pza-close-all')?.click();
+        return root.querySelector('.pza-panel')?.hidden === true;
+    }
+    window.pezeshketAssistantBridge = Object.freeze({
+        open: () => openAssistant(), close: closeAssistant,
+        isOpen: () => visible(document.querySelector('.pza-root .pza-panel')),
+    });
+    document.addEventListener('click', e => {
+        const trigger = e.target.closest?.('[data-pezeshket-assistant], a[href="#pezeshket-assistant"]');
+        if (!trigger || !openAssistant(trigger)) return;
+        e.preventDefault();
+        if (trigger === assistantItem) event('bottom_nav_click', {item_name:'assistant'});
+    });
+    window.addEventListener('pezeshket:assistant-open', () => openAssistant());
+    window.addEventListener('pezeshket:assistant-close', closeAssistant);
     function refresh() {
         queued = false;
         const mobile = media.matches;
@@ -234,6 +265,24 @@
         if (appMode() && !announced) { event('pwa_standalone_open'); announced = true; }
         assistant = document.querySelector('.pza-root');
         setupAI();
+        const aiInMenu = config.ai && config.aiPlacement === 'menu' && Boolean(assistant?.querySelector('.pza-toggle'));
+        if (assistantItem) assistantItem.hidden = !aiInMenu;
+        const consult = dock?.querySelector('[data-app-item="consult"]');
+        const consultLabel = consult?.querySelector('span:last-child');
+        if (aiInMenu && consultLabel?.textContent === 'مشاوره فوری') {
+            consultLabel.dataset.fullLabel = consultLabel.textContent;
+            consult.setAttribute('aria-label', consultLabel.textContent);
+            consultLabel.textContent = 'مشاوره';
+        } else if (!aiInMenu && consultLabel?.dataset.fullLabel) {
+            consultLabel.textContent = consultLabel.dataset.fullLabel;
+            delete consultLabel.dataset.fullLabel;
+            consult.removeAttribute('aria-label');
+        }
+        if (assistant && assistant.classList.contains('pz-app-ai-in-nav') !== Boolean(aiInMenu && active)) assistant.classList.toggle('pz-app-ai-in-nav', Boolean(aiInMenu && active));
+        const aiOpen = visible(assistant?.querySelector('.pza-panel'));
+        if (aiOpen && !aiWasOpen) event('bottom_nav_ai_open');
+        const restoreAIFocus = aiWasOpen && !aiOpen && aiOpener;
+        aiWasOpen = aiOpen;
         nativeChat = document.getElementById('goftino_w');
         const rect = nativeChat?.getBoundingClientRect();
         const ready = !chatFailed && config.chat && Boolean(nativeChat) && (typeof window.Goftino?.open === 'function' || Boolean(nativeChatLauncher()));
@@ -259,6 +308,7 @@
         flag('pz-app-keyboard', keyboard);
         flag('pz-app-overlay', isBusy());
         if (dock) dock.hidden = !active;
+        if (restoreAIFocus && visible(aiOpener)) { aiOpener.focus({preventScroll:true}); aiOpener = null; }
         if (active && !visited) { visited = true; event('bottom_nav_view'); }
         if (manual) {
             const hideManual = !config.pwa || appMode() || !config.surface;
