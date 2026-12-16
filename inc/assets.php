@@ -237,6 +237,7 @@ function pezeshket_litespeed_script_exclusions( $exclusions ) {
     return array_merge( $exclusions, array(
         'var rmp_frontend',
         'window.pezeshketApp=',
+        'pezeshket-app-launched',
         '/assets/app/experience.js',
         '/rate-my-post/public/js/rate-my-post.min.js',
         '/wp-includes/js/dist/hooks.min.js',

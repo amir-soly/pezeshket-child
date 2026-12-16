@@ -4,6 +4,8 @@
     if (!config) return;
     const html = document.documentElement;
     const media = matchMedia(`(max-width: ${config.breakpoint}px)`);
+    const headerDesktop = matchMedia('(min-width: 1051px)');
+    let engaged = false, interactionAt = 0;
     const standalone = matchMedia('(display-mode: standalone)');
     const dock = document.getElementById('pz-app-dock');
     const chatButton = dock?.querySelector('.pz-app-chat');
@@ -15,7 +17,7 @@
     const guide = install?.querySelector('.pz-app-install-guide');
     const status = install?.querySelector('[role="status"]');
     const manual = document.querySelector('.pz-app-manual');
-    const keys = {dismissed:'pezeshket-app-dismissed', visits:'pezeshket-app-visits', session:'pezeshket-app-session', shown:'pezeshket-app-shown'};
+    const keys = {dismissed:'pezeshket-app-dismissed', visits:'pezeshket-app-visits', session:'pezeshket-app-session', shown:'pezeshket-app-shown', launched:'pezeshket-app-launched'};
     const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     let promptEvent, trigger, chatOpen = false, chatReported = false, started = Date.now(), queued = false;
     let chatRequested = 0, chatFailed = false, chatPending = false;
@@ -51,47 +53,61 @@
     function isBusy() {
         return chatOpen || editable() || Boolean(document.querySelector('dialog[open]:not(#pz-app-install), .elementor-popup-modal:not([style*="display: none"])')) || visible(assistant?.querySelector('.pza-panel'));
     }
-    function closeInstall(dismiss = false) {
-        if (!install?.open) return;
+    function closeInstall(dismiss = false, restoreFocus = true) {
+        if (!install || install.hidden) return;
         if (dismiss) {
             save(localStorage, keys.dismissed, Date.now());
             event('pwa_install_dismissed', {install_method:promptEvent?'browser':'manual'});
         }
-        install.close();
+        if (typeof install.hidePopover === 'function' && install.matches(':popover-open')) install.hidePopover();
+        install.hidden = true;
         flag('pz-app-install-open', false);
-        trigger?.focus({preventScroll:true});
+        if (restoreFocus && trigger) {
+            const target = visible(trigger) ? trigger : document.querySelector('.pezeshket-header__toggle');
+            if (visible(target)) target.focus({preventScroll:true});
+        }
         refresh();
+    }
+    function hideGuide() {
+        guide.hidden = true;
+        installButton.textContent = promptEvent ? config.installLabel : 'راهنمای نصب';
+        installButton.setAttribute('aria-expanded', 'false');
     }
     function manualGuide() {
         guide.hidden = false;
         guide.querySelector('[data-app-platform-guide]').textContent = ios
             ? 'در آیفون و آیپد از منوی اشتراک‌گذاری، «افزودن به صفحه اصلی» را انتخاب کنید. اگر این گزینه دیده نشد، همین آدرس را در Safari باز کنید.'
             : 'از منوی مرورگر گزینه «نصب برنامه» یا «افزودن به صفحه اصلی» را پیدا کنید. در صورت نبودن گزینه، این مرورگر در حال حاضر نصب را ارائه نمی‌کند.';
-        installButton.textContent = 'راهنمای نصب در مرورگر';
+        installButton.textContent = 'بستن راهنما';
+        installButton.setAttribute('aria-expanded', 'true');
         if (ios) event('pwa_ios_guide_view', {install_method:'ios_manual'});
     }
     function openInstall(button, mode = config.mode, preview = false) {
         if (!install || appMode() || (!preview && (!config.surface || isBusy()))) return;
-        trigger = button || document.activeElement;
-        install.className = 'pz-app-install pz-app-install--' + mode;
-        if (install.open) install.close();
-        guide.hidden = true;
+        if (!install.hidden) { if (button) installButton?.focus({preventScroll:true}); return; }
+        trigger = button || null;
+        install.className = 'pz-app-install pz-app-install--compact ' + (media.matches ? 'pz-app-install--floating' : 'pz-app-install--top');
+        hideGuide();
         status.textContent = '';
-        if (!promptEvent) manualGuide();
-        else installButton.textContent = config.installLabel;
         document.querySelector('#pezeshket-mobile-menu[open]')?.close();
-        install.showModal();
+        install.hidden = false;
+        if (typeof install.showPopover === 'function') install.showPopover();
+        if (button) installButton?.focus({preventScroll:true});
         flag('pz-app-install-open', true);
         save(sessionStorage, keys.shown, '1');
-        event('pwa_install_banner_view', {placement:mode, install_method:promptEvent?'browser':ios?'ios_manual':'manual'});
+        event('pwa_install_banner_view', {placement:media.matches?'floating':'top', install_method:promptEvent?'browser':ios?'ios_manual':'manual'});
         refresh();
     }
     install?.querySelectorAll('[data-app-dismiss]').forEach(button => button.addEventListener('click', () => closeInstall(true)));
-    install?.addEventListener('cancel', eventObject => { eventObject.preventDefault(); closeInstall(true); });
-    install?.addEventListener('click', eventObject => { if (eventObject.target === install) closeInstall(true); });
-    install?.addEventListener('close', () => { flag('pz-app-install-open', false); refresh(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && install && !install.hidden) closeInstall(true); });
+    install?.addEventListener('toggle', e => {
+        if (e.newState === 'closed' && !install.hidden) {
+            install.hidden = true; flag('pz-app-install-open', false); scheduleRefresh();
+        }
+    });
     config.installLabel = installButton?.textContent;
     installButton?.addEventListener('click', async () => {
+        if (!promptEvent && !guide.hidden) { hideGuide(); return; }
         event('pwa_install_click', {install_method:promptEvent?'browser':ios?'ios_manual':'manual'});
         if (!promptEvent) { manualGuide(); return; }
         const pending = promptEvent;
@@ -112,6 +128,7 @@
         if (!config.pwa) return;
         eventObject.preventDefault();
         promptEvent = eventObject;
+        if (install && !install.hidden) hideGuide();
         refresh();
     });
     window.addEventListener('appinstalled', () => {
@@ -287,13 +304,18 @@
         flag('pz-app-keyboard', keyboard);
         flag('pz-app-overlay', isBusy());
         if (dock) dock.hidden = !active;
+        if (install && !install.hidden) {
+            install.classList.toggle('pz-app-install--floating', media.matches);
+            install.classList.toggle('pz-app-install--top', !media.matches);
+            if (isBusy()) closeInstall(false, false);
+        }
         if (restoreAIFocus && visible(aiOpener)) { aiOpener.focus({preventScroll:true}); aiOpener = null; }
         if (active && !visited) { visited = true; event('bottom_nav_view'); }
         if (manual) {
             const hideManual = !config.pwa || appMode() || !config.surface;
             if (manual.hidden !== hideManual) manual.hidden = hideManual;
-            const drawer = document.querySelector('#pezeshket-mobile-menu .pezeshket-header__drawer-content');
-            if (drawer && manual.parentElement !== drawer) drawer.append(manual);
+            const slot = headerDesktop.matches ? document.querySelector('.pezeshket-header__actions') : document.querySelector('#pezeshket-mobile-menu .pezeshket-header__drawer-content');
+            if (slot && manual.parentElement !== slot) slot.append(manual);
         }
         checkSuggestion();
     }
@@ -303,8 +325,9 @@
         requestAnimationFrame(refresh);
     }
     function checkSuggestion() {
-        if (!install || install.open || !config.pwa || !config.install || !config.installAllowed || !media.matches || appMode() || document.hidden || isBusy()) return;
-        // Do not offer a nonexistent native prompt outside iOS's manual install flow.
+        if (!install || !install.hidden || !config.pwa || !config.install || !config.installAllowed || appMode() || document.hidden || isBusy()) return;
+        if (!engaged || performance.now() - interactionAt < 450 || visible(document.querySelector('.pz-app-update'))) return;
+        // پیشنهاد نصب فقط با پنجرهٔ واقعی مرورگر یا راهنمای آیفون نمایش داده می‌شود.
         if (!promptEvent && !ios) return;
         if (stored(sessionStorage, keys.shown)) return;
         const last = Number(stored(localStorage, keys.dismissed, '0'));
@@ -319,7 +342,14 @@
     }
     media.addEventListener('change', scheduleRefresh);
     standalone.addEventListener('change', scheduleRefresh);
-    window.addEventListener('scroll', scheduleRefresh, {passive:true});
+    function markEngaged() {
+        if (engaged) return;
+        engaged = true; interactionAt = performance.now();
+        setTimeout(checkSuggestion, 460);
+    }
+    window.addEventListener('pointerdown', markEngaged, {once:true, passive:true});
+    window.addEventListener('keydown', markEngaged, {once:true});
+    window.addEventListener('scroll', () => { if (scrollY > 48) markEngaged(); scheduleRefresh(); }, {passive:true});
     window.addEventListener('resize', scheduleRefresh, {passive:true});
     window.visualViewport?.addEventListener('resize', scheduleRefresh);
     document.addEventListener('focusin', scheduleRefresh);

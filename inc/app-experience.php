@@ -40,11 +40,13 @@ function pezeshket_app_schema() {
             'background_color' => array( 'رنگ پس‌زمینه', 'color', '#ffffff' ),
             'start_path' => array( 'مسیر شروع در همین سایت', 'text', '/' ),
             'offline_message' => array( 'متن قطع اتصال', 'textarea', 'اتصال اینترنت برقرار نیست. لطفاً اتصال خود را بررسی کرده و دوباره تلاش کنید.' ),
+            'launch_enabled' => array( 'نمایش نشان هنگام شروع نسخه نصب‌شده', 'checkbox', true ),
+            'launch_color' => array( 'رنگ صفحه شروع', 'color', '#30acff' ),
             'cache_version' => array( 'نسخه کش؛ با تغییر آن فایل‌های قبلی این قابلیت پاک می‌شوند', 'text', '1' ),
         ) ),
         'install' => array( 'پیشنهاد نصب', array(
             'install_enabled' => array( 'فعال‌سازی پیشنهاد نصب', 'checkbox', true ),
-            'install_mode' => array( 'نوع پیشنهاد', 'select', 'sheet', array( 'sheet' => 'پنجره پایین', 'top' => 'بنر بالا', 'floating' => 'کارت شناور' ) ),
+            'install_mode' => array( 'نوع پیشنهاد', 'select', 'compact', array( 'compact' => 'کارت کوچک؛ بالای دسکتاپ و پایین موبایل' ) ),
             'trigger_logic' => array( 'ترکیب شروط غیرصفر', 'select', 'or', array( 'or' => 'OR؛ رسیدن به یکی از شروط', 'and' => 'AND؛ رسیدن به همه شروط' ) ),
             'delay' => array( 'ثانیه حضور؛ صفر یعنی حذف این شرط', 'number', 20, 0, 600 ),
             'scroll' => array( 'درصد اسکرول؛ صفر یعنی حذف این شرط', 'number', 30, 0, 100 ),
@@ -52,9 +54,9 @@ function pezeshket_app_schema() {
             'cooldown' => array( 'فاصله پیشنهاد دوباره پس از بستن، روز', 'number', 7, 1, 365 ),
             'install_paths' => array( 'مسیرهای مجاز پیشنهاد نصب؛ خالی یعنی همه مسیرهای مجاز منو', 'textarea', '' ),
             'install_title' => array( 'عنوان نصب', 'text', 'پزشکت، همیشه همراه شما' ),
-            'install_description' => array( 'توضیح نصب', 'textarea', 'پزشکت را به صفحه اصلی گوشی خود اضافه کنید و سریع‌تر به خدمات پزشکی و مشاوره آنلاین دسترسی داشته باشید.' ),
-            'install_button' => array( 'عنوان دکمه نصب', 'text', 'نصب رایگان پزشکت' ),
-            'dismiss_button' => array( 'عنوان ادامه در مرورگر', 'text', 'فعلاً نه، ادامه در مرورگر' ),
+            'install_description' => array( 'توضیح نصب', 'textarea', 'پزشکت را نصب کنید و سریع‌تر به خدمات پزشکی دسترسی داشته باشید.' ),
+            'install_button' => array( 'عنوان دکمه نصب', 'text', 'نصب پزشکت' ),
+            'dismiss_button' => array( 'عنوان ادامه در مرورگر', 'text', 'بعداً' ),
         ) ),
     );
 }
@@ -141,7 +143,7 @@ function pezeshket_app_assets() {
         'surface' => $surface, 'installAllowed' => $surface && pezeshket_app_path_allowed( $options['install_paths'] ),
         'breakpoint' => $options['breakpoint'], 'delay' => $options['delay'], 'scroll' => $options['scroll'],
         'visits' => $options['visits'], 'logic' => $options['trigger_logic'], 'cooldown' => $options['cooldown'],
-        'install' => (bool) $options['install_enabled'], 'mode' => $options['install_mode'],
+        'install' => (bool) $options['install_enabled'], 'mode' => 'compact',
         'chat' => (bool) $options['chat_enabled'], 'ai' => true,
         'aiPlacement' => get_option( 'pza_settings', array() )['launcher_placement'] ?? $options['ai_placement'],
         'worker' => add_query_arg( 'pezeshket_app', 'worker', home_url( '/' ) ), 'scope' => trailingslashit( home_url( '/' ) ),
@@ -176,6 +178,7 @@ add_action( 'wp_footer', 'pezeshket_app_render', 12 );
 
 require_once __DIR__ . '/app-settings.php';
 require_once __DIR__ . '/app-pwa.php';
+require_once __DIR__ . '/app-launch.php';
 
 add_filter( 'hello_elementor_viewport_content', static function ( $viewport ) {
     $o = pezeshket_app_options();

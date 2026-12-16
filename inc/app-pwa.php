@@ -43,7 +43,7 @@ function pezeshket_app_endpoint() {
             'id' => home_url( '/' ), 'name' => $o['app_name'], 'short_name' => $o['short_name'],
             'description' => $o['description'], 'lang' => 'fa', 'dir' => 'rtl',
             'start_url' => home_url( $o['start_path'] ), 'scope' => trailingslashit( home_url( '/' ) ),
-            'display' => 'standalone', 'theme_color' => $o['theme_color'], 'background_color' => $o['background_color'],
+            'display' => 'standalone', 'theme_color' => $o['theme_color'], 'background_color' => $o['launch_enabled'] ? $o['launch_color'] : $o['background_color'],
             'icons' => array(
                 array( 'src' => pezeshket_app_icon_url( 192 ), 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any' ),
                 array( 'src' => pezeshket_app_icon_url( 512 ), 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any' ),

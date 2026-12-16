@@ -27,20 +27,15 @@ $preview = isset( $_GET['pezeshket_app_preview'] ) && current_user_can( 'manage_
     </div>
 <?php endif; ?>
 <?php if ( $o['pwa_enabled'] ) : ?>
-    <button class="pz-app-manual" type="button" data-app-install hidden><?php echo pezeshket_app_icon( 'download' ); ?> نصب پزشکت</button>
-    <dialog class="pz-app-install pz-app-install--<?php echo esc_attr( $o['install_mode'] ); ?>" id="pz-app-install" dir="rtl" aria-labelledby="pz-app-install-title" aria-describedby="pz-app-install-description">
-        <button type="button" class="pz-app-close" aria-label="بستن پیشنهاد نصب" data-app-dismiss autofocus>×</button>
+    <button class="pz-app-manual" type="button" data-app-install aria-label="نصب پزشکت" title="نصب پزشکت" hidden><?php echo pezeshket_app_icon( 'download' ); ?> <span>نصب پزشکت</span></button>
+    <aside class="pz-app-install" id="pz-app-install" dir="rtl" role="region" popover="manual" hidden aria-labelledby="pz-app-install-title" aria-describedby="pz-app-install-description">
+        <button type="button" class="pz-app-close" aria-label="بستن پیشنهاد نصب" data-app-dismiss>×</button>
         <img class="pz-app-install-logo" src="<?php echo esc_url( pezeshket_app_icon_url( 192 ) ); ?>" width="64" height="64" alt="" loading="lazy">
         <div class="pz-app-install-copy">
             <h2 id="pz-app-install-title"><?php echo esc_html( $o['install_title'] ); ?></h2>
             <p id="pz-app-install-description"><?php echo esc_html( $o['install_description'] ); ?></p>
         </div>
-        <ul class="pz-app-benefits">
-            <li><?php echo pezeshket_app_icon( 'doctors' ); ?>دسترسی سریع به پزشکان</li>
-            <li><?php echo pezeshket_app_icon( 'home' ); ?>دسترسی از صفحه اصلی گوشی</li>
-            <li><?php echo pezeshket_app_icon( 'download' ); ?>بدون دانلود فایل APK</li>
-        </ul>
-        <div class="pz-app-install-guide" hidden>
+        <div class="pz-app-install-guide" id="pz-app-install-guide" hidden>
             <p data-app-platform-guide></p>
             <ol>
                 <li>منوی اشتراک‌گذاری <?php echo pezeshket_app_icon( 'download' ); ?> یا منوی مرورگر را باز کنید.</li>
@@ -48,16 +43,18 @@ $preview = isset( $_GET['pezeshket_app_preview'] ) && current_user_can( 'manage_
                 <li>با انتخاب «افزودن»، پزشکت را روی صفحهٔ اصلی قرار دهید.</li>
             </ol>
         </div>
-        <button class="pz-app-install-primary" type="button" data-app-prompt><?php echo esc_html( $o['install_button'] ); ?></button>
+        <div class="pz-app-install-actions">
+        <button class="pz-app-install-primary" type="button" data-app-prompt aria-controls="pz-app-install-guide" aria-expanded="false"><?php echo esc_html( $o['install_button'] ); ?></button>
         <button class="pz-app-install-dismiss" type="button" data-app-dismiss><?php echo esc_html( $o['dismiss_button'] ); ?></button>
+        </div>
         <p class="pz-app-install-status" role="status" aria-live="polite"></p>
-    </dialog>
+    </aside>
     <div class="pz-app-update" hidden role="status">نسخهٔ جدید پزشکت آماده است. <button type="button">به‌روزرسانی</button></div>
 <?php endif; ?>
 <?php if ( $preview ) : ?>
     <div class="pz-app-test" dir="rtl">
         <strong>آزمایش نصب</strong>
-        <?php foreach ( array( 'sheet' => 'پنجره پایین', 'top' => 'بنر بالا', 'floating' => 'کارت شناور' ) as $mode => $label ) : ?>
+        <?php foreach ( array( 'compact' => 'پیش‌نمایش کارت نصب' ) as $mode => $label ) : ?>
             <button type="button" data-app-preview="<?php echo esc_attr( $mode ); ?>"><?php echo esc_html( $label ); ?></button>
         <?php endforeach; ?>
         <button type="button" data-app-reset>پاک کردن وضعیت محلی نصب</button>
