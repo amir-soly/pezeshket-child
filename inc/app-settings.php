@@ -110,10 +110,6 @@ function pezeshket_app_admin() {
                     <table class="form-table" role="presentation">
                         <?php foreach ( $section[1] as $key => $field ) : ?>
                             <?php $name = 'pezeshket_app_experience[' . $key . ']'; ?>
-                            <?php if ( in_array( $key, array( 'ai_title', 'ai_subtitle', 'ai_icon', 'ai_color', 'ai_side', 'ai_compact' ), true ) ) : ?>
-                                <input type="hidden" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $options[ $key ] ); ?>">
-                                <?php continue; ?>
-                            <?php endif; ?>
                             <tr>
                                 <th><label for="<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $field[0] ); ?></label></th>
                                 <td>

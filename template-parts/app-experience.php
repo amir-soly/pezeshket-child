@@ -18,7 +18,7 @@ $preview = isset( $_GET['pezeshket_app_preview'] ) && current_user_can( 'manage_
                 </a>
             <?php endforeach; ?>
         </nav>
-        <button class="pz-app-chat" type="button" aria-label="گفتینو" aria-disabled="true" <?php if ( ! $o['chat_enabled'] ) : ?>hidden<?php endif; ?>><?php echo pezeshket_app_icon( $o['chat_icon'] ); ?></button>
+        <button class="pz-app-chat" type="button" aria-label="گفتگو با پشتیبانی" <?php if ( ! $o['chat_enabled'] ) : ?>hidden<?php endif; ?>><?php echo pezeshket_app_icon( $o['chat_icon'] ); ?></button>
         <p class="pz-app-chat-status" data-app-chat-status role="status" hidden></p>
     </div>
 <?php endif; ?>

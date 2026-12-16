@@ -16,7 +16,7 @@
     const keys = {dismissed:'pezeshket-app-dismissed', visits:'pezeshket-app-visits', session:'pezeshket-app-session', shown:'pezeshket-app-shown'};
     const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     let promptEvent, trigger, chatOpen = false, chatReported = false, started = Date.now(), queued = false;
-    let chatRequested = 0, chatFailed = false;
+    let chatRequested = 0, chatFailed = false, chatPending = false;
     let nativeChat, assistant, initializedAI = false, updateRegistration, announced = false;
     let visitCount = 1, visited = false;
     function stored(storage, key, fallback = '') {
@@ -147,32 +147,58 @@
     window.addEventListener('goftino_openWidget', () => chatState(true));
     window.addEventListener('goftino_closeWidget', () => chatState(false));
     window.addEventListener('goftino_ready', () => { chatFailed = false; refresh(); });
-    chatButton?.addEventListener('click', () => {
-        if (chatButton.getAttribute('aria-disabled') === 'true') {
-            if (chatStatus) {
-                chatStatus.hidden = false;
-                chatStatus.textContent = 'گفتینو هنوز آماده نشده است؛ چند لحظه دیگر دوباره تلاش کنید.';
-                setTimeout(() => { chatStatus.hidden = true; }, 5000);
-            }
-            return;
+    function chatMessage(message) {
+        if (!chatStatus) return;
+        chatStatus.textContent = message;
+        chatStatus.hidden = false;
+        setTimeout(() => { chatStatus.hidden = true; }, 7000);
+    }
+    function nativeChatLauncher() {
+        try { return nativeChat?.contentDocument?.getElementById('box-widget-icon'); } catch { return null; }
+    }
+    function revealChat() {
+        nativeChat = document.getElementById('goftino_w');
+        if (nativeChat) {
+            nativeChat.inert = false;
+            nativeChat.classList.remove('pz-app-native-chat');
         }
+    }
+    const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+    chatButton?.addEventListener('click', async () => {
+        if (chatPending) return;
+        chatPending = true;
+        chatFailed = false;
+        chatButton.setAttribute('aria-busy', 'true');
         try {
-            // Restore the real widget before asking its own API to open it.
-            nativeChat?.classList.remove('pz-app-native-chat');
+            // اولین کلیک می‌تواند بارگذاری تنبل ابزار اصلی را شروع کند.
+            if (typeof window.Goftino?.open !== 'function' && !document.getElementById('goftino_w')) {
+                chatMessage('در حال اتصال به پشتیبانی…');
+                for (let attempt = 0; attempt < 20 && typeof window.Goftino?.open !== 'function' && !document.getElementById('goftino_w'); attempt++) await pause(400);
+            }
+            revealChat();
             chatRequested = Date.now();
-            window.Goftino.open();
-            setTimeout(scheduleRefresh, 1500);
-            chatOpen = true;
-            refresh();
+            try { window.Goftino?.open?.(); } catch { /* Try the original launcher below. */ }
+            // در نسخه‌هایی که API آماده نیست، همان لانچر اصلی داخل iframe کلیک می‌شود.
+            for (let attempt = 0; attempt < 6 && !chatOpen; attempt++) {
+                await pause(150);
+                refresh();
+            }
+            if (!chatOpen) {
+                revealChat();
+                nativeChatLauncher()?.click();
+                for (let attempt = 0; attempt < 6 && !chatOpen; attempt++) { await pause(150); refresh(); }
+            }
+            if (!chatOpen) throw new Error('Goftino unavailable');
+            if (chatStatus) chatStatus.hidden = true;
         } catch {
             chatFailed = true;
+            chatRequested = 0;
             chatOpen = false;
-            if (chatStatus) {
-                chatStatus.hidden = false;
-                chatStatus.textContent = 'ارتباط با گفتینو برقرار نشد؛ دوباره تلاش کنید.';
-                setTimeout(() => { chatStatus.hidden = true; }, 5000);
-            }
-            nativeChat?.classList.remove('pz-app-native-chat');
+            revealChat();
+            chatMessage('ارتباط با پشتیبانی برقرار نشد. لطفاً دوباره تلاش کنید.');
+        } finally {
+            chatPending = false;
+            chatButton.removeAttribute('aria-busy');
             refresh();
         }
     });
@@ -182,6 +208,18 @@
         if (!toggle || !assistant.querySelector('.pza-panel')) return;
         initializedAI = true;
         assistant.classList.add('pz-app-ai-managed');
+        assistant.dataset.appSide = config.aiSide;
+        const label = document.createElement('span');
+        label.className = 'pz-app-ai-label';
+        const title = document.createElement('span');
+        title.textContent = config.aiTitle;
+        const subtitle = document.createElement('small');
+        subtitle.textContent = config.aiSubtitle;
+        label.append(title, subtitle);
+        const symbol = document.createElement('span');
+        symbol.className = 'pz-app-ai-symbol';
+        symbol.innerHTML = config.aiIcon;
+        toggle.append(symbol, label);
         toggle.addEventListener('click', () => {
             if (visible(assistant.querySelector('.pza-panel'))) event('bottom_nav_ai_open');
         });
@@ -198,7 +236,7 @@
         setupAI();
         nativeChat = document.getElementById('goftino_w');
         const rect = nativeChat?.getBoundingClientRect();
-        const ready = !chatFailed && config.chat && typeof window.Goftino?.open === 'function' && Boolean(nativeChat);
+        const ready = !chatFailed && config.chat && Boolean(nativeChat) && (typeof window.Goftino?.open === 'function' || Boolean(nativeChatLauncher()));
         // A large iframe is the real conversation, so it must stay available.
         if (ready && rect?.width > 180 && rect?.height > 300 && chatRequested > 0 && visible(nativeChat)) {
             chatOpen = true;
@@ -213,12 +251,11 @@
         }
         if (chatButton) {
             chatButton.hidden = !config.chat;
-            const unavailable = ready ? 'false' : 'true';
-            if (chatButton.getAttribute('aria-disabled') !== unavailable) chatButton.setAttribute('aria-disabled', unavailable);
-            chatButton.title = ready ? 'گفتینو' : 'گفتینو هنوز آماده نشده است';
+            chatButton.title = 'گفتگو با پشتیبانی';
             if (ready && chatStatus) chatStatus.hidden = true;
         }
         const keyboard = editable() && (mobile || Boolean(window.visualViewport && window.innerHeight - visualViewport.height > 140));
+        flag('pz-app-scrolled', config.compact && scrollY > 180);
         flag('pz-app-keyboard', keyboard);
         flag('pz-app-overlay', isBusy());
         if (dock) dock.hidden = !active;

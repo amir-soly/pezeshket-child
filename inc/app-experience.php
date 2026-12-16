@@ -20,7 +20,7 @@ function pezeshket_app_schema() {
             'chat_icon' => array( 'آیکون گفتینو', 'icon', 'chat' ),
             'chat_size' => array( 'قطر گفتینو', 'number', 56, 44, 60 ),
             'chat_side' => array( 'موقعیت گفتینو', 'select', 'left', array( 'left' => 'چپ', 'right' => 'راست' ) ),
-            'ai_enabled' => array( 'تنظیم فاصلهٔ دستیار از منوی پایین با حفظ ظاهر افزونه', 'checkbox', true ),
+            'ai_enabled' => array( 'ساماندهی دکمه دستیار موجود', 'checkbox', true ),
             'ai_title' => array( 'عنوان دستیار', 'text', 'دستیار پزشکت' ),
             'ai_subtitle' => array( 'زیرعنوان دستیار', 'text', 'راهنمای هوشمند' ),
             'ai_icon' => array( 'آیکون دستیار', 'icon', 'heart' ),
@@ -79,7 +79,7 @@ function pezeshket_app_icons() {
         'doctors' => '<path d="M6 3v5a5 5 0 0 0 10 0V3M4 3h4m6 0h4M11 13v3a5 5 0 0 0 10 0v-2"/><circle cx="21" cy="12" r="2"/>',
         'consult' => '<path d="m13 2-8 12h6l-1 8 9-12h-6Z"/>',
         'account' => '<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
-        'chat' => '<path d="M21 11a9 9 0 0 1-9 9H4l-3 2 2-6a9 9 0 1 1 18-5Z"/><path d="M7 11h.01M12 11h.01M17 11h.01"/>',
+        'chat' => '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><circle cx="8" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="11" r="1" fill="currentColor" stroke="none"/>',
         'heart' => '<path d="M20 5a5 5 0 0 0-8 1 5 5 0 0 0-8-1c-6 6 8 15 8 15S26 11 20 5Z"/><path d="M5 12h4l2-4 2 8 2-4h4"/>',
         'download' => '<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>',
         'offline' => '<path d="m3 3 18 18M8 8a8 8 0 0 1 12 2M4 10l1-1m3 5a6 6 0 0 1 5-1m-2 5 1-1 1 1"/>',
@@ -141,13 +141,14 @@ function pezeshket_app_assets() {
         'visits' => $options['visits'], 'logic' => $options['trigger_logic'], 'cooldown' => $options['cooldown'],
         'install' => (bool) $options['install_enabled'], 'mode' => $options['install_mode'],
         'chat' => (bool) $options['chat_enabled'], 'ai' => (bool) $options['ai_enabled'],
+        'compact' => (bool) $options['ai_compact'], 'aiSide' => $options['ai_side'], 'aiIcon' => pezeshket_app_icon( $options['ai_icon'] ), 'aiTitle' => $options['ai_title'], 'aiSubtitle' => $options['ai_subtitle'],
         'worker' => add_query_arg( 'pezeshket_app', 'worker', home_url( '/' ) ), 'scope' => trailingslashit( home_url( '/' ) ),
         'pageType' => is_front_page() ? 'home' : ( is_singular( 'post' ) ? 'article' : ( is_category() ? 'category' : 'page' ) ),
     );
     wp_add_inline_script( 'pezeshket-app-experience', 'window.pezeshketApp=' . wp_json_encode( $data ) . ';', 'before' );
-    $vars = sprintf( '--pz-app-active:%s;--pz-app-bg:%s;--pz-app-blur:%dpx;--pz-app-shadow:%s;--pz-app-gap:%dpx;--pz-app-chat:%s;--pz-app-chat-size:%dpx;',
+    $vars = sprintf( '--pz-app-active:%s;--pz-app-bg:%s;--pz-app-blur:%dpx;--pz-app-shadow:%s;--pz-app-gap:%dpx;--pz-app-chat:%s;--pz-app-chat-size:%dpx;--pz-app-ai:%s;',
         $options['active_color'], $options['nav_background'], $options['blur'], $options['shadow'] / 100,
-        $options['bottom_gap'], $options['chat_color'], $options['chat_size'] );
+        $options['bottom_gap'], $options['chat_color'], $options['chat_size'], $options['ai_color'] );
     wp_add_inline_style( 'pezeshket-app-experience', ':root{' . $vars . '}' );
 }
 add_action( 'wp_enqueue_scripts', 'pezeshket_app_assets', 120 );

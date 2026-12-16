@@ -6,6 +6,7 @@
     --pz-app-shadow: .16;
     --pz-app-chat: #30acff;
     --pz-app-chat-size: 56px;
+    --pz-app-ai: #0870ad;
     --pz-app-floor: calc(var(--pz-app-gap) + env(safe-area-inset-bottom, 0px));
 }
 .pz-app-dock, .pz-app-install, .pz-app-manual, .pz-app-update, .pz-app-test {
@@ -91,13 +92,33 @@ html.pz-app-standalone body { padding-top: env(safe-area-inset-top, 0px); }
 html.pz-app-mobile.pz-app-nav-on :is(.consult-btn, #consultWidget) { display: none !important; }
 html.pz-app-mobile.pz-app-nav-on.pz-app-overlay .pz-app-dock,
 html.pz-app-mobile.pz-app-nav-on.pz-app-keyboard .pz-app-dock { visibility: hidden; opacity: 0; pointer-events: none; transform: translateY(10px); }
-/* ظاهر دستیار از افزونه می‌آید؛ فقط فاصله از منوی پایین تنظیم می‌شود. */
+/* The plugin keeps its original button and click listener. */
 html.pz-app-mobile.pz-app-nav-on .pza-root.pz-app-ai-managed .pza-toggle {
-    bottom: calc(var(--pz-app-floor) + 80px) !important;
+    position: fixed !important;
+    inset: auto 16px calc(var(--pz-app-floor) + 80px) auto !important;
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    width: auto !important;
+    height: 48px !important;
+    max-width: calc(100vw - 32px);
+    padding: 6px 12px !important;
+    border-radius: 28px !important;
+    background: linear-gradient(120deg, var(--pz-app-ai), #30acff) !important;
+    box-shadow: 0 3px 16px rgb(18 57 84 / .14) !important;
+    color: #fff !important;
+    z-index: 970 !important;
 }
+html.pz-app-mobile.pz-app-nav-on .pza-root.pz-app-ai-managed[data-app-side="left"] .pza-toggle { right: auto !important; left: 16px !important; }
+.pz-app-ai-label { display: grid; text-align: start; font-family: var(--pezeshket-font-family, Tahoma, sans-serif); font-size: 12px; line-height: 1.7; }
+.pz-app-ai-label small { font-size: 10px; opacity: .9; }
+html.pz-app-mobile.pz-app-nav-on .pza-root.pz-app-ai-managed .pza-toggle img { width: 32px !important; height: 32px !important; object-fit: contain; }
+html.pz-app-mobile.pz-app-nav-on.pz-app-scrolled .pza-root.pz-app-ai-managed .pz-app-ai-label { display: none; }
 html.pz-app-mobile.pz-app-nav-on.pz-app-overlay .pza-root.pz-app-ai-managed .pza-toggle,
 html.pz-app-mobile.pz-app-nav-on.pz-app-keyboard .pza-root.pz-app-ai-managed .pza-toggle,
 html.pz-app-mobile.pz-app-nav-on.pz-app-install-open .pza-root.pz-app-ai-managed .pza-toggle { visibility: hidden !important; pointer-events: none; }
+html.pz-app-mobile.pz-app-nav-on .pza-root.pz-app-ai-managed .pza-toggle[hidden] { display: none !important; }
+html:not(.pz-app-mobile.pz-app-nav-on) .pz-app-ai-label { display: none; }
 .pz-app-manual {
     display: inline-flex;
     gap: 8px;
@@ -192,6 +213,10 @@ html.pz-app-mobile.pz-app-nav-on #goftino_w.pz-app-native-chat {
     pointer-events: none !important;
 }
 
+.pz-app-ai-symbol { display: none; }
+html.pz-app-mobile.pz-app-nav-on .pz-app-ai-managed .pz-app-ai-symbol { display: grid; place-items: center; }
+html.pz-app-mobile.pz-app-nav-on .pz-app-ai-managed :is(.pza-launch-icon,.pza-launch-text,.pza-launch-dot) { display: none !important; }
+
 .pz-app-nav a > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 
 .pz-app-chat-status {
@@ -209,3 +234,5 @@ html.pz-app-mobile.pz-app-nav-on #goftino_w.pz-app-native-chat {
     line-height: 1.9;
 }
 .pz-app-chat-status[hidden] { display: none !important; }
+
+.pz-app-dock .pz-app-chat > svg { width: 28px; height: 28px; }
