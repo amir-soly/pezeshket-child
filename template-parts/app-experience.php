@@ -12,18 +12,18 @@ $preview = isset( $_GET['pezeshket_app_preview'] ) && current_user_can( 'manage_
                 $target = untrailingslashit( (string) wp_parse_url( $item['url'], PHP_URL_PATH ) );
                 $active = wp_parse_url( $item['url'], PHP_URL_HOST ) === wp_parse_url( home_url(), PHP_URL_HOST ) && $target === $current;
                 ?>
-                <a href="<?php echo esc_url( $item['url'] ); ?>" data-app-item="<?php echo esc_attr( $item['id'] ); ?>" class="<?php echo 'consult' === $item['id'] ? 'pz-app-consult' : ''; ?>" <?php if ( $active ) : ?>aria-current="page"<?php endif; ?>>
+                <a href="<?php echo esc_url( $item['url'] ); ?>" data-app-item="<?php echo esc_attr( $item['id'] ); ?>" class="<?php echo 'consult' === $item['id'] ? 'pz-app-consult' : ''; ?>" aria-label="<?php echo esc_attr( $item['label'] ); ?>" title="<?php echo esc_attr( $item['label'] ); ?>" <?php if ( $active ) : ?>aria-current="page"<?php endif; ?>>
                     <span class="pz-app-nav-icon"><?php echo pezeshket_app_icon( $item['icon'] ); ?></span>
-                    <span><?php echo esc_html( $item['label'] ); ?></span>
+                    <span class="pz-app-item-label"><?php echo esc_html( $item['label'] ); ?></span>
                 </a>
             <?php endforeach; ?>
             <button type="button" class="pz-app-assistant-item" data-pezeshket-assistant hidden aria-label="باز کردن دستیار پزشکت">
                 <span class="pz-app-nav-icon"><?php echo pezeshket_app_icon( 'heart' ); ?></span>
-                <span>دستیار</span>
+                <span class="pz-app-item-label">دستیار</span>
             </button>
-            <button class="pz-app-chat pz-app-chat--menu" type="button" aria-label="گفتگو با پشتیبانی در گفتینو" <?php if ( ! $o['chat_enabled'] ) : ?>hidden<?php endif; ?>>
-                <span class="pz-app-nav-icon"><?php echo pezeshket_app_icon( 'chat' ); ?></span>
-                <span class="pz-app-chat-label">پشتیبانی</span>
+            <button class="pz-app-chat pz-app-chat--menu" type="button" aria-label="گفتگو با پشتیبانی در گفتینو" title="پشتیبانی" <?php if ( ! $o['chat_enabled'] ) : ?>hidden<?php endif; ?>>
+                <span class="pz-app-nav-icon"><?php echo pezeshket_app_icon( 'headset' ); ?></span>
+                <span class="pz-app-item-label pz-app-chat-label">پشتیبانی</span>
             </button>
         </nav>
         <span class="pz-app-assistant-slot" aria-hidden="true" hidden></span>

@@ -269,6 +269,7 @@
         const active = mobile && config.nav;
         flag('pz-app-mobile', mobile);
         flag('pz-app-nav-on', active);
+        flag('pz-app-nav-labels', Boolean(config.labels));
         flag('pz-app-standalone', appMode());
         if (appMode() && !announced) { event('pwa_standalone_open'); announced = true; }
         assistant = document.querySelector('.pza-root');
@@ -276,6 +277,7 @@
         const aiInMenu = config.ai && config.aiPlacement === 'menu' && Boolean(assistant?.querySelector('.pza-toggle'));
         if (assistantItem) assistantItem.hidden = !aiInMenu;
         const aiDocked = active && config.ai && config.aiPlacement === 'dock' && Boolean(assistant?.querySelector('.pza-toggle'));
+        flag('pz-app-assistant-docked', aiDocked);
         if (assistantSlot) assistantSlot.hidden = !aiDocked;
         if (assistant) {
             if (assistant.classList.contains('pza-in-dock') !== aiDocked) assistant.classList.toggle('pza-in-dock', aiDocked);
@@ -283,11 +285,12 @@
         }
         const consult = dock?.querySelector('[data-app-item="consult"]');
         const consultLabel = consult?.querySelector('span:last-child');
-        if (aiInMenu && consultLabel?.textContent === 'مشاوره فوری') {
+        const compactNavigation = active && Boolean(config.labels);
+        if (compactNavigation && consultLabel?.textContent === 'مشاوره فوری') {
             consultLabel.dataset.fullLabel = consultLabel.textContent;
             consult.setAttribute('aria-label', consultLabel.textContent);
             consultLabel.textContent = 'مشاوره';
-        } else if (!aiInMenu && consultLabel?.dataset.fullLabel) {
+        } else if (!compactNavigation && consultLabel?.dataset.fullLabel) {
             consultLabel.textContent = consultLabel.dataset.fullLabel;
             delete consultLabel.dataset.fullLabel;
             consult.removeAttribute('aria-label');

@@ -5,6 +5,7 @@ function pezeshket_app_schema() {
     return array(
         'navigation' => array( 'منوی موبایل', array(
             'nav_enabled' => array( 'فعال‌سازی منوی شناور', 'checkbox', true ),
+            'nav_labels' => array( 'نمایش متن زیر آیکون‌های منوی موبایل', 'checkbox', false ),
             'breakpoint' => array( 'حداکثر عرض نمایش', 'number', 767, 320, 1100 ),
             'active_color' => array( 'رنگ فعال', 'color', '#0870ad' ),
             'nav_background' => array( 'پس‌زمینه', 'color', '#ffffff' ),
@@ -89,6 +90,7 @@ function pezeshket_app_icons() {
         'account' => '<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
         'chat' => '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><circle cx="8" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="11" r="1" fill="currentColor" stroke="none"/>',
         'heart' => '<path d="M20 5a5 5 0 0 0-8 1 5 5 0 0 0-8-1c-6 6 8 15 8 15S26 11 20 5Z"/><path d="M5 12h4l2-4 2 8 2-4h4"/>',
+        'headset' => '<path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="11" width="5" height="9" rx="2"/><rect x="17" y="11" width="5" height="9" rx="2"/><path d="M20 20a3 3 0 0 1-3 2h-4"/>',
         'download' => '<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>',
         'offline' => '<path d="m3 3 18 18M8 8a8 8 0 0 1 12 2M4 10l1-1m3 5a6 6 0 0 1 5-1m-2 5 1-1 1 1"/>',
     );
@@ -144,6 +146,7 @@ function pezeshket_app_assets() {
     $data = array(
         'preview' => isset( $_GET['pezeshket_app_preview'] ) && current_user_can( 'manage_options' ),
         'pwa' => (bool) $options['pwa_enabled'], 'nav' => (bool) $options['nav_enabled'] && ! empty( $options['items'] ) && $surface,
+        'labels' => (bool) $options['nav_labels'],
         'surface' => $surface, 'installAllowed' => $surface && pezeshket_app_path_allowed( $options['install_paths'] ),
         'breakpoint' => $options['breakpoint'], 'delay' => $options['delay'], 'scroll' => $options['scroll'],
         'visits' => $options['visits'], 'logic' => $options['trigger_logic'], 'cooldown' => $options['cooldown'],
