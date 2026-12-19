@@ -347,6 +347,7 @@
     function checkSuggestion() {
         clearTimeout(suggestionTimer);
         if (!install || !install.hidden || !config.pwa || !config.install || !config.installAllowed || appMode() || stored(localStorage, keys.installed)) return;
+        if ((config.installDevice === 'mobile' && !media.matches) || (config.installDevice === 'desktop' && media.matches)) return;
         if (stored(sessionStorage, keys.shown)) return;
         const last = Number(stored(localStorage, keys.dismissed, '0'));
         if (Date.now() - last < config.cooldown * 86400000) return;

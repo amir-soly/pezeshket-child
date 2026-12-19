@@ -56,8 +56,10 @@ function pezeshket_app_schema() {
             'delay' => array( 'ثانیه حضور؛ صفر یعنی حذف این شرط', 'number', 20, 0, 600 ),
             'scroll' => array( 'درصد اسکرول؛ صفر یعنی حذف این شرط', 'number', 30, 0, 100 ),
             'visits' => array( 'تعداد نشست‌ها؛ صفر یعنی حذف این شرط', 'number', 2, 0, 100 ),
-            'cooldown' => array( 'فاصله پیشنهاد دوباره پس از بستن، روز', 'number', 7, 1, 365 ),
+            'cooldown' => array( 'فاصله پیشنهاد دوباره پس از بستن، روز؛ صفر یعنی بدون فاصله', 'number', 7, 0, 365 ),
             'install_paths' => array( 'مسیرهای مجاز پیشنهاد نصب؛ خالی یعنی همه مسیرهای مجاز منو', 'textarea', '' ),
+            'install_excluded_paths' => array( 'مسیرهایی که پیشنهاد نصب در آن‌ها نمایش داده نشود، هر خط یک مسیر', 'textarea', '' ),
+            'install_device' => array( 'نمایش خودکار روی', 'select', 'all', array( 'all' => 'موبایل و دسکتاپ', 'mobile' => 'فقط عرض موبایل', 'desktop' => 'فقط عرض دسکتاپ' ) ),
             'install_title' => array( 'عنوان نصب', 'text', 'پزشکت، همیشه همراه شما' ),
             'install_description' => array( 'توضیح نصب', 'textarea', 'پزشکت را نصب کنید و سریع‌تر به خدمات پزشکی دسترسی داشته باشید.' ),
             'install_button' => array( 'عنوان دکمه نصب', 'text', 'نصب پزشکت' ),
@@ -100,7 +102,7 @@ function pezeshket_app_icon( $name ) {
     return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ( $icons[ $name ] ?? $icons['home'] ) . '</svg>';
 }
 
-function pezeshket_app_path_allowed( $paths ) {
+function pezeshket_app_path_allowed( $paths, $exact_root = false ) {
     if ( ! trim( $paths ) ) {
         return true;
     }
@@ -110,7 +112,7 @@ function pezeshket_app_path_allowed( $paths ) {
             continue;
         }
         $candidate = '/' . trim( rawurldecode( $candidate ), "/ \t" );
-        if ( $path === $candidate || str_starts_with( $path, trailingslashit( $candidate ) ) ) {
+        if ( $path === $candidate || ( ( ! $exact_root || '/' !== $candidate ) && str_starts_with( $path, trailingslashit( $candidate ) ) ) ) {
             return true;
         }
     }
@@ -147,7 +149,10 @@ function pezeshket_app_assets() {
         'preview' => isset( $_GET['pezeshket_app_preview'] ) && current_user_can( 'manage_options' ),
         'pwa' => (bool) $options['pwa_enabled'], 'nav' => (bool) $options['nav_enabled'] && ! empty( $options['items'] ) && $surface,
         'labels' => (bool) $options['nav_labels'],
-        'surface' => $surface, 'installAllowed' => $surface && pezeshket_app_path_allowed( $options['install_paths'] ),
+        'surface' => $surface,
+        'installAllowed' => $surface && pezeshket_app_path_allowed( $options['install_paths'], true )
+            && ( ! trim( $options['install_excluded_paths'] ) || ! pezeshket_app_path_allowed( $options['install_excluded_paths'], true ) ),
+        'installDevice' => $options['install_device'],
         'breakpoint' => $options['breakpoint'], 'delay' => $options['delay'], 'scroll' => $options['scroll'],
         'visits' => $options['visits'], 'logic' => $options['trigger_logic'], 'cooldown' => $options['cooldown'],
         'install' => (bool) $options['install_enabled'], 'mode' => 'compact',

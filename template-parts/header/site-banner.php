@@ -7,8 +7,9 @@ if ( ! $slides ) {
 }
 
 $has_carousel = count( $slides ) > 1;
+$config = pezeshket_slider_config( 'header' );
 ?>
-<div class="pezeshket-header__banner"<?php if ( $has_carousel ) : ?> data-pezeshket-carousel data-pezeshket-autoplay="5000" data-pezeshket-mobile-autoplay="3000" data-pezeshket-loop<?php endif; ?>>
+<div class="pezeshket-header__banner"<?php if ( $has_carousel ) : ?> data-pezeshket-carousel data-pezeshket-autoplay="<?php echo (int) $config['delay'] * 1000; ?>" data-pezeshket-mobile-autoplay="<?php echo (int) $config['mobile_delay'] * 1000; ?>" data-pezeshket-loop<?php endif; ?>>
     <div class="pezeshket-header__banner-track" data-pezeshket-track<?php if ( $has_carousel ) : ?> tabindex="0" role="region" aria-label="پیشنهادهای پزشکت" aria-describedby="pezeshket-header-banner-help"<?php endif; ?>>
         <?php foreach ( $slides as $index => $slide ) : ?>
             <?php
@@ -29,6 +30,6 @@ $has_carousel = count( $slides ) > 1;
         <?php endforeach; ?>
     </div>
     <?php if ( $has_carousel ) : ?>
-        <?php get_template_part( 'template-parts/carousel-help', null, array( 'id' => 'pezeshket-header-banner-help' ) ); ?>
+        <?php get_template_part( 'template-parts/carousel-help', null, array( 'id' => 'pezeshket-header-banner-help', 'autoplay' => $config['delay'] || $config['mobile_delay'] ) ); ?>
     <?php endif; ?>
 </div>

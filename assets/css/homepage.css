@@ -276,10 +276,12 @@
     border-radius: clamp(17px, 2.2vw, 32px);
 }
 
-.pezeshket-home__banner-track > a {
+.pezeshket-home__banner-track > :is(a, .pezeshket-home__campaign-slide) {
     display: block;
     aspect-ratio: var(--banner-ratio);
 }
+
+.pezeshket-home__campaign-slide { background-color: var(--banner-background); }
 
 .pezeshket-home__banner-track picture {
     display: block;

@@ -9,6 +9,7 @@ require_once __DIR__ . '/inc/magazine.php';
 require_once __DIR__ . '/inc/article-leads.php';
 require_once __DIR__ . '/inc/site-shell.php';
 require_once __DIR__ . '/inc/header-banner.php';
+require_once __DIR__ . '/inc/slider-settings.php';
 require_once __DIR__ . '/inc/footer.php';
 require_once __DIR__ . '/inc/consultation-popup.php';
 require_once __DIR__ . '/inc/app-experience.php';

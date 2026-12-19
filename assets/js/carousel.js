@@ -9,7 +9,8 @@ document.querySelectorAll('[data-pezeshket-carousel]').forEach((carousel) => {
     const steps = [...carousel.querySelectorAll('[data-pezeshket-step]')];
     const playbackStatus = carousel.querySelector('[data-pezeshket-playback-status]');
     const delay = Number(carousel.dataset.pezeshketAutoplay);
-    const mobileDelay = Number(carousel.dataset.pezeshketMobileAutoplay);
+    const mobileDelay = Number(carousel.dataset.pezeshketMobileAutoplay ?? delay);
+    const playbackDelay = () => carouselMobile.matches ? mobileDelay : delay;
     const loop = carousel.hasAttribute('data-pezeshket-loop') && slides.length > 1;
     let loopOffset = 0;
     let offsets = [];
@@ -92,7 +93,7 @@ document.querySelectorAll('[data-pezeshket-carousel]').forEach((carousel) => {
 
     function schedule() {
         clearTimeout(timer);
-        if (!delay || !last || paused || hovered || !visible || document.hidden
+        if (!playbackDelay() || !last || paused || hovered || !visible || document.hidden
             || carousel.contains(document.activeElement) || carouselReducedMotion.matches) {
             return;
         }
@@ -108,7 +109,7 @@ document.querySelectorAll('[data-pezeshket-carousel]').forEach((carousel) => {
                 goTo(active + direction);
             }
             schedule();
-        }, carouselMobile.matches && mobileDelay ? mobileDelay : delay);
+        }, playbackDelay());
     }
 
     function setPaused(value) {
@@ -128,7 +129,7 @@ document.querySelectorAll('[data-pezeshket-carousel]').forEach((carousel) => {
         if (event.target !== track || !last) {
             return;
         }
-        if (event.key === ' ' && delay && !carouselReducedMotion.matches) {
+        if (event.key === ' ' && playbackDelay() && !carouselReducedMotion.matches) {
             event.preventDefault();
             setPaused(!paused);
             playbackStatus.textContent = paused ? 'پخش خودکار متوقف شد.' : 'پخش خودکار فعال شد.';
@@ -199,7 +200,7 @@ document.querySelectorAll('[data-pezeshket-carousel]').forEach((carousel) => {
         suppressClick = false;
     }, { capture: true });
 
-    if (delay) {
+    if (delay || mobileDelay) {
         carousel.addEventListener('focusin', schedule);
         carousel.addEventListener('focusout', () => requestAnimationFrame(schedule));
         track.addEventListener('pointerenter', (event) => {
