@@ -21,8 +21,12 @@ $preview = isset( $_GET['pezeshket_app_preview'] ) && current_user_can( 'manage_
                 <span class="pz-app-nav-icon"><?php echo pezeshket_app_icon( 'heart' ); ?></span>
                 <span>دستیار</span>
             </button>
+            <button class="pz-app-chat pz-app-chat--menu" type="button" aria-label="گفتگو با پشتیبانی در گفتینو" <?php if ( ! $o['chat_enabled'] ) : ?>hidden<?php endif; ?>>
+                <span class="pz-app-nav-icon"><?php echo pezeshket_app_icon( 'chat' ); ?></span>
+                <span class="pz-app-chat-label">پشتیبانی</span>
+            </button>
         </nav>
-        <button class="pz-app-chat" type="button" aria-label="گفتگو با پشتیبانی" <?php if ( ! $o['chat_enabled'] ) : ?>hidden<?php endif; ?>><?php echo pezeshket_app_icon( $o['chat_icon'] ); ?></button>
+        <span class="pz-app-assistant-slot" aria-hidden="true" hidden></span>
         <p class="pz-app-chat-status" data-app-chat-status role="status" hidden></p>
     </div>
 <?php endif; ?>

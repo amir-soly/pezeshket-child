@@ -9,6 +9,11 @@
     white-space: nowrap;
 }
 
+/* پوستهٔ بومی به خروجی خام پاپ‌آپ قدیمی المنتور نیاز ندارد. */
+body:is(.pezeshket-native-home, .pezeshket-native-magazine) > .elementor-location-popup.elementor-137395 {
+    display: none !important;
+}
+
 .pezeshket-skip-link:not(:focus) {
     position: absolute;
     inline-size: 1px;

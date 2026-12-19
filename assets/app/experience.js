@@ -9,6 +9,7 @@
     const standalone = matchMedia('(display-mode: standalone)');
     const dock = document.getElementById('pz-app-dock');
     const chatButton = dock?.querySelector('.pz-app-chat');
+    const assistantSlot = dock?.querySelector('.pz-app-assistant-slot');
     const assistantItem = dock?.querySelector('[data-pezeshket-assistant]');
     let aiWasOpen = false, aiOpener;
     const chatStatus = dock?.querySelector('[data-app-chat-status]');
@@ -274,6 +275,12 @@
         if (assistant && assistant.classList.contains('pza-in-app') !== Boolean(active && config.ai)) assistant.classList.toggle('pza-in-app', Boolean(active && config.ai));
         const aiInMenu = config.ai && config.aiPlacement === 'menu' && Boolean(assistant?.querySelector('.pza-toggle'));
         if (assistantItem) assistantItem.hidden = !aiInMenu;
+        const aiDocked = active && config.ai && config.aiPlacement === 'dock' && Boolean(assistant?.querySelector('.pza-toggle'));
+        if (assistantSlot) assistantSlot.hidden = !aiDocked;
+        if (assistant) {
+            if (assistant.classList.contains('pza-in-dock') !== aiDocked) assistant.classList.toggle('pza-in-dock', aiDocked);
+            if (assistant.dataset.appDockSide !== config.floatSide) assistant.dataset.appDockSide = config.floatSide || 'left';
+        }
         const consult = dock?.querySelector('[data-app-item="consult"]');
         const consultLabel = consult?.querySelector('span:last-child');
         if (aiInMenu && consultLabel?.textContent === 'مشاوره فوری') {
@@ -293,15 +300,15 @@
         nativeChat = document.getElementById('goftino_w');
         const rect = nativeChat?.getBoundingClientRect();
         const ready = !chatFailed && config.chat && Boolean(nativeChat) && (typeof window.Goftino?.open === 'function' || Boolean(nativeChatLauncher()));
-        // A large iframe is the real conversation, so it must stay available.
-        if (ready && rect?.width > 180 && rect?.height > 300 && chatRequested > 0 && visible(nativeChat)) {
+        // پنجرهٔ خوشامد گفتینو گاهی کوتاه است؛ عرض بازشده هم باید در تشخیص لحاظ شود.
+        if (ready && rect?.width > 180 && rect?.height > 100 && chatRequested > 0 && visible(nativeChat)) {
             chatOpen = true;
             if (!chatReported) { chatReported = true; event('bottom_nav_chat_open'); }
         }
-        const nativeSmall = ready && rect?.height <= 300;
+        const nativeSmall = ready && rect?.width <= 180 && rect?.height <= 300;
         if (chatOpen && nativeSmall && Date.now() - chatRequested > 1200) { chatOpen = false; chatReported = false; }
         if (nativeChat) {
-            const hide = active && ready && nativeSmall && !chatOpen;
+            const hide = active && ready && !chatOpen && (nativeSmall || !chatRequested);
             if (nativeChat.classList.contains('pz-app-native-chat') !== hide) nativeChat.classList.toggle('pz-app-native-chat', hide);
             nativeChat.inert = hide;
         }

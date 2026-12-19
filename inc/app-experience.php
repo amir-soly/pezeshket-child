@@ -15,11 +15,11 @@ function pezeshket_app_schema() {
             'excluded_paths' => array( 'مسیرهای استثنا، هر خط یک مسیر', 'textarea', "/checkout/\n/cart/\n/payment/\n/my-account/\n/wp-login.php" ),
         ) ),
         'integrations' => array( 'گفتینو', array(
-            'chat_enabled' => array( 'دکمه گفتینو موجود', 'checkbox', true ),
+            'chat_enabled' => array( 'دکمه گفتینو در منوی موبایل', 'checkbox', true ),
             'chat_color' => array( 'رنگ گفتینو', 'color', '#30acff' ),
             'chat_icon' => array( 'آیکون گفتینو', 'icon', 'chat' ),
             'chat_size' => array( 'قطر گفتینو', 'number', 56, 44, 60 ),
-            'chat_side' => array( 'موقعیت گفتینو', 'select', 'left', array( 'left' => 'چپ', 'right' => 'راست' ) ),
+            'chat_side' => array( 'سمت دکمه شناور کنار منو', 'select', 'left', array( 'left' => 'چپ', 'right' => 'راست' ) ),
             // مقادیر قدیمی فقط برای سازگاری حفظ می‌شوند؛ تنظیمات دستیار داخل افزونه است.
             'ai_enabled' => array( 'اتصال دستیار به منوی موبایل', 'checkbox', true ),
             'ai_placement' => array( 'محل دسترسی به دستیار', 'select', 'floating', array( 'floating' => 'کپسول بالای منو', 'menu' => 'داخل منوی پایین' ) ),
@@ -150,6 +150,7 @@ function pezeshket_app_assets() {
         'install' => (bool) $options['install_enabled'], 'mode' => 'compact',
         'installTrigger' => $options['install_trigger'], 'autoDelay' => $options['auto_delay'],
         'chat' => (bool) $options['chat_enabled'], 'ai' => true,
+        'integrationLayout' => 'chat-menu', 'floatSide' => $options['chat_side'],
         'aiPlacement' => get_option( 'pza_settings', array() )['launcher_placement'] ?? $options['ai_placement'],
         'worker' => add_query_arg( 'pezeshket_app', 'worker', home_url( '/' ) ), 'scope' => trailingslashit( home_url( '/' ) ),
         'pageType' => is_front_page() ? 'home' : ( is_singular( 'post' ) ? 'article' : ( is_category() ? 'category' : 'page' ) ),

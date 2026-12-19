@@ -35,7 +35,11 @@
             ? legacyPopup.checkVisibility({ opacityProperty: true, visibilityProperty: true })
             : Boolean(legacyPopup?.getClientRects().length && getComputedStyle(legacyPopup).visibility === 'visible');
 
-        if (legacyVisible || document.querySelector('dialog[open]')) {
+        const busy = document.documentElement.classList.contains('pz-app-overlay')
+            || document.documentElement.classList.contains('pz-app-install-open')
+            || document.activeElement?.matches('input, textarea, select, [contenteditable="true"]');
+
+        if (legacyVisible || busy || document.querySelector('dialog[open]')) {
             window.setTimeout(openPopup, 750);
             return;
         }

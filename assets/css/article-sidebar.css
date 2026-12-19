@@ -142,7 +142,7 @@
 }
 
 /* The existing shortcode owns the markup and the doctor data. */
-.pezeshket-article__doctors .asideDocListBox {
+:is(.pezeshket-article__doctors, .pezeshket-article__body .code-block) .asideDocListBox {
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -157,13 +157,13 @@
     background: #fff;
 }
 
-.pezeshket-article__doctors .asideDocListTitle {
+:is(.pezeshket-article__doctors, .pezeshket-article__body .code-block) .asideDocListTitle {
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
-.pezeshket-article__doctors .asideDocListTitle > :is(span, h3) {
+:is(.pezeshket-article__doctors, .pezeshket-article__body .code-block) .asideDocListTitle > :is(span, h3) {
     min-width: 0;
     margin: 0;
     color: #1d2129;
@@ -172,7 +172,7 @@
     line-height: 19px;
 }
 
-.pezeshket-article__doctors .asideDocListTitle svg {
+:is(.pezeshket-article__doctors, .pezeshket-article__body .code-block) .asideDocListTitle svg {
     box-sizing: border-box;
     inline-size: 32px;
     block-size: 32px;
@@ -181,7 +181,7 @@
     border-radius: 12px;
 }
 
-.pezeshket-article__doctors .asideDocListTitle a {
+:is(.pezeshket-article__doctors, .pezeshket-article__body .code-block) .asideDocListTitle a {
     flex: none;
     white-space: nowrap;
     padding: 4px 12px;
@@ -194,20 +194,20 @@
     text-decoration: none;
 }
 
-.pezeshket-article__doctors .asideDocListItem,
-.pezeshket-article__doctors .ListItemDataRow,
-.pezeshket-article__doctors .ListItemDataRate {
+:is(.pezeshket-article__doctors, .pezeshket-article__body .code-block) .asideDocListItem,
+:is(.pezeshket-article__doctors, .pezeshket-article__body .code-block) .ListItemDataRow,
+:is(.pezeshket-article__doctors, .pezeshket-article__body .code-block) .ListItemDataRate {
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
-.pezeshket-article__doctors .ListItemData {
+:is(.pezeshket-article__doctors, .pezeshket-article__body .code-block) .ListItemData {
     display: flex;
     flex-direction: column;
 }
 
-.pezeshket-article__doctors .ListItemData a {
+:is(.pezeshket-article__doctors, .pezeshket-article__body .code-block) .ListItemData a {
     margin: 0;
     color: #1d2129;
     font-size: 14px;
@@ -215,11 +215,11 @@
     line-height: 28px;
 }
 
-.pezeshket-article__doctors .ListItemDataRow {
+:is(.pezeshket-article__doctors, .pezeshket-article__body .code-block) .ListItemDataRow {
     gap: 16px;
 }
 
-.pezeshket-article__doctors .ListItemDataRate {
+:is(.pezeshket-article__doctors, .pezeshket-article__body .code-block) .ListItemDataRate {
     flex-direction: row-reverse;
     justify-content: flex-end;
     gap: 4px;
@@ -228,11 +228,11 @@
     line-height: 28px;
 }
 
-.pezeshket-article__doctors .asideDocListItem > a {
+:is(.pezeshket-article__doctors, .pezeshket-article__body .code-block) .asideDocListItem > a {
     flex: none;
 }
 
-.pezeshket-article__doctors .asideDocListItem img {
+:is(.pezeshket-article__doctors, .pezeshket-article__body .code-block) .asideDocListItem img {
     display: block;
     inline-size: 52px;
     block-size: 52px;
@@ -241,13 +241,13 @@
     object-fit: cover;
 }
 
-.pezeshket-article__doctors .asideDocListItem + .asideDocListItem {
+:is(.pezeshket-article__doctors, .pezeshket-article__body .code-block) .asideDocListItem + .asideDocListItem {
     margin-block-start: 8px;
     padding-block-start: 8px;
     border-block-start: 1px solid #f2f3f5;
 }
 
-.pezeshket-article__doctors .asideDocListItem:is(.online, .offline) > a::after {
+:is(.pezeshket-article__doctors, .pezeshket-article__body .code-block) .asideDocListItem:is(.online, .offline) > a::after {
     position: relative;
     display: block;
     inline-size: 12px;
@@ -259,7 +259,7 @@
     content: "";
 }
 
-.pezeshket-article__doctors .asideDocListItem.offline > a::after {
+:is(.pezeshket-article__doctors, .pezeshket-article__body .code-block) .asideDocListItem.offline > a::after {
     background: #a4afbd;
 }
 

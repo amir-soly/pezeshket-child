@@ -12,7 +12,7 @@
     font-family: var(--pezeshket-font-family, PezeshketIRANSans, Tahoma, sans-serif);
     box-sizing: border-box;
 }
-.pz-app-dock[hidden], .pz-app-chat[hidden], .pz-app-manual[hidden], .pz-app-update[hidden], .pz-app-install [hidden] { display: none !important; }
+.pz-app-dock[hidden], .pz-app-chat[hidden], .pz-app-assistant-slot[hidden], .pz-app-manual[hidden], .pz-app-update[hidden], .pz-app-install [hidden] { display: none !important; }
 html.pz-app-mobile.pz-app-nav-on body { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
 html.pz-app-standalone body { padding-top: env(safe-area-inset-top, 0px); }
 .pz-app-dock {
@@ -47,7 +47,7 @@ html.pz-app-standalone body { padding-top: env(safe-area-inset-top, 0px); }
 @supports (backdrop-filter: blur(1px)) {
     .pz-app-nav { background: color-mix(in srgb, var(--pz-app-bg) 94%, transparent); backdrop-filter: blur(var(--pz-app-blur)); }
 }
-.pz-app-nav :is(a, .pz-app-assistant-item) {
+.pz-app-nav :is(a, .pz-app-assistant-item, .pz-app-chat--menu) {
     box-sizing: border-box;
     display: flex;
     flex: 1;
@@ -58,6 +58,13 @@ html.pz-app-standalone body { padding-top: env(safe-area-inset-top, 0px); }
     flex-direction: column;
     gap: 3px;
     padding: 2px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    cursor: pointer;
+    font-family: inherit;
+    line-height: 1.8;
     color: #596574;
     text-decoration: none;
     font-size: 11px;
@@ -70,22 +77,9 @@ html.pz-app-standalone body { padding-top: env(safe-area-inset-top, 0px); }
 .pz-app-nav a[aria-current] .pz-app-nav-icon { background: #e6f4fd; }
 .pz-app-nav .pz-app-consult { color: #252850; font-weight: 700; }
 .pz-app-consult .pz-app-nav-icon { background: #252850; color: #fff; }
-.pz-app-nav :is(a, .pz-app-assistant-item):active, .pz-app-chat:active { transform: scale(.94); }
-.pz-app-dock .pz-app-chat {
-    box-sizing: border-box;
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: var(--pz-app-chat-size);
-    height: var(--pz-app-chat-size);
-    padding: 0;
-    border: 2px solid #fff;
-    border-radius: 50%;
-    background: var(--pz-app-chat);
-    color: #fff;
-    box-shadow: 0 5px 20px rgb(18 57 84 / .16);
-    cursor: pointer;
-}
+.pz-app-nav :is(a, .pz-app-assistant-item, .pz-app-chat--menu):active { transform: scale(.94); }
+.pz-app-chat--menu .pz-app-nav-icon { color: #0870ad; }
+.pz-app-assistant-slot { display: block; flex: 0 0 56px; width: 56px; height: 56px; pointer-events: none; }
 .pz-app-dock svg, .pz-app-install svg, .pz-app-manual svg { flex: none; width: 24px; height: 24px; }
 .pz-app-dock :is(a,button):focus-visible, .pz-app-install button:focus-visible, .pz-app-manual:focus-visible {
     outline: 3px solid #0870ad;
@@ -156,13 +150,13 @@ html.pz-app-nav-on .pz-app-install--floating { bottom: calc(var(--pz-app-floor) 
 .pz-app-test button { min-height: 44px; padding: 8px; cursor: pointer; }
 @keyframes pz-app-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .pz-app-dock, .pz-app-nav a, .pz-app-install[open] { animation: none; transition: none; } }
-@media (max-width: 350px) { .pz-app-dock { gap: 6px; left: 10px; right: 10px; } .pz-app-nav { padding-inline: 3px; } .pz-app-nav :is(a, .pz-app-assistant-item) { font-size: 10px; } .pz-app-nav-icon { width: 32px; } }
+@media (max-width: 350px) { .pz-app-dock { gap: 6px; } .pz-app-nav { padding-inline: 3px; } .pz-app-nav :is(a, .pz-app-assistant-item, .pz-app-chat--menu) { font-size: 10px; } .pz-app-nav-icon { width: 32px; } }
 html.pz-app-mobile.pz-app-nav-on #goftino_w.pz-app-native-chat {
     opacity: 0 !important;
     pointer-events: none !important;
 }
 
-.pz-app-nav :is(a, .pz-app-assistant-item) > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.pz-app-nav :is(a, .pz-app-assistant-item, .pz-app-chat--menu) > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 
 .pz-app-chat-status {
     position: absolute;

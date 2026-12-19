@@ -565,6 +565,70 @@
     color: inherit;
 }
 
+/* این دو بنر قدیمی هنوز از Ad Inserter می‌آیند؛ عرض داخلی‌شان نباید از قاب بیرون بزند. */
+.pezeshket-article__body .code-block > :is(.elementor-165503, .elementor-165513) > .e-con {
+    padding: 0 !important;
+}
+.pezeshket-article__body .code-block > :is(.elementor-165503, .elementor-165513) > .e-con > .e-con-inner {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.pezeshket-article__body .code-block > :is(.elementor-165503, .elementor-165513) .elementor-element-571b4b1 {
+    box-sizing: border-box;
+    display: grid !important;
+    grid-template-columns: minmax(0, 228px) minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 20px !important;
+}
+.pezeshket-article__body .code-block > :is(.elementor-165503, .elementor-165513) :is(.elementor-element-a1b73c6, .elementor-element-f192d7f) {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.pezeshket-article__body .code-block > :is(.elementor-165503, .elementor-165513) .elementor-widget-image {
+    max-width: 228px !important;
+    justify-self: center;
+}
+.pezeshket-article__body .code-block > :is(.elementor-165503, .elementor-165513) .elementor-widget-image img {
+    display: block;
+    width: 100% !important;
+    max-width: 228px !important;
+    height: auto !important;
+    margin-inline: auto;
+    object-fit: contain;
+}
+.pezeshket-article__body .code-block > :is(.elementor-165503, .elementor-165513) .hamkadeh-form :is(input, button) {
+    min-height: 48px;
+    font-family: inherit;
+}
+@media (max-width: 650px) {
+    .pezeshket-article__body .code-block > :is(.elementor-165503, .elementor-165513) .elementor-element-571b4b1 {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 16px !important;
+    }
+    .pezeshket-article__body .code-block > :is(.elementor-165503, .elementor-165513) .hamkadeh-form-fields {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .pezeshket-article__body .code-block > :is(.elementor-165503, .elementor-165513) .hamkadeh-form-fields :is(input, button) {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
 .pezeshket-article__banner--shop {
     display: grid;
     grid-template-columns: minmax(0, min(30%, 228px)) minmax(0, 1fr);
