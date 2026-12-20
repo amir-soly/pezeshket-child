@@ -523,6 +523,7 @@ html:has(.pezeshket-header__drawer[open]) {
     min-inline-size: 0;
     block-size: clamp(31px, 4vw, 60px);
     background-color: var(--banner-background);
+    background-image: linear-gradient(to right, var(--banner-left) 50%, var(--banner-right) 50%);
     scroll-snap-align: start;
 }
 
@@ -546,6 +547,7 @@ html:has(.pezeshket-header__drawer[open]) {
 @media (max-width: 767px) {
     .pezeshket-header__banner-slide {
         block-size: clamp(42px, 12.82vw, 56px);
+        background-image: linear-gradient(to right, var(--banner-mobile-left) 50%, var(--banner-mobile-right) 50%);
     }
 }
 

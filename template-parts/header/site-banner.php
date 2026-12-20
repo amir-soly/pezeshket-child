@@ -15,8 +15,14 @@ $config = pezeshket_slider_config( 'header' );
             <?php
             list( $src, $width, $height, $srcset ) = $slide['desktop'];
             $tag = $slide['url'] || $slide['mobile_url'] ? 'a' : 'div';
+            $colors = $slide['background_colors'];
+            $background_style = sprintf(
+                '--banner-background:%s;--banner-left:%s;--banner-right:%s;--banner-mobile-left:%s;--banner-mobile-right:%s',
+                $slide['background'], $colors['desktop']['left'], $colors['desktop']['right'],
+                $colors['mobile']['left'], $colors['mobile']['right']
+            );
             ?>
-            <<?php echo $tag; ?> class="pezeshket-header__banner-slide" style="--banner-background:<?php echo esc_attr( $slide['background'] ); ?>"
+            <<?php echo $tag; ?> class="pezeshket-header__banner-slide" style="<?php echo esc_attr( $background_style ); ?>"
                 <?php if ( 'a' === $tag ) : ?> href="<?php echo esc_url( $slide['url'] ?: $slide['mobile_url'] ); ?>"<?php endif; ?>
                 <?php if ( $slide['mobile_url'] ) : ?> data-pezeshket-mobile-href="<?php echo esc_url( $slide['mobile_url'] ); ?>"<?php endif; ?>>
                 <picture>

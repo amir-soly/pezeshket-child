@@ -1,5 +1,19 @@
 document.querySelectorAll('[data-slider-section]').forEach(section => {
     const rows = section.querySelector('[data-slider-rows]');
+    section.addEventListener('input', event => {
+        const row = event.target.closest('[data-slider-row]');
+        if (!row) return;
+        const text = row.querySelector('[data-slider-color-text]');
+        const picker = row.querySelector('[data-slider-color-picker]');
+        if (!text || !picker) return;
+        if (event.target === picker) text.value = picker.value;
+        if (event.target === text && /^#[0-9a-f]{6}$/i.test(text.value)) picker.value = text.value;
+    });
+    section.addEventListener('change', event => {
+        if (!event.target.matches('[data-slider-background-mode]')) return;
+        const sampled = event.target.closest('[data-slider-row]').querySelector('[data-slider-sampled-colors]');
+        if (sampled) sampled.hidden = event.target.value !== 'auto';
+    });
     function renumber() {
         [...rows.children].forEach((row, index) => {
             row.querySelector('[data-slider-number]').textContent = 'اسلاید ' + (index + 1).toLocaleString('fa');
@@ -33,6 +47,8 @@ document.querySelectorAll('[data-slider-section]').forEach(section => {
                 input.value = '0';
                 preview.hidden = true;
                 preview.removeAttribute('src');
+                const sampled = row.querySelector('[data-slider-sampled-colors]');
+                if (sampled) sampled.hidden = true;
                 return;
             }
             const picker = wp.media({title: 'انتخاب تصویر بنر', library: {type: 'image'}, multiple: false});
@@ -41,6 +57,8 @@ document.querySelectorAll('[data-slider-section]').forEach(section => {
                 input.value = image.id;
                 preview.src = image.sizes?.medium?.url || image.url;
                 preview.hidden = false;
+                const sampled = row.querySelector('[data-slider-sampled-colors]');
+                if (sampled) sampled.hidden = true;
             });
             picker.open();
         }
