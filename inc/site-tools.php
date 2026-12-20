@@ -46,7 +46,7 @@ function pezeshket_site_tools_page() {
             <div class="notice notice-error"><p>نسخه تازه کش ذخیره نشد. دوباره تلاش کنید.</p></div>
         <?php endif; ?>
         <h2>پاپ‌آپ لینک</h2>
-        <p>با اولین کلیک معمولی کاربر روی محتوای صفحه، لینک در تب یا پنجره جدید باز می‌شود. برای هر لینک، حداکثر یک بار در ساعت در هر مرورگر تلاش می‌شود. مرورگر ممکن است بازشدن پنجره را مسدود کند.</p>
+        <p>برای بازدیدکنندگان واردنشده، اسکریپت اصلی با اولین کلیک اجرا می‌شود. فقط آدرس لینک از این پنل خوانده می‌شود. این قابلیت برای کاربران واردشده اجرا نمی‌شود.</p>
         <form action="options.php" method="post">
             <?php settings_fields( 'pezeshket_link_popup' ); ?>
             <p><label>آدرس لینک <input type="url" name="pezeshket_link_popup[url]" class="regular-text" dir="ltr" placeholder="https://example.com/" value="<?php echo esc_attr( $popup['url'] ); ?>"></label></p>
@@ -95,14 +95,11 @@ add_filter( 'style_loader_src', 'pezeshket_version_theme_asset', 10, 2 );
 
 add_action( 'wp_enqueue_scripts', static function () {
     $popup = pezeshket_link_popup_settings();
-    if ( ! $popup['enabled'] || ! $popup['url'] || is_feed() || is_embed() || is_preview()
-        || pezeshket_is_elementor_preview()
-        || ( function_exists( 'is_checkout' ) && ( is_checkout() || is_cart() || is_account_page() ) ) ) {
+    if ( ! $popup['enabled'] || ! $popup['url'] || is_user_logged_in() ) {
         return;
     }
 
     $asset = 'assets/js/link-popup.js';
-    wp_enqueue_script( 'pezeshket-link-popup', get_theme_file_uri( $asset ), array(), wp_get_theme()->get( 'Version' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
-    $config = array( 'url' => $popup['url'], 'cookie' => 'pz_link_' . substr( md5( $popup['url'] ), 0, 12 ) );
-    wp_add_inline_script( 'pezeshket-link-popup', 'window.pezeshketLinkPopup = ' . wp_json_encode( $config, JSON_HEX_TAG ) . ';', 'before' );
+    wp_enqueue_script( 'pezeshket-link-popup', get_theme_file_uri( $asset ), array(), wp_get_theme()->get( 'Version' ), array( 'in_footer' => true ) );
+    wp_add_inline_script( 'pezeshket-link-popup', 'window.pezeshketPopupUrl = ' . wp_json_encode( $popup['url'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';', 'before' );
 } );
