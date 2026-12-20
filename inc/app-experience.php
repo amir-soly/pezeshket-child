@@ -16,7 +16,7 @@ function pezeshket_app_schema() {
             'excluded_paths' => array( 'مسیرهای استثنا، هر خط یک مسیر', 'textarea', "/checkout/\n/cart/\n/payment/\n/my-account/\n/wp-login.php" ),
         ) ),
         'integrations' => array( 'گفتینو', array(
-            'chat_enabled' => array( 'دکمه گفتینو در منوی موبایل', 'checkbox', true ),
+            'chat_enabled' => array( 'دکمه شناور گفتینو کنار منوی موبایل', 'checkbox', true ),
             'chat_color' => array( 'رنگ گفتینو', 'color', '#30acff' ),
             'chat_icon' => array( 'آیکون گفتینو', 'icon', 'chat' ),
             'chat_size' => array( 'قطر گفتینو', 'number', 56, 44, 60 ),
@@ -158,7 +158,7 @@ function pezeshket_app_assets() {
         'install' => (bool) $options['install_enabled'], 'mode' => 'compact',
         'installTrigger' => $options['install_trigger'], 'autoDelay' => $options['auto_delay'],
         'chat' => (bool) $options['chat_enabled'], 'ai' => true,
-        'integrationLayout' => 'chat-menu', 'floatSide' => $options['chat_side'],
+        'integrationLayout' => 'chat-floating', 'floatSide' => $options['chat_side'],
         'aiPlacement' => get_option( 'pza_settings', array() )['launcher_placement'] ?? $options['ai_placement'],
         'worker' => pezeshket_cache_url( add_query_arg( 'pezeshket_app', 'worker', home_url( '/' ) ) ), 'scope' => trailingslashit( home_url( '/' ) ),
         'pageType' => is_front_page() ? 'home' : ( is_singular( 'post' ) ? 'article' : ( is_category() ? 'category' : 'page' ) ),

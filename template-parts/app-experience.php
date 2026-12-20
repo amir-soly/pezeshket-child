@@ -18,14 +18,13 @@ $preview = isset( $_GET['pezeshket_app_preview'] ) && current_user_can( 'manage_
                 </a>
             <?php endforeach; ?>
             <button type="button" class="pz-app-assistant-item" data-pezeshket-assistant hidden aria-label="باز کردن دستیار پزشکت">
-                <span class="pz-app-nav-icon"><?php echo pezeshket_app_icon( 'heart' ); ?></span>
+                <span class="pz-app-nav-icon"><?php echo apply_filters( 'pezeshket_assistant_nav_icon', pezeshket_app_icon( 'heart' ) ); ?></span>
                 <span class="pz-app-item-label">دستیار</span>
             </button>
-            <button class="pz-app-chat pz-app-chat--menu" type="button" aria-label="گفتگو با پشتیبانی در گفتینو" title="پشتیبانی" <?php if ( ! $o['chat_enabled'] ) : ?>hidden<?php endif; ?>>
-                <span class="pz-app-nav-icon"><?php echo pezeshket_app_icon( 'headset' ); ?></span>
-                <span class="pz-app-item-label pz-app-chat-label">پشتیبانی</span>
-            </button>
         </nav>
+        <button class="pz-app-chat pz-app-chat--floating" type="button" aria-label="باز کردن گفتینو" title="گفتینو" <?php if ( ! $o['chat_enabled'] ) : ?>hidden<?php endif; ?>>
+            <span class="pz-app-nav-icon"><?php echo pezeshket_app_icon( 'chat' ); ?></span>
+        </button>
         <span class="pz-app-assistant-slot" aria-hidden="true" hidden></span>
         <p class="pz-app-chat-status" data-app-chat-status role="status" hidden></p>
     </div>
