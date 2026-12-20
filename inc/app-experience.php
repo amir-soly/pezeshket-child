@@ -129,7 +129,7 @@ function pezeshket_app_icon_url( $size = 192 ) {
     $id = (int) pezeshket_app_options()['icon_id'];
     $custom = get_option( 'pezeshket_app_experience', array() );
     $image = $id && isset( $custom['custom_icons'][ $size ] ) ? $custom['custom_icons'][ $size ] : false;
-    return $image ?: add_query_arg( 'ver', wp_get_theme()->get( 'Version' ), get_theme_file_uri( 'assets/app/icon-' . $size . '.png' ) );
+    return pezeshket_cache_url( $image ?: add_query_arg( 'ver', wp_get_theme()->get( 'Version' ), get_theme_file_uri( 'assets/app/icon-' . $size . '.png' ) ) );
 }
 
 function pezeshket_app_assets() {
@@ -160,7 +160,7 @@ function pezeshket_app_assets() {
         'chat' => (bool) $options['chat_enabled'], 'ai' => true,
         'integrationLayout' => 'chat-menu', 'floatSide' => $options['chat_side'],
         'aiPlacement' => get_option( 'pza_settings', array() )['launcher_placement'] ?? $options['ai_placement'],
-        'worker' => add_query_arg( 'pezeshket_app', 'worker', home_url( '/' ) ), 'scope' => trailingslashit( home_url( '/' ) ),
+        'worker' => pezeshket_cache_url( add_query_arg( 'pezeshket_app', 'worker', home_url( '/' ) ) ), 'scope' => trailingslashit( home_url( '/' ) ),
         'pageType' => is_front_page() ? 'home' : ( is_singular( 'post' ) ? 'article' : ( is_category() ? 'category' : 'page' ) ),
     );
     wp_add_inline_script( 'pezeshket-app-experience', 'window.pezeshketApp=' . wp_json_encode( $data ) . ';', 'before' );
@@ -176,7 +176,7 @@ function pezeshket_app_head() {
     if ( ! $o['pwa_enabled'] || is_feed() || is_embed() || pezeshket_is_elementor_preview() ) {
         return;
     }
-    echo '<link rel="manifest" href="' . esc_url( add_query_arg( array( 'pezeshket_app' => 'manifest', 'app_version' => wp_get_theme()->get( 'Version' ) ), home_url( '/' ) ) ) . '">';
+    echo '<link rel="manifest" href="' . esc_url( pezeshket_cache_url( add_query_arg( array( 'pezeshket_app' => 'manifest', 'app_version' => wp_get_theme()->get( 'Version' ) ), home_url( '/' ) ) ) ) . '">';
     echo '<meta name="theme-color" content="' . esc_attr( $o['theme_color'] ) . '">';
     echo '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="' . esc_attr( $o['short_name'] ) . '">';
     echo '<link rel="apple-touch-icon" href="' . esc_url( pezeshket_app_icon_url( 180 ) ) . '">';
