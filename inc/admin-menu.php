@@ -40,6 +40,9 @@ function pezeshket_theme_admin_dashboard() {
     if ( current_user_can( 'unfiltered_html' ) ) {
         $pages[] = array( 'کدهای اختصاصی', 'مدیریت اسکریپت‌ها، HTML و CSS اختصاصی.', 'admin.php?page=pezeshket-custom-snippets' );
     }
+    if ( function_exists( 'pz_push_admin_page' ) ) {
+        $pages[] = array( 'پوش نوتیفیکیشن', 'مدیریت اعلان‌های مقاله، کمپین و مشاوره.', 'admin.php?page=pezeshket-push' );
+    }
     $pages[] = array( 'ابزارها و کش', 'تنظیم پاپ‌آپ لینک و تازه‌سازی دستی کش قالب.', 'admin.php?page=pezeshket-site-tools' );
     ?>
     <div class="wrap" dir="rtl">

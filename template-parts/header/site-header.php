@@ -51,6 +51,7 @@ $has_search = $native_search || '' !== $args['search'];
             <a href="<?php echo esc_url( home_url( '/ثبت-نام-پزشکت/' ) ); ?>">ثبت‌نام پزشکان</a>
         </nav>
         <div class="pezeshket-header__actions">
+            <?php do_action( 'pezeshket_header_actions' ); ?>
             <?php if ( $has_search ) : ?>
                 <button type="button" class="pezeshket-header__icon" data-search-open aria-label="جستجو" aria-haspopup="dialog" aria-controls="pezeshket-header-search">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/></svg>
@@ -79,6 +80,7 @@ $has_search = $native_search || '' !== $args['search'];
                 <div class="pezeshket-header__drawer-search" data-mobile-search></div>
             <?php endif; ?>
             <a class="pezeshket-header__install" href="https://web.pezeshket.com/user/login/?custom=Site--Theader-login">نصب اپلیکیشن</a>
+            <?php do_action( 'pezeshket_mobile_drawer_actions' ); ?>
         </div>
     </dialog>
 

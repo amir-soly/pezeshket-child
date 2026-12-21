@@ -20,6 +20,8 @@ function pezeshket_app_endpoint() {
             'cache' => 'pezeshket-app-' . substr( hash( 'sha256', home_url( '/' ) . $version ), 0, 16 ),
             'prefix' => 'pezeshket-app-',
             'offline' => pezeshket_cache_url( add_query_arg( 'pezeshket_app', 'offline', home_url( '/' ) ) ),
+            'icon' => pezeshket_app_icon_url( 192 ),
+            'badge' => pezeshket_app_icon_url( 192 ),
             'assets' => array(
                 pezeshket_cache_url( get_theme_file_uri( 'assets/app/offline.css' ) ),
                 pezeshket_cache_url( get_theme_file_uri( 'assets/app/offline.js' ) ),

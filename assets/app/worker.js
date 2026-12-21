@@ -51,3 +51,32 @@ self.addEventListener('fetch', event => {
         }));
     }
 });
+
+self.addEventListener('push', event => {
+    if (!config.enabled) return;
+    let data = {};
+    try { data = event.data?.json() || {}; } catch { return; }
+    if (!data || typeof data.title !== 'string' || typeof data.url !== 'string') return;
+    const target = new URL(data.url, self.location.origin);
+    if (target.protocol !== 'https:' || ![self.location.hostname, 'web.pezeshket.com'].includes(target.hostname)) return;
+    event.waitUntil(self.registration.showNotification(data.title.slice(0, 100), {
+        body: String(data.body || '').slice(0, 200),
+        icon: config.icon,
+        badge: config.badge,
+        dir: 'rtl', lang: 'fa',
+        tag: String(data.tag || '').slice(0, 80),
+        data: {url: target.href}
+    }));
+});
+
+self.addEventListener('notificationclick', event => {
+    event.notification.close();
+    const url = event.notification.data?.url;
+    if (!url) return;
+    event.waitUntil((async () => {
+        const windows = await self.clients.matchAll({type: 'window', includeUncontrolled: true});
+        const existing = windows.find(client => client.url === url);
+        if (existing) return existing.focus();
+        return self.clients.openWindow(url);
+    })());
+});

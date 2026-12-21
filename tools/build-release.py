@@ -33,7 +33,7 @@ def build(output: Path) -> None:
         raise SystemExit('Output filename must match the theme version in style.css')
 
     files = set(subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0')) - {''}
-    files = {name for name in files if name != '.gitignore' and not name.startswith('docs/')}
+    files = {name for name in files if name != '.gitignore' and not name.startswith(('docs/', 'companion/'))}
     for name in FONT_NAMES:
         path = ROOT / 'assets' / 'fonts' / name
         if not path.is_file() or not path.read_bytes().startswith(b'wOF2'):
