@@ -35,6 +35,9 @@ function pezeshket_site_tools_page() {
     ?>
     <div class="wrap" dir="rtl">
         <h1>ابزارهای سایت پزشکت</h1>
+        <?php if ( current_user_can( 'unfiltered_html' ) ) : ?>
+            <p><a class="button" href="<?php echo esc_url( admin_url( 'themes.php?page=pezeshket-custom-snippets' ) ); ?>">مدیریت کدهای اختصاصی</a></p>
+        <?php endif; ?>
         <?php settings_errors( 'pezeshket_link_popup' ); ?>
         <?php if ( in_array( $cache_result, array( 'done', 'object_failed' ), true ) ) : ?>
             <div class="notice <?php echo 'done' === $cache_result ? 'notice-success' : 'notice-warning'; ?>"><p>

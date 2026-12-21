@@ -1,0 +1,16 @@
+.pezeshket-snippets-admin { max-width: 1180px; }
+.pezeshket-snippet-card { background: #fff; border: 1px solid #dfe7ef; border-radius: 12px; margin: 14px 0; overflow: hidden; }
+.pezeshket-snippet-card > summary { cursor: pointer; padding: 16px 18px; font-size: 15px; color: #172b4d; }
+.pezeshket-snippet-card > summary::marker { color: #269feb; }
+.pezeshket-snippet-card > summary span { color: #66788a; font-size: 13px; font-weight: normal; }
+.pezeshket-snippet-fields { border-top: 1px solid #edf1f5; padding: 18px; }
+.pezeshket-snippet-grid { display: grid; grid-template-columns: minmax(210px, 2fr) minmax(160px, 1fr) minmax(190px, 1fr) auto; gap: 16px; align-items: end; margin-bottom: 18px; }
+.pezeshket-snippet-grid label { display: grid; gap: 6px; font-weight: 600; }
+.pezeshket-snippet-grid input[type="text"], .pezeshket-snippet-grid select { width: 100%; }
+.pezeshket-snippet-grid .pezeshket-snippet-enable { display: flex; align-items: center; gap: 6px; padding-bottom: 7px; }
+.pezeshket-snippet-code-label { display: block; font-weight: 600; margin-bottom: 8px; }
+.pezeshket-snippet-fields textarea { min-height: 220px; direction: ltr; text-align: left; font-family: Consolas, Monaco, monospace; }
+.pezeshket-snippet-fields .CodeMirror { border: 1px solid #8c8f94; min-height: 250px; height: auto; direction: ltr; text-align: left; }
+.pezeshket-snippet-actions { display: flex; gap: 10px; align-items: center; margin-top: 18px; }
+@media (max-width: 900px) { .pezeshket-snippet-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .pezeshket-snippet-grid { grid-template-columns: 1fr; } }
