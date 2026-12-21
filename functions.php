@@ -15,3 +15,4 @@ require_once __DIR__ . '/inc/slider-settings.php';
 require_once __DIR__ . '/inc/footer.php';
 require_once __DIR__ . '/inc/consultation-popup.php';
 require_once __DIR__ . '/inc/app-experience.php';
+require_once __DIR__ . '/inc/admin-menu.php';

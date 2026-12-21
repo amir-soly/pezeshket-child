@@ -238,12 +238,8 @@ add_action( 'admin_init', static function () {
     register_setting( 'pezeshket_sliders', 'pezeshket_sliders', array( 'sanitize_callback' => 'pezeshket_slider_sanitize' ) );
 } );
 
-add_action( 'admin_menu', static function () {
-    add_theme_page( 'اسلایدرهای پزشکت', 'اسلایدرهای پزشکت', 'manage_options', 'pezeshket-sliders', 'pezeshket_slider_admin' );
-} );
-
 add_action( 'admin_enqueue_scripts', static function ( $hook ) {
-    if ( 'appearance_page_pezeshket-sliders' !== $hook ) {
+    if ( ( $GLOBALS['pezeshket_admin_page_hooks']['sliders'] ?? null ) !== $hook ) {
         return;
     }
     wp_enqueue_media();

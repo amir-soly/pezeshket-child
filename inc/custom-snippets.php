@@ -55,15 +55,8 @@ add_action( 'admin_init', static function () {
     ) );
 } );
 
-add_action( 'admin_menu', static function () {
-    if ( ! current_user_can( 'manage_options' ) || ! current_user_can( 'unfiltered_html' ) ) {
-        return;
-    }
-    add_theme_page( 'کدهای اختصاصی پزشکت', 'کدهای اختصاصی پزشکت', 'manage_options', 'pezeshket-custom-snippets', 'pezeshket_custom_snippets_page' );
-} );
-
 add_action( 'admin_enqueue_scripts', static function ( $hook ) {
-    if ( 'appearance_page_pezeshket-custom-snippets' !== $hook ) {
+    if ( ( $GLOBALS['pezeshket_admin_page_hooks']['snippets'] ?? null ) !== $hook ) {
         return;
     }
     $editor = wp_enqueue_code_editor( array( 'type' => 'text/html' ) );

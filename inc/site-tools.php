@@ -21,10 +21,6 @@ add_action( 'admin_init', static function () {
     register_setting( 'pezeshket_link_popup', 'pezeshket_link_popup', array( 'sanitize_callback' => 'pezeshket_sanitize_link_popup' ) );
 } );
 
-add_action( 'admin_menu', static function () {
-    add_theme_page( 'ابزارهای سایت پزشکت', 'ابزارهای سایت پزشکت', 'manage_options', 'pezeshket-site-tools', 'pezeshket_site_tools_page' );
-} );
-
 function pezeshket_site_tools_page() {
     if ( ! current_user_can( 'manage_options' ) ) {
         return;
@@ -36,7 +32,7 @@ function pezeshket_site_tools_page() {
     <div class="wrap" dir="rtl">
         <h1>ابزارهای سایت پزشکت</h1>
         <?php if ( current_user_can( 'unfiltered_html' ) ) : ?>
-            <p><a class="button" href="<?php echo esc_url( admin_url( 'themes.php?page=pezeshket-custom-snippets' ) ); ?>">مدیریت کدهای اختصاصی</a></p>
+            <p><a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=pezeshket-custom-snippets' ) ); ?>">مدیریت کدهای اختصاصی</a></p>
         <?php endif; ?>
         <?php settings_errors( 'pezeshket_link_popup' ); ?>
         <?php if ( in_array( $cache_result, array( 'done', 'object_failed' ), true ) ) : ?>
@@ -78,7 +74,7 @@ add_action( 'admin_post_pezeshket_refresh_cache', static function () {
     if ( 'done' === $result && ! is_multisite() && wp_using_ext_object_cache() && ! wp_cache_flush() ) {
         $result = 'object_failed';
     }
-    wp_safe_redirect( add_query_arg( array( 'page' => 'pezeshket-site-tools', 'pezeshket_cache' => $result ), admin_url( 'themes.php' ) ) );
+    wp_safe_redirect( add_query_arg( array( 'page' => 'pezeshket-site-tools', 'pezeshket_cache' => $result ), admin_url( 'admin.php' ) ) );
     exit;
 } );
 

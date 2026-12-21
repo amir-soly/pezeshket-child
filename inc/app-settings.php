@@ -89,9 +89,6 @@ function pezeshket_app_sanitize( $input ) {
 add_action( 'admin_init', static function () {
     register_setting( 'pezeshket_app', 'pezeshket_app_experience', array( 'type' => 'array', 'sanitize_callback' => 'pezeshket_app_sanitize' ) );
 } );
-add_action( 'admin_menu', static function () {
-    add_theme_page( 'تجربه اپلیکیشن پزشکت', 'تجربه اپلیکیشن پزشکت', 'manage_options', 'pezeshket-app', 'pezeshket_app_admin' );
-} );
 function pezeshket_app_admin() {
     if ( ! current_user_can( 'manage_options' ) ) {
         return;
@@ -164,7 +161,7 @@ function pezeshket_app_admin() {
     <?php
 }
 add_action( 'admin_enqueue_scripts', static function ( $hook ) {
-    if ( 'appearance_page_pezeshket-app' === $hook ) {
+    if ( ( $GLOBALS['pezeshket_admin_page_hooks']['app'] ?? null ) === $hook ) {
         wp_enqueue_script( 'pezeshket-app-admin', get_theme_file_uri( 'assets/app/admin.js' ), array(), (string) filemtime( get_theme_file_path( 'assets/app/admin.js' ) ), true );
     }
 } );
