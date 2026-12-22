@@ -59,9 +59,17 @@ self.addEventListener('push', event => {
     if (!data || typeof data.title !== 'string' || typeof data.url !== 'string') return;
     const target = new URL(data.url, self.location.origin);
     if (target.protocol !== 'https:' || ![self.location.hostname, 'web.pezeshket.com'].includes(target.hostname)) return;
+    const artwork = value => {
+        if (typeof value !== 'string' || !value) return '';
+        try {
+            const url = new URL(value);
+            return url.protocol === 'https:' && !url.username && !url.password ? url.href : '';
+        } catch { return ''; }
+    };
     event.waitUntil(self.registration.showNotification(data.title.slice(0, 100), {
         body: String(data.body || '').slice(0, 200),
-        icon: config.icon,
+        icon: artwork(data.icon) || config.icon,
+        ...(artwork(data.image) ? {image: artwork(data.image)} : {}),
         badge: config.badge,
         dir: 'rtl', lang: 'fa',
         tag: String(data.tag || '').slice(0, 80),

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: اعلان‌های پزشکت
  * Description: پوش نوتیفیکیشن وب برای مقالات، کمپین‌ها و پیام‌های مشاوره.
- * Version: 0.1.0
+ * Version: 0.2.0
  * Requires PHP: 8.2
  * Author: امیررضا سلیمانی
  * Text Domain: pezeshket-push
@@ -16,6 +16,7 @@ use Minishlink\WebPush\WebPush;
 
 define( 'PZ_PUSH_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PZ_PUSH_URL', plugin_dir_url( __FILE__ ) );
+define( 'PZ_PUSH_VERSION', '0.2.0' );
 require_once PZ_PUSH_DIR . 'vendor/autoload.php';
 
 function pz_push_table( $name ) {
@@ -47,9 +48,12 @@ function pz_push_activate() {
         id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
         kind varchar(20) NOT NULL,
         target_subscription bigint(20) unsigned NOT NULL DEFAULT 0,
+        target_user_id bigint(20) unsigned NOT NULL DEFAULT 0,
         title varchar(120) NOT NULL,
         body varchar(255) NOT NULL,
         url text NOT NULL,
+        icon_id bigint(20) unsigned NOT NULL DEFAULT 0,
+        image_id bigint(20) unsigned NOT NULL DEFAULT 0,
         status varchar(20) NOT NULL DEFAULT 'pending',
         cursor_id bigint(20) unsigned NOT NULL DEFAULT 0,
         sent int(11) unsigned NOT NULL DEFAULT 0,
@@ -63,8 +67,14 @@ function pz_push_activate() {
         add_option( 'pz_push_vapid_public', $keys['publicKey'], '', false );
         add_option( 'pz_push_vapid_private', $keys['privateKey'], '', false );
     }
+    update_option( 'pz_push_schema_version', PZ_PUSH_VERSION, false );
 }
 register_activation_hook( __FILE__, 'pz_push_activate' );
+add_action( 'init', static function () {
+    if ( get_option( 'pz_push_schema_version' ) !== PZ_PUSH_VERSION ) {
+        pz_push_activate();
+    }
+}, 5 );
 
 function pz_push_target_url( $url ) {
     $url = esc_url_raw( $url, array( 'https' ) );
@@ -163,9 +173,9 @@ add_action( 'wp_logout', static function ( $user_id ) {
     }
 } );
 
-function pz_push_enqueue( $kind, $title, $body, $url, $recipient_id = 0 ) {
+function pz_push_enqueue( $kind, $title, $body, $url, $recipient_id = 0, $icon_id = 0, $image_id = 0, $recipient_user_id = 0 ) {
     global $wpdb;
-    if ( ! in_array( $kind, array( 'article', 'promo', 'consultation' ), true ) || ( 'consultation' === $kind && ! $recipient_id ) ) {
+    if ( ! in_array( $kind, array( 'article', 'promo', 'consultation', 'custom' ), true ) || ( 'consultation' === $kind && ! $recipient_id && ! $recipient_user_id ) ) {
         return false;
     }
     $url = pz_push_target_url( $url );
@@ -177,10 +187,13 @@ function pz_push_enqueue( $kind, $title, $body, $url, $recipient_id = 0 ) {
         $body = 'برای دیدن پیام، وارد حساب پزشکت شوید.';
     }
     $result = $wpdb->insert( pz_push_table( 'campaigns' ), array(
-        'kind' => $kind, 'target_subscription' => absint( $recipient_id ),
+        'kind' => $kind, 'target_subscription' => absint( $recipient_id ), 'target_user_id' => absint( $recipient_user_id ),
         'title' => mb_substr( sanitize_text_field( $title ), 0, 100 ),
         'body' => mb_substr( sanitize_text_field( $body ), 0, 200 ),
-        'url' => $url, 'status' => 'pending', 'cursor_id' => 0, 'sent' => 0, 'failed' => 0,
+        'url' => $url,
+        'icon_id' => $icon_id && wp_attachment_is_image( $icon_id ) ? absint( $icon_id ) : 0,
+        'image_id' => $image_id && wp_attachment_is_image( $image_id ) ? absint( $image_id ) : 0,
+        'status' => 'pending', 'cursor_id' => 0, 'sent' => 0, 'failed' => 0,
         'created_at' => current_time( 'mysql', true ),
     ) );
     if ( $result ) {
@@ -219,16 +232,24 @@ function pz_push_process_queue() {
         if ( ! $campaign ) {
             return;
         }
-        $query = 'SELECT * FROM ' . pz_push_table( 'subscriptions' ) . ' WHERE id > %d AND topics LIKE %s';
-        $params = array( $campaign->cursor_id, '%,' . $wpdb->esc_like( $campaign->kind ) . ',%' );
-        if ( 'consultation' === $campaign->kind ) {
+        $query = 'SELECT * FROM ' . pz_push_table( 'subscriptions' ) . ' WHERE id > %d';
+        $params = array( $campaign->cursor_id );
+        if ( ! $campaign->target_subscription && ! $campaign->target_user_id && 'custom' !== $campaign->kind ) {
+            $query .= ' AND topics LIKE %s';
+            $params[] = '%,' . $wpdb->esc_like( $campaign->kind ) . ',%';
+        }
+        if ( $campaign->target_subscription ) {
             $query .= ' AND id = %d';
             $params[] = $campaign->target_subscription;
+        } elseif ( $campaign->target_user_id ) {
+            $query .= ' AND user_id = %d';
+            $params[] = $campaign->target_user_id;
         }
         $query .= ' ORDER BY id ASC LIMIT 20';
         $rows = $wpdb->get_results( $wpdb->prepare( $query, $params ) );
         if ( ! $rows ) {
             $wpdb->update( pz_push_table( 'campaigns' ), array( 'status' => 'done' ), array( 'id' => $campaign->id ), array( '%s' ), array( '%d' ) );
+            pz_push_schedule();
             return;
         }
         $webpush = new WebPush( array( 'VAPID' => array(
@@ -237,8 +258,12 @@ function pz_push_process_queue() {
             'privateKey' => get_option( 'pz_push_vapid_private' ),
         ) ), array( 'TTL' => 86400, 'urgency' => 'normal', 'batchSize' => 20 ), 8 );
         $by_endpoint = array();
+        $icon = $campaign->icon_id ? wp_get_attachment_image_url( $campaign->icon_id, 'full' ) : '';
+        $image = $campaign->image_id ? wp_get_attachment_image_url( $campaign->image_id, 'full' ) : '';
         $payload = wp_json_encode( array( 'title' => $campaign->title, 'body' => $campaign->body,
-            'url' => $campaign->url, 'tag' => 'pz-' . $campaign->id ) );
+            'url' => $campaign->url, 'tag' => 'pz-' . $campaign->id,
+            'icon' => $icon && 'https' === wp_parse_url( $icon, PHP_URL_SCHEME ) ? $icon : '',
+            'image' => $image && 'https' === wp_parse_url( $image, PHP_URL_SCHEME ) ? $image : '' ) );
         foreach ( $rows as $row ) {
             $by_endpoint[ $row->endpoint ] = $row;
             $webpush->queueNotification( Subscription::create( array(

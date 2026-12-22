@@ -17,3 +17,20 @@
 .pz-push-actions button[hidden]{display:none}
 .pz-push-status:empty{display:none}
 .pz-push-code{padding:10px;border-radius:10px;background:#f4f8fb;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+.pz-push-invite{position:fixed;z-index:99995;inset:auto 18px 22px auto;box-sizing:border-box;width:min(350px,calc(100vw - 28px));padding:20px;border:1px solid #dceaf4;border-radius:18px;background:#fff;box-shadow:0 10px 32px rgb(18 57 84 / .17);font-family:var(--pezeshket-font-family,PezeshketIRANSans,Tahoma,sans-serif);color:#173d58;text-align:right;animation:pz-push-enter .35s ease-out}
+.pz-push-invite[hidden]{display:none}
+.pz-push-invite-icon{display:grid;place-items:center;width:38px;height:38px;margin-bottom:8px;border-radius:12px;background:#e9f6ff;font-size:20px}
+.pz-push-invite strong{display:block;margin-inline-end:20px;font-size:15px;line-height:1.8}
+.pz-push-invite p{margin:6px 0 12px;color:#4e5969;font-size:12px;line-height:1.9}
+.pz-push-invite-close{position:absolute;inset:10px auto auto 10px;width:30px;height:30px;border:0;border-radius:9px;background:#f4f8fb;color:#173d58;font-size:20px;cursor:pointer}
+.pz-push-invite-actions{display:flex;gap:8px}
+.pz-push-invite-actions button{min-height:40px;padding:7px 12px;border:0;border-radius:10px;background:#30acff;color:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.pz-push-invite-actions button+button{background:#edf5fa;color:#173d58}
+.pz-push-invite-actions button:disabled{opacity:.55;cursor:wait}
+.pz-push-invite-settings{display:block;margin-top:10px;padding:4px 0;border:0;background:none;color:#0870ad;font:inherit;font-size:11px;cursor:pointer}
+.pz-push-invite-status:empty{display:none}
+.pz-push-invite-status:not(:empty){margin-bottom:0}
+.pz-push-invite button:focus-visible{outline:2px solid #0870ad;outline-offset:2px}
+@keyframes pz-push-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:767px){.pz-push-invite{inset:auto 14px calc(88px + env(safe-area-inset-bottom)) 14px;width:auto;max-width:390px;margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){.pz-push-invite{animation:none}}
