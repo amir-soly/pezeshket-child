@@ -80,7 +80,7 @@
             // The browser permission prompt must follow this explicit user click.
             const permission = await Notification.requestPermission();
             if (permission !== 'granted') {
-                store.set('pzPushDecision', JSON.stringify({value:permission, at:Date.now()}));
+                store.set('pzPushDecision', JSON.stringify({value:permission === 'denied' ? 'denied' : 'later', at:Date.now()}));
                 return tell('اجازهٔ اعلان صادر نشد. در تنظیمات مرورگر می‌توانید آن را تغییر دهید.');
             }
             const reg = await registration();
@@ -130,6 +130,7 @@
         try {
             const decision = JSON.parse(store.get('pzPushDecision') || 'null');
             if (decision?.value === 'later' && Date.now() - decision.at < 14 * 86400000) return;
+            if (decision?.value === 'denied') return;
             if (await (await registration()).pushManager.getSubscription()) return;
             if (decision?.value === 'accepted') store.remove('pzPushDecision');
             if (!modal.open) invite.hidden = false;
