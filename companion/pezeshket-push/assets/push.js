@@ -13,6 +13,7 @@
     const coach = document.querySelector('[data-pz-permission-coach]');
     const supported = window.isSecureContext && 'Notification' in window && 'PushManager' in window && 'serviceWorker' in navigator;
     const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const mobile = matchMedia('(max-width: 767px)').matches;
     const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
     const visitStore = {
         get: name => { try { return sessionStorage.getItem(name); } catch { return null; } },
@@ -87,8 +88,8 @@
         if (ios && !installed) { tell('در آیفون، ابتدا پزشکت را به صفحهٔ اصلی اضافه کنید و سپس از وب‌اپ درخواست اعلان دهید.'); return; }
         if (!supported) { tell('این مرورگر از اعلان‌های وب پشتیبانی نمی‌کند.'); return; }
         invite.classList.add('is-requesting');
-        coach.hidden = Notification.permission !== 'default';
-        tell('در پنجرهٔ مرورگر، گزینهٔ «Allow» یا «اجازه دادن» را بزنید.');
+        coach.hidden = mobile || Notification.permission !== 'default';
+        tell(mobile ? 'در پیام اجازهٔ اعلان که مرورگر روی صفحه باز می‌کند، «اجازه دادن» را بزنید.' : 'در پنجرهٔ مرورگر، گزینهٔ «Allow» یا «اجازه دادن» را بزنید.');
         const success = await activate(['article', 'promo'], event.currentTarget);
         coach.hidden = true;
         invite.classList.remove('is-requesting');

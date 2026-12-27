@@ -6,10 +6,10 @@ const script = fs.readFileSync(path.join(__dirname, '../assets/push.js'), 'utf8'
 const css = fs.readFileSync(path.join(__dirname, '../assets/push.css'), 'utf8');
 const svg = fs.readFileSync(path.join(__dirname, '../assets/permission-guide.svg'));
 const assert = (value, message) => { if (!value) throw Error(message); };
-function html(repeat, installed) { return `<!doctype html><html><head><style>${css}</style></head><body>
+function html(repeat, installed) { return `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body>
 <button data-pz-push-open hidden>تنظیمات</button>
-<aside data-pz-push-invite hidden><button data-pz-push-later>×</button><button data-pz-push-accept>دریافت</button><button data-pz-push-later>بعداً</button><p data-pz-push-invite-status></p></aside>
-<div data-pz-permission-coach hidden></div>
+<aside class="pz-push-invite" data-pz-push-invite hidden><button data-pz-push-later>×</button><strong>خبرهای سلامت</strong><p>مقاله‌های تازه را دریافت کنید.</p><div class="pz-push-invite-actions"><button data-pz-push-accept>دریافت</button><button data-pz-push-later>بعداً</button></div><p class="pz-push-invite-status" data-pz-push-invite-status></p></aside>
+<div class="pz-push-permission-coach" data-pz-permission-coach hidden></div>
 <dialog id="pz-push-dialog"><p class="pz-push-status"></p><input type="checkbox" value="article" checked><input type="checkbox" value="promo"><input type="checkbox" value="consultation"><p data-pz-push-code hidden></p><button data-pz-push-save>فعال</button><button data-pz-push-off hidden>خاموش</button></dialog>
 <script>
 ${installed ? "window.matchMedia=()=>({matches:true});" : ''}
@@ -53,6 +53,15 @@ window.fetch=async(url,options)=>{calls.push({method:options.method,body:JSON.pa
   await first.locator('[data-pz-push-invite]').waitFor({state:'visible'});await first.locator('[data-pz-push-later]').last().click();
   await first.reload();await first.waitForTimeout(100);assert(await first.locator('[data-pz-push-invite]').isHidden(),'visit choice repeated within same visit');
   const second=await visitContext.newPage();await second.goto(base+'/?repeat=visit');await second.locator('[data-pz-push-invite]').waitFor({state:'visible'});
+  const mobileContext=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+  const mobile=await mobileContext.newPage();await mobile.goto(base);await mobile.locator('[data-pz-push-invite]').waitFor({state:'visible'});
+  await mobile.evaluate(()=>{Notification.requestPermission=()=>new Promise(resolve=>{window.finishPermission=resolve})});
+  await mobile.locator('[data-pz-push-accept]').click();
+  assert(await mobile.locator('[data-pz-permission-coach]').isHidden(),'desktop halo shown on mobile');
+  const mobileBox=await mobile.locator('[data-pz-push-invite]').boundingBox();
+  assert(mobileBox.y>500,'mobile instruction is not clear of the browser prompt: '+JSON.stringify(mobileBox));
+  assert((await mobile.locator('[data-pz-push-invite-status]').textContent()).includes('مرورگر'),'mobile browser instruction missing');
+  await mobile.evaluate(()=>window.finishPermission('granted'));await mobile.waitForFunction(()=>calls.length===1);
   const deniedContext=await browser.newContext();const denied=await deniedContext.newPage();await denied.goto(base);
   await denied.locator('[data-pz-push-invite]').waitFor({state:'visible'});await denied.evaluate(()=>window.requestResult='denied');await denied.locator('[data-pz-push-accept]').click();
   const deniedState=await denied.evaluate(()=>({calls:calls.length,decision:JSON.parse(localStorage.getItem('pzPushDecision')).value}));
