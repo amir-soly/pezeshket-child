@@ -38,7 +38,6 @@ window.fetch=async(url,options)=>{calls.push({method:options.method,body:JSON.pa
   await page.locator('[data-pz-push-accept]').click();
   assert(await page.locator('#pz-push-wizard').isVisible(),'wizard did not open');
   assert(await page.evaluate(()=>permissionCalls)===0,'permission requested before guide');
-  await page.locator('[data-pz-wizard-next]').click();
   assert(await page.locator('[data-pz-permission-coach]').isVisible(),'live visual guide missing');
   assert(await page.locator('[data-pz-permission-coach] img').evaluate(el=>el.complete&&el.naturalWidth>0),'guide image missing');
   await page.locator('[data-pz-wizard-permit]').click();await page.waitForFunction(()=>calls.length===1);
@@ -60,7 +59,7 @@ window.fetch=async(url,options)=>{calls.push({method:options.method,body:JSON.pa
   await first.reload();await first.waitForTimeout(100);assert(await first.locator('[data-pz-push-invite]').isHidden(),'visit choice repeated within same visit');
   const second=await visitContext.newPage();await second.goto(base+'/?repeat=visit');await second.locator('[data-pz-push-invite]').waitFor({state:'visible'});
   const deniedContext=await browser.newContext();const denied=await deniedContext.newPage();await denied.goto(base);
-  await denied.locator('[data-pz-push-invite]').waitFor({state:'visible'});await denied.locator('[data-pz-push-accept]').click();await denied.locator('[data-pz-wizard-next]').click();
+  await denied.locator('[data-pz-push-invite]').waitFor({state:'visible'});await denied.locator('[data-pz-push-accept]').click();
   await denied.evaluate(()=>window.requestResult='denied');await denied.locator('[data-pz-wizard-permit]').click();
   const deniedState=await denied.evaluate(()=>({calls:calls.length,decision:JSON.parse(localStorage.getItem('pzPushDecision')).value}));
   assert(deniedState.calls===0&&deniedState.decision==='denied','denied permission subscribed');

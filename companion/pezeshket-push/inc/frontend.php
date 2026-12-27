@@ -58,16 +58,10 @@ add_action( 'wp_footer', static function () {
     </aside>
     <dialog id="pz-push-wizard" class="pz-push-dialog pz-push-wizard" dir="rtl" aria-labelledby="pz-push-wizard-title">
         <button type="button" class="pz-push-close" data-pz-wizard-close aria-label="بستن راهنما">×</button>
-        <div class="pz-push-wizard-progress" aria-label="مراحل فعال‌سازی"><span data-pz-progress="1"></span><span data-pz-progress="2"></span><span data-pz-progress="3"></span></div>
-        <section data-pz-wizard-step="1">
-            <div class="pz-push-mark" aria-hidden="true">🔔</div>
-            <h2 id="pz-push-wizard-title">اعلان‌های پزشکت را دریافت کنید</h2>
-            <p>پس از تأیید شما، مقاله‌های جدید و پیشنهادهای پزشکت در بخش اعلان‌های موبایل یا رایانه نمایش داده می‌شوند. هر زمان بخواهید می‌توانید آن‌ها را از تنظیمات مرورگر خاموش کنید.</p>
-            <button type="button" class="pz-push-primary" data-pz-wizard-next>ادامه و دیدن راهنمای اجازه</button>
-        </section>
+        <div class="pz-push-wizard-progress" aria-label="مراحل فعال‌سازی"><span data-pz-progress="2"></span><span data-pz-progress="3"></span></div>
         <section data-pz-wizard-step="2" hidden>
             <div class="pz-push-mark" aria-hidden="true">✓</div>
-            <h2>اجازهٔ مرورگر</h2>
+            <h2 id="pz-push-wizard-title">اجازهٔ مرورگر</h2>
             <p>در مرحلهٔ بعد مرورگر شما پنجرهٔ درخواست اعلان را باز می‌کند. برای فعال‌سازی، گزینهٔ «اجازه دادن» یا «Allow» را در همان پنجره بزنید.</p>
             <p class="pz-push-wizard-hint" data-pz-wizard-hint>این اجازه مربوط به اعلان‌های مرورگر است؛ نیازی به دسترسی حساب گوگل نداریم.</p>
             <button type="button" class="pz-push-primary" data-pz-wizard-permit>نمایش درخواست اجازه</button>

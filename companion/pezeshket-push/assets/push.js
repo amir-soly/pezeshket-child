@@ -93,13 +93,7 @@
         wizard.querySelectorAll('[data-pz-progress]').forEach(dot => { dot.classList.toggle('is-active', Number(dot.dataset.pzProgress) <= number); });
         coach.hidden = number !== 2 || !supported || Notification.permission !== 'default';
     };
-    invite.querySelector('[data-pz-push-accept]').addEventListener('click', () => {
-        invite.hidden = true;
-        tell('');
-        showStep(1);
-        wizard.showModal();
-    });
-    wizard.querySelector('[data-pz-wizard-next]').addEventListener('click', () => {
+    const openPermissionStep = () => {
         showStep(2);
         if (ios && !installed) {
             wizardHint.textContent = 'در آیفون، ابتدا از منوی Safari گزینهٔ «افزودن به صفحهٔ اصلی» را بزنید، سپس وب‌اپ پزشکت را باز کنید و این راهنما را ادامه دهید.';
@@ -116,6 +110,12 @@
             coachTitle.textContent = 'اینجا «اجازه دادن» را بزنید';
             coachDetail.textContent = 'فلش به محل معمول پنجرهٔ مرورگر اشاره می‌کند.';
         }
+    };
+    invite.querySelector('[data-pz-push-accept]').addEventListener('click', () => {
+        invite.hidden = true;
+        tell('');
+        openPermissionStep();
+        wizard.showModal();
     });
     if (navigator.permissions?.query) {
         navigator.permissions.query({name:'notifications'}).then(permission => {
