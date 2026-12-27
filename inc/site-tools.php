@@ -45,7 +45,7 @@ function pezeshket_site_tools_page() {
             <div class="notice notice-error"><p>نسخه تازه کش ذخیره نشد. دوباره تلاش کنید.</p></div>
         <?php endif; ?>
         <h2>پاپ‌آپ لینک</h2>
-        <p>برای بازدیدکنندگان واردنشده، اسکریپت اصلی با اولین کلیک اجرا می‌شود. فقط آدرس لینک از این پنل خوانده می‌شود. این قابلیت برای کاربران واردشده اجرا نمی‌شود.</p>
+        <p>برای بازدیدکنندگان واردنشده، لینک با نخستین کلیک باز می‌شود و تا ۲۴ ساعت بعد در همان مرورگر دوباره تلاش نمی‌شود. فقط آدرس لینک از این پنل خوانده می‌شود. این قابلیت برای کاربران واردشده اجرا نمی‌شود.</p>
         <form action="options.php" method="post">
             <?php settings_fields( 'pezeshket_link_popup' ); ?>
             <p><label>آدرس لینک <input type="url" name="pezeshket_link_popup[url]" class="regular-text" dir="ltr" placeholder="https://example.com/" value="<?php echo esc_attr( $popup['url'] ); ?>"></label></p>

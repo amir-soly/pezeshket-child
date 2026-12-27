@@ -33,7 +33,7 @@ Page_Loaded = true
 function createCookie(name, value, days) {
 if (days) {
 var date = new Date();
-date.setTime(date.getTime()+(1*60*60*1000));
+date.setTime(date.getTime()+(days*24*60*60*1000));
 var expires = "; expires=" + date.toGMTString()
 } else var expires = "";
 document.cookie = name + "=" + value + expires + "; path=/";
@@ -78,12 +78,11 @@ pxTop = (screen.height / 2) - (PopHeight / 2) - 50;
 if (pxLeft < 0) pxLeft = 0;
 if (pxTop < 0) pxTop = 0
 }
+Page_Popped = true;
+IncrementCount();
 pLoaded = open(vc_url, '', 'toolbar=1,scrollbars=1,location=1,statusbar=1,men ubar=1,resizable=1,top=' + pxTop + ',left=' + pxLeft + ',width=' + PopWidth + ',height=' + PopHeight);
 if (pLoaded) {
-Page_Popped = true;
-IncrementCount()
 } else {
-Page_Popped = true;
 if (Page_Loaded) initAdLayer();
 else XBrowserAddHandlerPops(window, "load", "initAdLayer")
 }
