@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 104" role="img" aria-labelledby="title">
+  <title id="title">نمونه پنجره اجازه اعلان مرورگر</title>
+  <rect x="1" y="1" width="214" height="102" rx="14" fill="#fff" stroke="#dceaf4" stroke-width="2"/>
+  <rect x="1" y="1" width="214" height="23" rx="13" fill="#edf5fa"/>
+  <path d="M1 16h214v8H1z" fill="#edf5fa"/>
+  <circle cx="15" cy="12" r="3" fill="#ff8b8b"/><circle cx="26" cy="12" r="3" fill="#ffd580"/><circle cx="37" cy="12" r="3" fill="#76cba3"/>
+  <rect x="50" y="6" width="154" height="12" rx="6" fill="#fff"/>
+  <circle cx="63" cy="12" r="3" fill="none" stroke="#64839a" stroke-width="1.5"/>
+  <path d="M67 15l3 3" fill="none" stroke="#64839a" stroke-width="1.5"/>
+  <path d="M42 44c0-6 4-10 10-10s10 4 10 10v7l3 4H39l3-4v-7zm7 14h6" fill="none" stroke="#0870ad" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="77" y="37" width="113" height="6" rx="3" fill="#47708e"/>
+  <rect x="77" y="49" width="89" height="5" rx="2.5" fill="#a7bdcc"/>
+  <rect x="31" y="70" width="74" height="24" rx="7" fill="#eef4f8"/>
+  <rect x="111" y="70" width="74" height="24" rx="7" fill="#30acff"/>
+  <path d="m139 82 5 5 9-11" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M121 83h10" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+</svg>

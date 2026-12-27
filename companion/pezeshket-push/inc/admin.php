@@ -67,11 +67,16 @@ function pz_push_admin_page() {
         <p><?php if ( $page > 1 ) : ?><a class="button" href="<?php echo esc_url( add_query_arg( array( 'page' => 'pezeshket-push', 'sub_page' => $page - 1 ), admin_url( 'admin.php' ) ) ); ?>">صفحهٔ قبل</a><?php endif; ?>
         <?php if ( count( $subscribers ) === 30 ) : ?><a class="button" href="<?php echo esc_url( add_query_arg( array( 'page' => 'pezeshket-push', 'sub_page' => $page + 1 ), admin_url( 'admin.php' ) ) ); ?>">صفحهٔ بعد</a><?php endif; ?></p>
         <div style="max-width:760px;background:#fff;border:1px solid #dce5ec;padding:20px;border-radius:12px;margin:20px 0">
-            <h2>مقاله‌های جدید</h2>
+            <h2>تنظیمات نمایش و مقاله‌ها</h2>
             <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
                 <input type="hidden" name="action" value="pz_push_settings">
                 <?php wp_nonce_field( 'pz_push_settings' ); ?>
                 <label><input type="checkbox" name="auto_articles" value="1" <?php checked( get_option( 'pz_push_auto_articles', false ) ); ?>> هنگام انتشار نخستین‌بارِ نوشته، اعلان مقاله به مشترکان این موضوع ارسال شود.</label>
+                <p><label for="pz-prompt-repeat">نمایش دوبارهٔ دعوت پس از انتخاب «بعداً»</label><br>
+                    <select id="pz-prompt-repeat" name="prompt_repeat">
+                        <option value="day" <?php selected( get_option( 'pz_push_prompt_repeat', 'day' ), 'day' ); ?>>هر ۲۴ ساعت</option>
+                        <option value="visit" <?php selected( get_option( 'pz_push_prompt_repeat', 'day' ), 'visit' ); ?>>در هر مراجعهٔ تازه</option>
+                    </select></p>
                 <?php submit_button( 'ذخیره تنظیمات', 'secondary' ); ?>
             </form>
         </div>
@@ -128,6 +133,8 @@ add_action( 'admin_post_pz_push_settings', static function () {
     }
     check_admin_referer( 'pz_push_settings' );
     update_option( 'pz_push_auto_articles', ! empty( $_POST['auto_articles'] ), false );
+    $repeat = isset( $_POST['prompt_repeat'] ) ? sanitize_key( wp_unslash( $_POST['prompt_repeat'] ) ) : 'day';
+    update_option( 'pz_push_prompt_repeat', in_array( $repeat, array( 'day', 'visit' ), true ) ? $repeat : 'day', false );
     wp_safe_redirect( add_query_arg( array( 'page' => 'pezeshket-push', 'pz_push_notice' => 'saved' ), admin_url( 'admin.php' ) ) );
     exit;
 } );

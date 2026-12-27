@@ -2,7 +2,7 @@
 /**
  * Plugin Name: اعلان‌های پزشکت
  * Description: پوش نوتیفیکیشن وب برای مقالات، کمپین‌ها و پیام‌های مشاوره.
- * Version: 0.2.0
+ * Version: 0.2.1
  * Requires PHP: 8.2
  * Author: امیررضا سلیمانی
  * Text Domain: pezeshket-push
@@ -16,7 +16,8 @@ use Minishlink\WebPush\WebPush;
 
 define( 'PZ_PUSH_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PZ_PUSH_URL', plugin_dir_url( __FILE__ ) );
-define( 'PZ_PUSH_VERSION', '0.2.0' );
+define( 'PZ_PUSH_VERSION', '0.2.1' );
+define( 'PZ_PUSH_SCHEMA_VERSION', '0.2.0' );
 require_once PZ_PUSH_DIR . 'vendor/autoload.php';
 
 function pz_push_table( $name ) {
@@ -67,11 +68,11 @@ function pz_push_activate() {
         add_option( 'pz_push_vapid_public', $keys['publicKey'], '', false );
         add_option( 'pz_push_vapid_private', $keys['privateKey'], '', false );
     }
-    update_option( 'pz_push_schema_version', PZ_PUSH_VERSION, false );
+    update_option( 'pz_push_schema_version', PZ_PUSH_SCHEMA_VERSION, false );
 }
 register_activation_hook( __FILE__, 'pz_push_activate' );
 add_action( 'init', static function () {
-    if ( get_option( 'pz_push_schema_version' ) !== PZ_PUSH_VERSION ) {
+    if ( get_option( 'pz_push_schema_version' ) !== PZ_PUSH_SCHEMA_VERSION ) {
         pz_push_activate();
     }
 }, 5 );
