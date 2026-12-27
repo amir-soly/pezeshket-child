@@ -58,7 +58,12 @@ window.fetch=async(url,options)=>{calls.push({method:options.method,body:JSON.pa
   await guided.evaluate(()=>{Notification.requestPermission=()=>new Promise(resolve=>{window.finishPermission=resolve})});
   await guided.locator('[data-pz-push-accept]').click();
   const halo=await guided.locator('[data-pz-permission-coach]').boundingBox();
-  assert(halo.x<=70&&halo.y<=32&&halo.width>=320&&halo.height>=180,'desktop permission focus is too small');
+  const guide = await guided.locator('[data-pz-push-invite]').boundingBox();
+  assert(halo.y<=0 && halo.x<=110 && halo.x+halo.width>=470 && halo.y+halo.height>=180, 'desktop halo does not cover the reference area');
+  assert(guide.x>halo.x+halo.width, 'desktop guide overlaps the halo');
+  await guided.setViewportSize({width:800,height:900});
+  const narrowGuide = await guided.locator('[data-pz-push-invite]').boundingBox();
+  assert(narrowGuide.y>halo.y+halo.height && narrowGuide.x+narrowGuide.width<=800, 'narrow desktop guide overlaps the halo or overflows');
   await guided.evaluate(()=>window.finishPermission('granted'));await guided.waitForFunction(()=>calls.length===1);
   const mobileContext=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   const mobile=await mobileContext.newPage();await mobile.goto(base);await mobile.locator('[data-pz-push-invite]').waitFor({state:'visible'});

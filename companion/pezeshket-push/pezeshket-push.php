@@ -2,7 +2,7 @@
 /**
  * Plugin Name: اعلان‌های پزشکت
  * Description: پوش نوتیفیکیشن وب برای مقالات، کمپین‌ها و پیام‌های مشاوره.
- * Version: 0.2.7
+ * Version: 0.2.8
  * Requires PHP: 8.2
  * Author: امیررضا سلیمانی
  * Text Domain: pezeshket-push
@@ -16,7 +16,7 @@ use Minishlink\WebPush\WebPush;
 
 define( 'PZ_PUSH_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PZ_PUSH_URL', plugin_dir_url( __FILE__ ) );
-define( 'PZ_PUSH_VERSION', '0.2.7' );
+define( 'PZ_PUSH_VERSION', '0.2.8' );
 define( 'PZ_PUSH_SCHEMA_VERSION', '0.2.0' );
 require_once PZ_PUSH_DIR . 'vendor/autoload.php';
 
