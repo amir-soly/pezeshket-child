@@ -53,6 +53,13 @@ window.fetch=async(url,options)=>{calls.push({method:options.method,body:JSON.pa
   await first.locator('[data-pz-push-invite]').waitFor({state:'visible'});await first.locator('[data-pz-push-later]').last().click();
   await first.reload();await first.waitForTimeout(100);assert(await first.locator('[data-pz-push-invite]').isHidden(),'visit choice repeated within same visit');
   const second=await visitContext.newPage();await second.goto(base+'/?repeat=visit');await second.locator('[data-pz-push-invite]').waitFor({state:'visible'});
+  const desktopGuide=await browser.newContext({viewport:{width:1440,height:900}});const guided=await desktopGuide.newPage();await guided.goto(base);
+  await guided.locator('[data-pz-push-invite]').waitFor({state:'visible'});
+  await guided.evaluate(()=>{Notification.requestPermission=()=>new Promise(resolve=>{window.finishPermission=resolve})});
+  await guided.locator('[data-pz-push-accept]').click();
+  const halo=await guided.locator('[data-pz-permission-coach]').boundingBox();
+  assert(halo.x<=70&&halo.y<=32&&halo.width>=320&&halo.height>=180,'desktop permission focus is too small');
+  await guided.evaluate(()=>window.finishPermission('granted'));await guided.waitForFunction(()=>calls.length===1);
   const mobileContext=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   const mobile=await mobileContext.newPage();await mobile.goto(base);await mobile.locator('[data-pz-push-invite]').waitFor({state:'visible'});
   await mobile.evaluate(()=>{Notification.requestPermission=()=>new Promise(resolve=>{window.finishPermission=resolve})});
