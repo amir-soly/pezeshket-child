@@ -56,31 +56,7 @@ add_action( 'wp_footer', static function () {
         </div>
         <p class="pz-push-invite-status" data-pz-push-invite-status role="status" aria-live="polite"></p>
     </aside>
-    <dialog id="pz-push-wizard" class="pz-push-dialog pz-push-wizard" dir="rtl" aria-labelledby="pz-push-wizard-title">
-        <button type="button" class="pz-push-close" data-pz-wizard-close aria-label="بستن راهنما">×</button>
-        <div class="pz-push-wizard-progress" aria-label="مراحل فعال‌سازی"><span data-pz-progress="2"></span><span data-pz-progress="3"></span></div>
-        <section data-pz-wizard-step="2" hidden>
-            <div class="pz-push-mark" aria-hidden="true">✓</div>
-            <h2 id="pz-push-wizard-title">اجازهٔ مرورگر</h2>
-            <p>در مرحلهٔ بعد مرورگر شما پنجرهٔ درخواست اعلان را باز می‌کند. برای فعال‌سازی، گزینهٔ «اجازه دادن» یا «Allow» را در همان پنجره بزنید.</p>
-            <p class="pz-push-wizard-hint" data-pz-wizard-hint>این اجازه مربوط به اعلان‌های مرورگر است؛ نیازی به دسترسی حساب گوگل نداریم.</p>
-            <button type="button" class="pz-push-primary" data-pz-wizard-permit>نمایش درخواست اجازه</button>
-            <p class="pz-push-status" data-pz-wizard-status role="status" aria-live="polite"></p>
-        </section>
-        <section data-pz-wizard-step="3" hidden>
-            <div class="pz-push-mark" aria-hidden="true">🎉</div>
-            <h2>اعلان‌ها فعال شد</h2>
-            <p>این دستگاه به فهرست دریافت‌کنندگان پزشکت اضافه شد. اعلان بعدی در بخش اعلان‌های سیستم یا مرورگر به شما می‌رسد.</p>
-            <button type="button" class="pz-push-primary" data-pz-wizard-done>متوجه شدم</button>
-            <button type="button" class="pz-push-wizard-settings" data-pz-wizard-settings hidden>تنظیم نوع اعلان‌ها</button>
-        </section>
-        <div class="pz-push-permission-coach" data-pz-permission-coach hidden role="status" aria-live="polite">
-            <span class="pz-push-permission-arrow" aria-hidden="true">↖</span>
-            <img src="<?php echo esc_url( PZ_PUSH_URL . 'assets/permission-guide.svg' ); ?>" width="216" height="104" alt="نمونهٔ پنجرهٔ درخواست اجازهٔ اعلان در مرورگر">
-            <strong data-pz-coach-title>اینجا «اجازه دادن» را بزنید</strong>
-            <small data-pz-coach-detail>پنجرهٔ واقعی مرورگر بالای صفحه باز می‌شود.</small>
-        </div>
-    </dialog>
+    <div class="pz-push-permission-coach" data-pz-permission-coach hidden aria-hidden="true"><span class="pz-push-permission-arrow">↖</span><span class="pz-push-permission-message">بالای صفحه، «Allow» را بزنید</span></div>
     <dialog id="pz-push-dialog" class="pz-push-dialog" dir="rtl" aria-labelledby="pz-push-title">
         <form method="dialog"><button class="pz-push-close" aria-label="بستن">×</button></form>
         <div class="pz-push-mark" aria-hidden="true">🔔</div>

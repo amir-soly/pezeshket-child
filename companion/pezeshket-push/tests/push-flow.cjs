@@ -9,7 +9,7 @@ const assert = (value, message) => { if (!value) throw Error(message); };
 function html(repeat, installed) { return `<!doctype html><html><head><style>${css}</style></head><body>
 <button data-pz-push-open hidden>تنظیمات</button>
 <aside data-pz-push-invite hidden><button data-pz-push-later>×</button><button data-pz-push-accept>دریافت</button><button data-pz-push-later>بعداً</button><p data-pz-push-invite-status></p></aside>
-<dialog id="pz-push-wizard"><button data-pz-wizard-close>×</button><div><span data-pz-progress="1"></span><span data-pz-progress="2"></span><span data-pz-progress="3"></span></div><section data-pz-wizard-step="1"><button data-pz-wizard-next>ادامه</button></section><section data-pz-wizard-step="2" hidden><p data-pz-wizard-hint></p><button data-pz-wizard-permit>اجازه</button><p data-pz-wizard-status></p></section><section data-pz-wizard-step="3" hidden><button data-pz-wizard-done>پایان</button><button data-pz-wizard-settings hidden>تنظیمات</button></section><div data-pz-permission-coach hidden><img src="/permission-guide.svg"><strong data-pz-coach-title></strong><small data-pz-coach-detail></small></div></dialog>
+<div data-pz-permission-coach hidden></div>
 <dialog id="pz-push-dialog"><p class="pz-push-status"></p><input type="checkbox" value="article" checked><input type="checkbox" value="promo"><input type="checkbox" value="consultation"><p data-pz-push-code hidden></p><button data-pz-push-save>فعال</button><button data-pz-push-off hidden>خاموش</button></dialog>
 <script>
 ${installed ? "window.matchMedia=()=>({matches:true});" : ''}
@@ -36,15 +36,10 @@ window.fetch=async(url,options)=>{calls.push({method:options.method,body:JSON.pa
   const box=await page.locator('[data-pz-push-invite]').boundingBox();assert(box.x<30&&box.y<30,'invitation is not top-left');
   assert(await page.locator('[data-pz-push-open]').isHidden(),'settings visible outside installed app');
   await page.locator('[data-pz-push-accept]').click();
-  assert(await page.locator('#pz-push-wizard').isVisible(),'wizard did not open');
-  assert(await page.evaluate(()=>permissionCalls)===0,'permission requested before guide');
-  assert(await page.locator('[data-pz-permission-coach]').isVisible(),'live visual guide missing');
-  assert(await page.locator('[data-pz-permission-coach] img').evaluate(el=>el.complete&&el.naturalWidth>0),'guide image missing');
-  await page.locator('[data-pz-wizard-permit]').click();await page.waitForFunction(()=>calls.length===1);
-  assert(await page.locator('[data-pz-wizard-step="3"]').isVisible(),'success step missing');
+  await page.waitForFunction(()=>calls.length===1);
   const result=await page.evaluate(()=>({calls,decision:JSON.parse(localStorage.getItem('pzPushDecision')),code:localStorage.getItem('pzPushCode'),permissionCalls}));
   assert(result.calls[0].method==='POST'&&result.calls[0].body.topics.join(',')==='article,promo'&&result.decision.value==='accepted'&&result.code==='test-recipient-code'&&result.permissionCalls===1,'accept flow failed');
-  await page.locator('[data-pz-wizard-done]').click();await page.reload();await page.waitForTimeout(100);
+  await page.reload();await page.waitForTimeout(100);
   assert(await page.locator('[data-pz-push-invite]').isHidden(),'accepted visitor was invited again');
   await page.goto(base+'/?installed=1');assert(await page.locator('[data-pz-push-open]').isVisible(),'installed app settings hidden');
   await page.locator('[data-pz-push-open]').click();await page.locator('[data-pz-push-off]').click();await page.waitForFunction(()=>calls.length===1);
@@ -59,10 +54,9 @@ window.fetch=async(url,options)=>{calls.push({method:options.method,body:JSON.pa
   await first.reload();await first.waitForTimeout(100);assert(await first.locator('[data-pz-push-invite]').isHidden(),'visit choice repeated within same visit');
   const second=await visitContext.newPage();await second.goto(base+'/?repeat=visit');await second.locator('[data-pz-push-invite]').waitFor({state:'visible'});
   const deniedContext=await browser.newContext();const denied=await deniedContext.newPage();await denied.goto(base);
-  await denied.locator('[data-pz-push-invite]').waitFor({state:'visible'});await denied.locator('[data-pz-push-accept]').click();
-  await denied.evaluate(()=>window.requestResult='denied');await denied.locator('[data-pz-wizard-permit]').click();
+  await denied.locator('[data-pz-push-invite]').waitFor({state:'visible'});await denied.evaluate(()=>window.requestResult='denied');await denied.locator('[data-pz-push-accept]').click();
   const deniedState=await denied.evaluate(()=>({calls:calls.length,decision:JSON.parse(localStorage.getItem('pzPushDecision')).value}));
   assert(deniedState.calls===0&&deniedState.decision==='denied','denied permission subscribed');
-  console.log('PASS: top-left invitation, visual wizard, browser permission, permanent accept, repeat modes, app-only settings, and denial.');
+  console.log('PASS: one-click invitation, browser permission, permanent accept, repeat modes, app-only settings, and denial.');
  }finally{await browser.close();server.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

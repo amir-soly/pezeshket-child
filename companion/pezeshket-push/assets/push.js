@@ -3,20 +3,14 @@
     const config = window.pzPush;
     const modal = document.getElementById('pz-push-dialog');
     const invite = document.querySelector('[data-pz-push-invite]');
-    const wizard = document.getElementById('pz-push-wizard');
-    if (!config || !modal || !invite || !wizard) return;
+    if (!config || !modal || !invite) return;
     const status = modal.querySelector('.pz-push-status');
     const inviteStatus = invite.querySelector('[data-pz-push-invite-status]');
     const save = modal.querySelector('[data-pz-push-save]');
     const off = modal.querySelector('[data-pz-push-off]');
     const topics = [...modal.querySelectorAll('input[type="checkbox"]')];
     const code = modal.querySelector('[data-pz-push-code]');
-    const wizardStatus = wizard.querySelector('[data-pz-wizard-status]');
-    const wizardHint = wizard.querySelector('[data-pz-wizard-hint]');
-    const permit = wizard.querySelector('[data-pz-wizard-permit]');
-    const coach = wizard.querySelector('[data-pz-permission-coach]');
-    const coachTitle = wizard.querySelector('[data-pz-coach-title]');
-    const coachDetail = wizard.querySelector('[data-pz-coach-detail]');
+    const coach = document.querySelector('[data-pz-permission-coach]');
     const supported = window.isSecureContext && 'Notification' in window && 'PushManager' in window && 'serviceWorker' in navigator;
     const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -33,7 +27,7 @@
         const padded = (value + '='.repeat((4 - value.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/');
         return Uint8Array.from(atob(padded), char => char.charCodeAt(0));
     };
-    const tell = message => { status.textContent = message; inviteStatus.textContent = message; wizardStatus.textContent = message; };
+    const tell = message => { status.textContent = message; inviteStatus.textContent = message; };
     const registration = async () => {
         const ready = await Promise.race([
             navigator.serviceWorker.ready,
@@ -88,62 +82,17 @@
     invite.querySelectorAll('[data-pz-push-later]').forEach(button => button.addEventListener('click', () => {
         later();
     }));
-    const showStep = number => {
-        wizard.querySelectorAll('[data-pz-wizard-step]').forEach(step => { step.hidden = step.dataset.pzWizardStep !== String(number); });
-        wizard.querySelectorAll('[data-pz-progress]').forEach(dot => { dot.classList.toggle('is-active', Number(dot.dataset.pzProgress) <= number); });
-        coach.hidden = number !== 2 || !supported || Notification.permission !== 'default';
-    };
-    const openPermissionStep = () => {
-        showStep(2);
-        if (ios && !installed) {
-            wizardHint.textContent = 'در آیفون، ابتدا از منوی Safari گزینهٔ «افزودن به صفحهٔ اصلی» را بزنید، سپس وب‌اپ پزشکت را باز کنید و این راهنما را ادامه دهید.';
-            permit.disabled = true;
-        } else if (!supported) {
-            wizardHint.textContent = 'مرورگر فعلی از پوش نوتیفیکیشن وب پشتیبانی نمی‌کند. با نسخهٔ به‌روز Chrome، Edge یا Firefox امتحان کنید.';
-            permit.disabled = true;
-        } else if (Notification.permission === 'denied') {
-            wizardHint.textContent = 'اعلان‌ها قبلاً در تنظیمات این سایت مسدود شده‌اند. از آیکون کنار آدرس سایت، دسترسی Notifications را روی Allow بگذارید و صفحه را تازه‌سازی کنید.';
-            permit.disabled = true;
-        } else {
-            wizardHint.textContent = 'بعد از زدن دکمهٔ زیر، پنجرهٔ اجازهٔ اعلان خود مرورگر باز می‌شود. گزینهٔ «اجازه دادن» را بزنید؛ دسترسی به حساب گوگل لازم نیست.';
-            permit.disabled = false;
-            coachTitle.textContent = 'اینجا «اجازه دادن» را بزنید';
-            coachDetail.textContent = 'فلش به محل معمول پنجرهٔ مرورگر اشاره می‌کند.';
-        }
-    };
-    invite.querySelector('[data-pz-push-accept]').addEventListener('click', () => {
-        invite.hidden = true;
+    invite.querySelector('[data-pz-push-accept]').addEventListener('click', async event => {
         tell('');
-        openPermissionStep();
-        wizard.showModal();
-    });
-    if (navigator.permissions?.query) {
-        navigator.permissions.query({name:'notifications'}).then(permission => {
-            permission.addEventListener('change', () => {
-                if (!wizard.open || wizard.querySelector('[data-pz-wizard-step="2"]').hidden) return;
-                if (permission.state === 'granted') {
-                    coach.hidden = true;
-                    wizardHint.textContent = 'اجازهٔ مرورگر فعال شد. برای ثبت نهایی این دستگاه، دکمهٔ زیر را بزنید.';
-                    permit.textContent = 'تکمیل ثبت اعلان‌ها';
-                    permit.disabled = false;
-                } else if (permission.state === 'denied') {
-                    coach.hidden = true;
-                    wizardHint.textContent = 'اعلان‌ها در تنظیمات مرورگر مسدود شده‌اند. از آیکون کنار آدرس سایت، Notifications را روی Allow بگذارید.';
-                    permit.disabled = true;
-                }
-            });
-        }).catch(() => {});
-    }
-    wizard.querySelector('[data-pz-wizard-close]').addEventListener('click', () => wizard.close());
-    wizard.querySelector('[data-pz-wizard-done]').addEventListener('click', () => wizard.close());
-    const settings = wizard.querySelector('[data-pz-wizard-settings]');
-    settings.hidden = !installed;
-    settings.addEventListener('click', () => { wizard.close(); open(); });
-    wizard.addEventListener('close', () => {
+        if (ios && !installed) { tell('در آیفون، ابتدا پزشکت را به صفحهٔ اصلی اضافه کنید و سپس از وب‌اپ درخواست اعلان دهید.'); return; }
+        if (!supported) { tell('این مرورگر از اعلان‌های وب پشتیبانی نمی‌کند.'); return; }
+        invite.classList.add('is-requesting');
+        coach.hidden = Notification.permission !== 'default';
+        tell('در پنجرهٔ مرورگر، گزینهٔ «Allow» یا «اجازه دادن» را بزنید.');
+        const success = await activate(['article', 'promo'], event.currentTarget);
         coach.hidden = true;
-        let decision;
-        try { decision = JSON.parse(store.get('pzPushDecision') || 'null'); } catch { decision = null; }
-        if (!decision || !['accepted', 'denied'].includes(decision.value)) later();
+        invite.classList.remove('is-requesting');
+        if (success) { tell('اعلان‌ها روی این دستگاه فعال شدند.'); setTimeout(() => { invite.hidden = true; }, 1800); }
     });
     async function activate(selected, button) {
         if (!supported) { tell('این مرورگر از اعلان‌های وب پشتیبانی نمی‌کند.'); return false; }
@@ -156,9 +105,6 @@
             coach.hidden = true;
             if (permission !== 'granted') {
                 store.set('pzPushDecision', JSON.stringify({value:permission === 'denied' ? 'denied' : 'later', at:Date.now()}));
-                wizardHint.textContent = permission === 'denied'
-                    ? 'برای فعال‌سازی بعدی، از آیکون کنار آدرس سایت در مرورگر، Notifications را روی Allow بگذارید و صفحه را تازه‌سازی کنید.'
-                    : 'پنجرهٔ اجازه بسته شد. هر زمان آماده بودید دوباره از همین مرحله درخواست را باز کنید.';
                 tell('اجازهٔ اعلان صادر نشد. در تنظیمات مرورگر می‌توانید آن را تغییر دهید.');
                 return false;
             }
@@ -186,7 +132,6 @@
         finally { button.disabled = false; }
     }
     save.addEventListener('click', () => activate(topics.filter(input => input.checked).map(input => input.value), save));
-    permit.addEventListener('click', async () => { if (await activate(['article', 'promo'], permit)) showStep(3); });
     off.addEventListener('click', async () => {
         off.disabled = true;
         try {
@@ -217,7 +162,7 @@
                 store.remove('pzPushDecision');
             }
             if (supported && await (await registration()).pushManager.getSubscription()) return;
-            if (!modal.open && !wizard.open) {
+            if (!modal.open) {
                 invite.hidden = false;
                 visitStore.set('pzPushSeenVisit', '1');
             }
